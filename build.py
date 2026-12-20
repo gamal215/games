@@ -23,7 +23,9 @@ CAT_EN = {"action": "Action", "adventure": "Adventure", "calm": "Calm", "strateg
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'
 def stars(r):
     full = int(round(r))
-    return ('<span class="stars">' + '<i class="on">' + STAR + '</i>' * full + '<i>' + STAR + '</i>' * (5 - full) + '</span>')
+    on = ('<i class="on">' + STAR + '</i>') * full
+    off = ('<i>' + STAR + '</i>') * (5 - full)
+    return '<span class="stars">' + on + off + '</span>'
 
 LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 def playtime_txt(g, lang):
