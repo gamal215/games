@@ -15,6 +15,14 @@ V = hashlib.md5(_css + _js).hexdigest()[:6]
 # اسم الملف بيتغيّر مع كل تعديل عشان كاش GitHub Pages ميسيبش نسخة قديمة
 open(os.path.join(B, f"assets/style-{V}.css"), "wb").write(_css)
 open(os.path.join(B, f"assets/app-{V}.js"), "wb").write(_js)
+import shutil as _sh
+_cov = sorted(os.listdir(os.path.join(B, "covers")))
+CV = hashlib.md5("".join(f"{f}:{os.path.getsize(os.path.join(B,'covers',f))}" for f in _cov).encode()).hexdigest()[:6]
+for _d in ("covers", "og"):
+    _t = os.path.join(B, f"{_d}-{CV}")
+    os.makedirs(_t, exist_ok=True)
+    for f in os.listdir(os.path.join(B, _d)):
+        _sh.copyfile(os.path.join(B, _d, f), os.path.join(_t, f))
 
 AR_D = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 def ad(s):
@@ -174,11 +182,11 @@ def home(lang):
     projs = "\n".join(proj_card(p, lang) for p in PROJ)
     schema = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name_ar"], "url": URL,
                          "inLanguage": ["ar", "en"], "publisher": {"@type": "Person", "name": "جمال أيمن"}}, ensure_ascii=False)
-    return head(lang, title, desc, base, URL if lang == "ar" else URL + "en/", f"og/{f['slug']}.jpg",
+    return head(lang, title, desc, base, URL if lang == "ar" else URL + "en/", f"og-{CV}/{f['slug']}.jpg",
                 f'<script type="application/ld+json">{schema}</script>') + header(lang, base) + f"""
 <main class="wrap">
 <a class="hero" href="{base}g/{f['slug']}.html">
-<img src="{base}covers/{f['slug']}.webp" alt="{esc(fd['name'])}" width="720" height="405" fetchpriority="high">
+<img src="{base}covers-{CV}/{f['slug']}.webp" alt="{esc(fd['name'])}" width="720" height="405" fetchpriority="high">
 <div class="ov"><div class="kick">{kick}</div><h1>{esc(fd['name'])}</h1><p>{esc(fd['short'])}</p>
 <span class="cta">{cta} ←</span></div></a>
 
@@ -238,16 +246,16 @@ def game_page(g, lang):
     rel_html = "\n".join(game_card(x, lang, base) for x in rel)
     schema = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": d["name"],
                          "alternateName": (g["en"]["name"] if lang == "ar" else g["ar"]["name"]),
-                         "description": d["long"], "url": canon, "image": f"{URL}og/{g['slug']}.jpg",
+                         "description": d["long"], "url": canon, "image": f"{URL}og-{CV}/{g['slug']}.jpg",
                          "genre": cat, "applicationCategory": "Game", "operatingSystem": "Any (browser)",
                          "inLanguage": ["ar", "en"], "author": {"@type": "Person", "name": "جمال أيمن"},
                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP",
                                     "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
-    return head(lang, f'{d["name"]} — {d["sub"]}', d["short"], base, canon, f'og/{g["slug"]}.jpg',
+    return head(lang, f'{d["name"]} — {d["sub"]}', d["short"], base, canon, f'og-{CV}/{g["slug"]}.jpg',
                 f'<script type="application/ld+json">{schema}</script>') + header(lang, base) + f"""
 <main class="wrap">
 <a class="back" href="{base}index.html">{back}</a>
-<div class="cover"><img src="{base}covers/{g['slug']}.webp" alt="{esc(d['name'])}" width="720" height="405"></div>
+<div class="cover"><img src="{base}covers-{CV}/{g['slug']}.webp" alt="{esc(d['name'])}" width="720" height="405"></div>
 <div class="dhead"><h1>{esc(d['name'])}</h1><div class="sub">{esc(d['sub'])}</div></div>
 <div class="meta">{meta_html}</div>
 <p class="lead">{esc(d['long'])}</p>
