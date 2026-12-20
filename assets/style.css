@@ -31,9 +31,9 @@ nav a:hover{color:var(--ink)}
 
 .hero{position:relative;margin:18px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);
   background:var(--panel);display:block}
-.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9;filter:saturate(.92) brightness(.92)}
 .hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:22px;background:linear-gradient(to top,rgba(6,7,9,.94) 8%,rgba(6,7,9,.55) 45%,rgba(6,7,9,0) 78%)}
+  padding:22px;background:linear-gradient(to top,rgba(6,7,9,.97) 0%,rgba(6,7,9,.88) 34%,rgba(6,7,9,.42) 62%,rgba(6,7,9,.05) 88%)}
 .hero .kick{font-size:11px;letter-spacing:2.6px;color:var(--sand);font-weight:700;margin-bottom:6px}
 .hero h1{font-size:clamp(24px,6vw,38px)}
 .hero p{margin:6px 0 0;color:#cfc8bb;font-size:clamp(13px,3.4vw,15px);max-width:46ch}

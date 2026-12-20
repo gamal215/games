@@ -32,7 +32,8 @@ def size_txt(g, lang):
     return (f"≈ {ad(kb)} كيلو" if lang == "ar" else f"≈ {kb} KB")
 
 def head(lang, title, desc, base, canon, og_img=None, extra=""):
-    t = f"{esc(title)} | {SITE['name_ar'] if lang == 'ar' else SITE['name_en']}"
+    brand = SITE['name_ar'] if lang == 'ar' else SITE['name_en']
+    t = esc(title) if brand in title else f"{esc(title)} | {brand}"
     og = f"{URL}{og_img.lstrip('/')}" if og_img else ""
     alt = canon.replace("/en/", "/") if lang == "en" else canon.replace("/g/", "/en/g/")
     ogtags = ""
