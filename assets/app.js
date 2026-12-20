@@ -110,7 +110,7 @@ try{
   }
   document.querySelectorAll('a.btn.p').forEach(function(a){
     a.addEventListener('click',function(){
-      try{ navigator.sendBeacon(API+'/play', new Blob([JSON.stringify({game:slug})],{type:'application/json'})); }catch(e){}
+      try{ navigator.sendBeacon(API+'/play', new Blob([JSON.stringify({game:slug})],{type:'text/plain;charset=UTF-8'})); }catch(e){}
     });
   });
 })();
