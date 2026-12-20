@@ -482,6 +482,11 @@ SCENES = [
 ]
 
 if __name__ == "__main__":
+    im = meen_yaaref()
+    im.save("/downloads/covers/meen-yaaref.png", "PNG")
+    im.save(os.path.join(B, "covers", "meen-yaaref.webp"), "WEBP", quality=86, method=6)
+    im.save(os.path.join(B, "og", "meen-yaaref.jpg"), "JPEG", quality=84)
+    print("meen-yaaref ok")
     os.makedirs("/downloads/covers", exist_ok=True)
     for fn, slug in SCENES:
         im = fn()
@@ -489,3 +494,28 @@ if __name__ == "__main__":
         im.save(os.path.join(B, "covers", slug + ".webp"), "WEBP", quality=86, method=6)
         im.save(os.path.join(B, "og", slug + ".jpg"), "JPEG", quality=84)
         print(slug, "ok")
+
+def meen_yaaref():
+    im = base((26, 18, 24), (74, 40, 30))
+    im = glowdot(im, 600, 330, 300, (150, 70, 30), 100, 0.85)
+    d = ImageDraw.Draw(im)
+    # حلقات تركيز
+    for r, a in [(300, 40), (230, 60), (170, 80)]:
+        d.ellipse([600-r, 330-r*0.82, 600+r, 330+r*0.82], outline=(120, 70, 46), width=2)
+    # علامة استفهام متوهّجة
+    f = K.F("Tajawal-Black.ttf", 430)
+    for dx, dy in [(0, 0)]:
+        d.text((600+dx, 330+dy), "؟", font=f, fill=(196, 74, 34), anchor="mm", direction="rtl", language="ar")
+    im = glowdot(im, 600, 330, 200, (170, 80, 40), 70, 0.8)
+    d = ImageDraw.Draw(im)
+    d.text((600, 330), "؟", font=f, fill=(250, 214, 150), anchor="mm", direction="rtl", language="ar")
+    # نقط وأرقام حوالين
+    random.seed(37)
+    for i in range(26):
+        x = random.randint(60, W-60); y = random.randint(60, 600)
+        if 380 < x < 820 and 120 < y < 560: continue
+        r = random.choice([3, 4, 6])
+        d.ellipse([x, y, x+r, y+r], fill=(226, 176, 118))
+    # شريط أرضي
+    d.polygon([(0, 560), (300, 528), (640, 570), (980, 534), (1200, 566), (1200, 675), (0, 675)], fill=(28, 16, 16))
+    return grain(text_band(im, "مين يعرف؟", "MEEN YAAREF?", start=470, maxdark=252))
