@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني صفحات المتجر من data/ — صفحة لكل لعبة، عربي وإنجليزي، مع SEO."""
-import json, os, glob, html
+import json, os, glob, html, subprocess, collections
 from urllib.parse import quote
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -160,9 +160,44 @@ def footer(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
     links = (f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
-             f'<a href="{base}about.html">{t["nav"][2]}</a>')
+             f'<a href="{base}about.html">{t["nav"][2]}</a>'
+             f'<a href="{base}log.html">{"السجل" if lang == "ar" else "Log"}</a>')
     links += "".join(f'<a href="{up}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
     return f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n</body></html>\n'
+
+
+def _log():
+    try:
+        out = subprocess.run(["git", "-C", B, "log", "--format=%ad|%s", "--date=short"],
+                             capture_output=True, text=True, timeout=10).stdout.strip().splitlines()
+    except Exception:
+        out = []
+    days = collections.OrderedDict()
+    for line in out:
+        if "|" not in line:
+            continue
+        d, msg = line.split("|", 1)
+        days.setdefault(d, []).append(msg)
+    return days
+
+def logpage(lang):
+    base = "" if lang == "ar" else "../"
+    days = _log()
+    t = I18N[lang]
+    title = ("السجل العلني" if lang == "ar" else "Public log") + " — " + SITE["name_ar"]
+    rows = []
+    n = len(days)
+    for i, (d, msgs) in enumerate(days.items()):
+        label = f"اليوم {n - i}" if lang == "ar" else f"Day {n - i}"
+        items = "".join(f"<li>{esc(m)}</li>" for m in msgs)
+        rows.append(f'<section class="sec"><div class="sec-h"><h2>{label}</h2><span>{esc(d)} · {len(msgs)}</span></div><ul class="loglist">{items}</ul></section>')
+    intro = ("كل تغيير في المتجر بيتسجل هنا من تاريخ الـcommits نفسه. مفيش تحرير يدوي." if lang == "ar"
+             else "Every change to the store is listed here, straight from the commit history. Nothing hand-edited.")
+    return (head(lang, title, intro, base, URL + ("log.html" if lang == "ar" else "en/log.html"))
+            + header(lang, base)
+            + f'<main class="wrap"><h1 class="sec-h" style="margin-top:18px">{esc(t["nav"][0]) if False else ("السجل العلني" if lang == "ar" else "Public log")}</h1>'
+            + f'<p style="color:#cfc8bb;max-width:60ch">{esc(intro)}</p>' + "".join(rows) + "</main>"
+            + footer(lang, base))
 
 def game_card(g, lang, base, lazy=True):
     d = g["ar"] if lang == "ar" else g["en"]
@@ -475,12 +510,14 @@ write("terms.html", terms("ar"))
 write("en/terms.html", terms("en"))
 write("submit.html", submit("ar"))
 write("en/submit.html", submit("en"))
+write("log.html", logpage("ar"))
+write("en/log.html", logpage("en"))
 write("about.html", about("ar"))
 write("en/about.html", about("en"))
 
 urls = ["", "terms.html", "submit.html", "about.html", "en/", "en/terms.html", "en/submit.html", "en/about.html"]
 urls += [f'g/{g["slug"]}.html' for g in GAMES] + [f'en/g/{g["slug"]}.html' for g in GAMES]
-urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html"]
+urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"<url><loc>{URL}{u}</loc><changefreq>weekly</changefreq></url>")

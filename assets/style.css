@@ -213,3 +213,7 @@ html,body{overflow-x:hidden}
   background:linear-gradient(to top,rgba(6,6,8,.9) 12%,rgba(6,6,8,.45) 62%,transparent);
   text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .card .ph .cap[dir="rtl"]{text-align:right}
+
+/* السجل العلني */
+.loglist{margin:6px 0 0;padding-inline-start:18px;color:#cfc8bb;font-size:13.5px;line-height:1.75}
+.loglist li{margin:2px 0}
