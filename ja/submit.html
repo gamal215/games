@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゲームを投稿 | DOKKAN</title>
+<meta name="description" content="DOKKAN にゲームを送る：ルール、必要なもの、送り方。">
+<link rel="canonical" href="https://gamal215.github.io/games/ja/submit.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/games/submit.html"><link rel="alternate" hreflang="en" href="https://gamal215.github.io/games/en/submit.html"><link rel="alternate" hreflang="zh" href="https://gamal215.github.io/games/zh/submit.html"><link rel="alternate" hreflang="ru" href="https://gamal215.github.io/games/ru/submit.html"><link rel="alternate" hreflang="ja" href="https://gamal215.github.io/games/ja/submit.html">
+<meta name="theme-color" content="#0b0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دُكّان">
+<meta property="og:title" content="ゲームを投稿">
+<meta property="og:description" content="DOKKAN にゲームを送る：ルール、必要なもの、送り方。">
+<meta property="og:url" content="https://gamal215.github.io/games/ja/submit.html">
+
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Tajawal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style-a2c0f8.css">
+
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="../ja/index.html">دُكّان<span>DOKKAN</span></a>
+<nav><a class="hide-s" href="../ja/wall.html">栄誉の壁</a><a class="hide-s" href="../ja/dev.html">開発者</a><a class="hide-s" href="../ja/terms.html">利用規約</a><a class="hide-s" href="../ja/submit.html">ゲームを投稿</a><a class="hide-s" href="../ja/about.html">開発者</a><a class="lang" href="../index.html" hreflang="ar">العربية</a><a class="lang" href="../en/index.html" hreflang="en">English</a><a class="lang" href="../zh/index.html" hreflang="zh">中文</a><a class="lang" href="../ru/index.html" hreflang="ru">Русский</a></nav>
+</div></header>
+<main class="wrap prose"><h1>ゲームを投稿</h1>
+<p class="date">受付中：下のフォームから送ってください。どのゲームも公開前に審査します。</p>
+<p>DOKKAN はアイデアを審査しません。意見、思想、変わった作風は、断る理由になりません。理由になるのは害だけです。</p>
+<h2>ルール</h2><ul><li>ブラウザで遊べる（HTML/JS/WebGL）、またはダウンロードできる版がある。</li><li>ウイルスや、プレイヤーの端末を壊すものがない。</li><li>素材はすべて公開する権利があなたにある：画像、音楽、フォント、コード。</li><li>実在の人物への嫌がらせや虐待、他人の個人情報の公開、子どもが関わる性的な内容がない。</li><li>あなたが法的責任を持ち、法律上求められたときはストアが外します。</li></ul>
+<h2>必要なもの</h2><ul><li>ゲームの名前と、ひとことの説明。</li><li>遊べるリンク。ダウンロードがあればそのリンクも。</li><li>カバー画像かスクリーンショット1枚。サイズはこちらで整えます。</li><li>ジャンルと、だいたいのプレイ時間。</li></ul>
+<h2>受付</h2>
+<form id="subform" class="subform">
+  <div class="field"><label for="s-title">ゲームの名前</label><input id="s-title" maxlength="60" required></div>
+  <div class="field"><label for="s-url">遊べるリンク（https）</label><input id="s-url" type="url" dir="ltr" placeholder="https://" required></div>
+  <div class="field"><label for="s-desc">ゲームについて</label><textarea id="s-desc" rows="4" maxlength="600" required placeholder="どんなゲームか、どう遊ぶか、だいたい何分くらいか。"></textarea></div>
+  <div class="field"><label for="s-cat">ジャンル</label><select id="s-cat"><option value="action">アクション</option><option value="puzzle">パズル</option><option value="story">物語</option><option value="quick">短時間</option><option value="world">世界</option></select></div>
+  <label class="chk"><input type="checkbox" id="s-rights"> <span>ゲームとすべての素材は公開する権利が私にあり、害はなく、私が責任を持ちます。</span></label>
+  <button type="submit" class="btn s">ゲームを送る</button>
+  <p class="rate-msg" id="s-msg" hidden></p>
+  <p class="note">開発者アカウントが必要です。 <a href="dev.html">作る</a> — 無料で、ポイントはストアの中だけの記録です。</p>
+</form>
+<p class="note">手数料はなく、ストアでは何も売っていません。</p>
+<div class="soon"><button type="button" class="btn s" disabled>自分の版を作る</button><span>近日公開</span></div>
+</main><footer><div class="wrap row"><a href="../ja/wall.html">栄誉の壁</a><a href="../ja/dev.html">開発者</a><a href="../ja/terms.html">利用規約</a><a href="../ja/submit.html">ゲームを投稿</a><a href="../ja/about.html">開発者</a><a href="../ja/log.html">ログ</a><a href="../index.html" hreflang="ar">العربية</a><a href="../en/index.html" hreflang="en">English</a><a href="../zh/index.html" hreflang="zh">中文</a><a href="../ru/index.html" hreflang="ru">Русский</a><span class="cc">© ガマル・アイマン 2026 · すべてのゲームは無料</span></div></footer>
+<script src="../assets/app-a2c0f8.js" defer></script>
+</body></html>
