@@ -54,3 +54,16 @@
   resort();
   apply();
 })();
+
+/* ميل بسيط مع الماوس — ١٢ سطر، بدون مكتبات */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      c.style.setProperty('--ty',(x*6).toFixed(2)+'deg');
+      c.style.setProperty('--tx',(-y*6).toFixed(2)+'deg');
+    });
+    c.addEventListener('mouseleave',function(){c.style.removeProperty('--tx');c.style.removeProperty('--ty')});
+  });
+}
