@@ -35,7 +35,7 @@
  "zh": {
   "name": "天平：沙之神庙",
   "sub": "黎明前的五支火把",
-  "short": "Light five torches before dawn while a shadow follows you.",
+  "short": "天亮前点亮五支火把，而影子一直跟着你。",
   "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
   "tags": [
    "Mythology",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Весы: храм песка",
   "sub": "Пять факелов до рассвета",
-  "short": "Light five torches before dawn while a shadow follows you.",
+  "short": "Зажги пять факелов до рассвета, пока тень идёт за тобой.",
   "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
   "tags": [
    "Mythology",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "天秤：砂の神殿",
   "sub": "夜明けまでに五つの松明",
-  "short": "Light five torches before dawn while a shadow follows you.",
+  "short": "影に追われながら、夜明けまでに5つの松明を灯す。",
   "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
   "tags": [
    "Mythology",

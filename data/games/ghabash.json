@@ -35,7 +35,7 @@
  "zh": {
   "name": "微光水面",
   "sub": "只映光的水",
-  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "short": "只映光的水面上的游戏：拖动行走，点击发光。",
   "long": "One scene, black water, and light that appears as you get close.",
   "tags": [
    "Calm",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Габаш",
   "sub": "Вода, что отражает только свет",
-  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "short": "Игра по воде, что отражает только свет: тяни, чтобы идти, касайся, чтобы светиться.",
   "long": "One scene, black water, and light that appears as you get close.",
   "tags": [
    "Calm",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "ガバシュ",
   "sub": "光だけを映す水",
-  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "short": "光だけを映す水の上のゲーム。ドラッグで歩き、触れて光る。",
   "long": "One scene, black water, and light that appears as you get close.",
   "tags": [
    "Calm",

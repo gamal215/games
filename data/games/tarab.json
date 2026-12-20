@@ -35,7 +35,7 @@
  "zh": {
   "name": "塔拉布",
   "sub": "乌德琴、奈伊笛与手鼓",
-  "short": "Oud, ney and tabla are the weapons; the melody is the combo.",
+  "short": "乌德琴、奈伊笛和手鼓是武器，旋律就是连击。",
   "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
   "tags": [
    "Rhythm",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Тараб",
   "sub": "Уд, най и табла",
-  "short": "Oud, ney and tabla are the weapons; the melody is the combo.",
+  "short": "Уд, най и табла — оружие, мелодия — комбо.",
   "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
   "tags": [
    "Rhythm",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "タラブ",
   "sub": "ウード、ネイ、タブラ",
-  "short": "Oud, ney and tabla are the weapons; the melody is the combo.",
+  "short": "ウード、ネイ、タブラが武器。旋律がコンボ。",
   "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
   "tags": [
    "Rhythm",

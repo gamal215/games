@@ -35,7 +35,7 @@
  "zh": {
   "name": "一小块",
   "sub": "画出土地，村庄自己建起来",
-  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "short": "画出水、沙、作物和房屋；村庄从相邻的东西长出来。",
   "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
   "tags": [
    "Calm",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Хитта",
   "sub": "Раскрась землю — деревня построится сама",
-  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "short": "Раскрась воду, песок, посевы и дома — деревня растёт из соседства.",
   "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
   "tags": [
    "Calm",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "ヒッタ",
   "sub": "土地を塗れば村が建つ",
-  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "short": "水、砂、作物、家を塗る。村は隣り合うものから育つ。",
   "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
   "tags": [
    "Calm",

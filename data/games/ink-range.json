@@ -35,7 +35,7 @@
  "zh": {
   "name": "墨之场",
   "sub": "小小画布游戏",
-  "short": "A tiny canvas game with no libraries and no network.",
+  "short": "小小的画布游戏，没有库，也不联网。",
   "long": "A small ink-on-canvas experiment that opens instantly.",
   "tags": [
    "Quick",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Чернильный полигон",
   "sub": "Крошечная игра на холсте",
-  "short": "A tiny canvas game with no libraries and no network.",
+  "short": "Крошечная игра на холсте — без библиотек и без сети.",
   "long": "A small ink-on-canvas experiment that opens instantly.",
   "tags": [
    "Quick",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "インクの広場",
   "sub": "小さなキャンバスゲーム",
-  "short": "A tiny canvas game with no libraries and no network.",
+  "short": "ライブラリも通信もない、小さなキャンバスゲーム。",
   "long": "A small ink-on-canvas experiment that opens instantly.",
   "tags": [
    "Quick",

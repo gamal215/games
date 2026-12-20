@@ -35,7 +35,7 @@
  "zh": {
   "name": "蔬菜市场",
   "sub": "儿童分类游戏",
-  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "short": "把每样东西拖进它的篮子：水果、青菜、蔬菜。三颗心。",
   "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
   "tags": [
    "Kids",
@@ -46,7 +46,7 @@
  "ru": {
   "name": "Овощной рынок",
   "sub": "Сортировка для детей",
-  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "short": "Перетащи каждый продукт в свою корзину: фрукты, зелень, овощи. Три сердца.",
   "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
   "tags": [
    "Kids",
@@ -57,7 +57,7 @@
  "ja": {
   "name": "野菜市場",
   "sub": "子どもの仕分けゲーム",
-  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "short": "果物、葉物、野菜をそれぞれのかごへ。ハートは3つ。",
   "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
   "tags": [
    "Kids",
