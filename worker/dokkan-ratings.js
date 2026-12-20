@@ -20,6 +20,17 @@ function cors(origin) {
 const json = (obj, status, h) =>
   new Response(JSON.stringify(obj), { status: status || 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30", ...h } });
 
+function weekKey(d) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const day = (t.getUTCDay() + 6) % 7;
+  t.setUTCDate(t.getUTCDate() - day + 3);
+  const firstThu = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
+  const fday = (firstThu.getUTCDay() + 6) % 7;
+  firstThu.setUTCDate(firstThu.getUTCDate() - fday + 3);
+  const n = 1 + Math.round((t - firstThu) / (7 * 86400000));
+  return t.getUTCFullYear() + "-W" + String(n).padStart(2, "0");
+}
+
 async function sha(s) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(d)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -69,6 +80,41 @@ export default {
       const ret = parseInt((await env.RATINGS.get("ret:" + g)) || "0", 10);
       return json({ game: g, plays, players: uniq, returns: ret,
                     returnRate: uniq ? Math.round((ret / uniq) * 100) : 0 }, 200, H);
+    }
+
+    // ===== حائط الشرف: أعلى نتيجة لكل لعبة، بتتصفّر كل أسبوع =====
+    if (url.pathname === "/wall" && req.method === "GET") {
+      const wk = weekKey(new Date());
+      const list = await env.RATINGS.list({ prefix: "wall:" + wk + ":", limit: 200 });
+      const games = {};
+      for (const k of list.keys) {
+        const g = k.name.slice(("wall:" + wk + ":").length);
+        const top = await env.RATINGS.get(k.name, "json");
+        if (top && top.length) games[g] = { best: top[0], n: top.length };
+      }
+      return json({ week: wk, games }, 200, H);
+    }
+
+    if (url.pathname === "/score" && req.method === "POST") {
+      let b; try { b = await req.json(); } catch (e) { return json({ error: "bad json" }, 400, H); }
+      const g = (b.game || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+      const sc = parseInt(b.score, 10);
+      if (!g || !(sc >= 0 && sc <= 1000000)) return json({ error: "game and score 0-1000000" }, 400, H);
+      const ip = req.headers.get("CF-Connecting-IP") || "0.0.0.0";
+      const fp = await sha(ip + "|" + (req.headers.get("User-Agent") || "").slice(0, 120));
+      const now = Date.now();
+      const lastAt = parseInt((await env.RATINGS.get("sc:" + fp)) || "0", 10);
+      if (lastAt && now - lastAt < 3000) return json({ error: "too fast" }, 429, H);
+      await env.RATINGS.put("sc:" + fp, String(now), { expirationTtl: 600 });
+      const wk = weekKey(new Date());
+      const key = "wall:" + wk + ":" + g;
+      const top = (await env.RATINGS.get(key, "json")) || [];
+      top.push(sc);
+      top.sort((a, b) => b - a);
+      const trimmed = top.slice(0, 10);
+      await env.RATINGS.put(key, JSON.stringify(trimmed), { expirationTtl: 86400 * 21 });
+      const rank = trimmed.indexOf(sc) + 1;
+      return json({ ok: true, week: wk, best: trimmed[0], rank: rank || null }, 200, H);
     }
 
     // قراءة التقييمات

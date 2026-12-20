@@ -217,3 +217,11 @@ html,body{overflow-x:hidden}
 /* السجل العلني */
 .loglist{margin:6px 0 0;padding-inline-start:18px;color:#cfc8bb;font-size:13.5px;line-height:1.75}
 .loglist li{margin:2px 0}
+
+.walltab{width:100%;border-collapse:collapse;font-size:15px}
+.walltab th{text-align:right;font-weight:700;opacity:.65;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+[dir=ltr] .walltab th{text-align:left}
+.walltab td{padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.walltab .sc{font-variant-numeric:tabular-nums;font-weight:700}
+.walltab .sc.none{font-weight:400;opacity:.45;font-size:13px}
+.walltab .chal{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffd166;color:#111;font-weight:700;font-size:13px;text-decoration:none}

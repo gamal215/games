@@ -73,6 +73,8 @@ I18N = {
 }
 CATKEYS = ["all", "action", "adventure", "calm", "strategy", "arcade", "learn", "story"]
 
+WALLT = {"ar": "حائط الشرف", "en": "Honour wall", "zh": "荣誉榜", "ru": "Доска почёта", "ja": "栄誉の壁"}
+
 def lang_dir(l):
     return DIR.get(l, "ltr")
 
@@ -144,7 +146,8 @@ def head(lang, title, desc, base, canon, og_img=None, extra=""):
 def header(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
-    nav = (f'<a class="hide-s" href="{base}terms.html">{t["nav"][0]}</a>'
+    nav = (f'<a class="hide-s" href="{base}wall.html">{WALLT.get(lang, WALLT["en"])}</a>'
+           f'<a class="hide-s" href="{base}terms.html">{t["nav"][0]}</a>'
            f'<a class="hide-s" href="{base}submit.html">{t["nav"][1]}</a>'
            f'<a class="hide-s" href="{base}about.html">{t["nav"][2]}</a>')
     langs = "".join(f'<a class="lang" href="{up}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>'
@@ -159,7 +162,8 @@ def header(lang, base):
 def footer(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
-    links = (f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
+    links = (f'<a href="{base}wall.html">{WALLT.get(lang, WALLT["en"])}</a>'
+             f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
              f'<a href="{base}about.html">{t["nav"][2]}</a>'
              f'<a href="{base}log.html">{"السجل" if lang == "ar" else "Log"}</a>')
     links += "".join(f'<a href="{up}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
@@ -492,6 +496,40 @@ def about(lang):
 </main>"""
     return head(lang, title, desc, base, canon) + header(lang, base) + body + footer(lang, base)
 
+
+WALLTX = {
+ "ar": ("حائط الشرف", "أعلى نتيجة في كل لعبة. بتتصفّر كل أسبوع، والأسبوع الجديد بيبدأ من الأول.",
+        "اللعبة", "أعلى نتيجة", "تحدَّ الرقم", "مفيش نتيجة الأسبوع ده"),
+ "en": ("Honour wall", "The top score in every game. It resets every week, and the new week starts from zero.",
+        "Game", "Top score", "Beat it", "No score yet this week"),
+}
+
+def wallpage(lang):
+    base = "" if lang == "ar" else "../"
+    t = I18N[lang]
+    wt = WALLTX.get(lang, WALLTX["en"])
+    rows = []
+    for g in GAMES:
+        if not g.get("url"):
+            continue
+        d = g["ar"] if lang == "ar" else g["en"]
+        rows.append(
+            f'<tr data-g="{g["slug"]}" data-url="{esc(g["url"])}">'
+            f'<td><a href="{base}g/{g["slug"]}.html">{esc(d["name"])}</a></td>'
+            f'<td class="sc" data-none="{esc(wt[5])}">—</td>'
+            f'<td><a class="chal" href="{esc(g["url"])}" hidden>{esc(wt[4])}</a></td></tr>')
+    canon = URL + ("" if lang == "ar" else "en/") + "wall.html"
+    body = f'''<main class="wrap" id="wall">
+<h1 class="sec-h" style="margin-top:18px">{esc(wt[0])}</h1>
+<p class="kick" style="margin:6px 0 14px">{esc(wt[1])}</p>
+<table class="walltab"><thead><tr><th>{esc(wt[2])}</th><th>{esc(wt[3])}</th><th></th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody></table>
+<noscript><p class="kick">JS مطلوب لعرض النتايج.</p></noscript>
+</main>'''
+    return head(lang, wt[0], wt[1], base, canon) + header(lang, base) + body + footer(lang, base)
+
 def write(path, s):
     p = os.path.join(B, path)
     d = os.path.dirname(p)
@@ -510,6 +548,8 @@ write("terms.html", terms("ar"))
 write("en/terms.html", terms("en"))
 write("submit.html", submit("ar"))
 write("en/submit.html", submit("en"))
+write("wall.html", wallpage("ar"))
+write("en/wall.html", wallpage("en"))
 write("log.html", logpage("ar"))
 write("en/log.html", logpage("en"))
 write("about.html", about("ar"))
@@ -517,7 +557,7 @@ write("en/about.html", about("en"))
 
 urls = ["", "terms.html", "submit.html", "about.html", "en/", "en/terms.html", "en/submit.html", "en/about.html"]
 urls += [f'g/{g["slug"]}.html' for g in GAMES] + [f'en/g/{g["slug"]}.html' for g in GAMES]
-urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html"]
+urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html", "wall.html", "en/wall.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"<url><loc>{URL}{u}</loc><changefreq>weekly</changefreq></url>")

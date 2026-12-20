@@ -119,3 +119,25 @@ try{
     a.addEventListener('click',ping);
   });
 })();
+
+/* حائط الشرف — بيقرا النتايج من الـWorker ويملا الجدول */
+(function(){
+  var t=document.getElementById('wall'); if(!t) return;
+  var API='https://dokkan-ratings.becky-assistant.workers.dev';
+  var ar=document.documentElement.lang==='ar';
+  fetch(API+'/wall').then(function(r){return r.json()}).then(function(d){
+    var g=(d&&d.games)||{};
+    [].forEach.call(t.querySelectorAll('tr[data-g]'),function(tr){
+      var v=g[tr.getAttribute('data-g')];
+      var sc=tr.querySelector('.sc'), ch=tr.querySelector('.chal');
+      if(v&&v.best>0){
+        sc.textContent=(ar?String(v.best).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}):v.best);
+        ch.hidden=false;
+        ch.href=tr.getAttribute('data-url')+'?c='+v.best;
+      } else {
+        sc.textContent=sc.getAttribute('data-none')||'—';
+        sc.className='sc none';
+      }
+    });
+  }).catch(function(){});
+})();
