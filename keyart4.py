@@ -522,30 +522,46 @@ def meen_yaaref():
     print("meen-yaaref ok")
 
 def blad_alsirab():
-    im = base((34, 22, 40), (198, 118, 62))
-    im = sun(im, 600, 250, 190, (250, 210, 150))
+    # ليل صحراوي: سماء غامقة ونجوم، مدينة سيلويت على الأفق، قافلة قريبة
+    im = base((14, 16, 34), (58, 40, 52))
+    random.seed(77)
     d = ImageDraw.Draw(im)
-    # مدينة سراب على الأفق
-    d.polygon([(300, 300), (330, 210), (360, 300)], fill=(64, 34, 26))
-    d.rectangle([380, 240, 420, 300], fill=(64, 34, 26))
-    d.polygon([(420, 240), (450, 190), (480, 240)], fill=(64, 34, 26))
-    d.rectangle([500, 220, 540, 300], fill=(64, 34, 26))
-    d.polygon([(540, 220), (580, 160), (620, 220)], fill=(64, 34, 26))
-    d.rectangle([640, 235, 680, 300], fill=(64, 34, 26))
-    d.polygon([(680, 235), (720, 180), (760, 235)], fill=(64, 34, 26))
-    d.rectangle([780, 250, 820, 300], fill=(64, 34, 26))
-    # كثبان
-    d.polygon([(0, 430), (300, 350), (640, 440), (980, 366), (1200, 424), (1200, 675), (0, 675)], fill=(206, 140, 82))
-    d.polygon([(0, 500), (340, 430), (700, 512), (1010, 452), (1200, 496), (1200, 675), (0, 675)], fill=(168, 100, 58))
-    d.polygon([(0, 590), (420, 534), (900, 600), (1200, 560), (1200, 675), (0, 675)], fill=(110, 62, 40))
-    # قافلة صغيرة
-    for x, y, s in [(150, 560, 1.0), (230, 578, 0.85), (300, 566, 0.75)]:
-        d.ellipse([x-16*s, y-16*s, x+16*s, y+2*s], fill=(46, 26, 20))
-        d.ellipse([x+10*s, y-26*s, x+26*s, y-8*s], fill=(46, 26, 20))
+    for i in range(140):
+        x = random.randint(0, W); y = random.randint(0, 420)
+        r = random.choice([1, 1, 1, 2])
+        d.point((x, y), fill=(226, 226, 240))
+    im = add_light(im, [300, 330, 1000, 520], (120, 70, 46), 90, 0.9)
+    d = ImageDraw.Draw(im)
+    im = glowdot(im, 880, 180, 90, (90, 84, 110), 46, 0.8)
+    d = ImageDraw.Draw(im)
+    d.ellipse([830, 130, 930, 230], fill=(246, 240, 222))
+    hz = 468
+    random.seed(5)
+    x = 120
+    while x < 1080:
+        w = random.randint(26, 58)
+        h = random.randint(24, 96)
+        d.rectangle([x, hz-h, x+w, hz], fill=(18, 14, 22))
+        if random.random() < 0.35:
+            d.polygon([(x-6, hz-h), (x+w//2, hz-h-random.randint(20, 44)), (x+w+6, hz-h)], fill=(18, 14, 22))
+        if random.random() < 0.25:
+            d.ellipse([x-8, hz-h-30, x+w+8, hz-h+6], fill=(18, 14, 22))
+        for k in range(random.randint(1, 3)):
+            wx = x + random.randint(6, max(8, w-10)); wy = hz - random.randint(12, max(14, h-14))
+            d.rectangle([wx, wy, wx+5, wy+8], fill=(240, 196, 120))
+        x += w + random.randint(8, 26)
+    d.polygon([(0, hz), (300, hz-26), (640, hz+10), (980, hz-30), (1200, hz-4), (1200, 675), (0, 675)], fill=(52, 36, 40))
+    d.polygon([(0, 540), (340, 500), (700, 556), (1010, 512), (1200, 548), (1200, 675), (0, 675)], fill=(34, 24, 30))
+    d.polygon([(0, 620), (420, 584), (900, 636), (1200, 600), (1200, 675), (0, 675)], fill=(22, 16, 20))
+    for x, y, s in [(300, 640, 1.6), (430, 656, 1.45), (546, 646, 1.3)]:
+        d.ellipse([x-26*s, y-26*s, x+26*s, y+4*s], fill=(14, 10, 14))
+        d.ellipse([x+16*s, y-44*s, x+44*s, y-14*s], fill=(14, 10, 14))
+        d.polygon([(x+40*s, y-44*s), (x+52*s, y-56*s), (x+50*s, y-40*s)], fill=(14, 10, 14))
         for i in range(4):
-            d.line([(x-10*s+i*7*s, y), (x-10*s+i*7*s, y+18*s)], fill=(46, 26, 20), width=max(2, int(4*s)))
-    # وميض السراب
-    for i in range(7):
-        y = 320 + i*12
-        d.line([(120+i*20, y), (1080-i*20, y)], fill=(255, 240, 208), width=2)
+            d.line([(x-16*s+i*11*s, y), (x-16*s+i*11*s, y+30*s)], fill=(14, 10, 14), width=max(2, int(5*s)))
+    mirage = Image.new("RGB", (W, H), (0, 0, 0))
+    md = ImageDraw.Draw(mirage)
+    md.rectangle([0, hz-16, W, hz+34], fill=(120, 92, 84))
+    mirage = mirage.filter(ImageFilter.GaussianBlur(26))
+    im = Image.blend(im, mirage, 0.22)
     return grain(text_band(im, None, None, start=470, maxdark=235))
