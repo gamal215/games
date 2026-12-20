@@ -18,30 +18,44 @@ def add_glow(im, box, color, blur, strength):
     return Image.blend(im, layer, strength)
 
 def text_band(im, name, sub, start=430, maxdark=246, panel=False):
+    # سكام فوق عشان اللوجو يتقرا
+    top = Image.new("L",(1,H),0)
+    for y in range(H):
+        t = max(0.0, 1 - y/150.0)
+        top.putpixel((0,y), int(150*(t**1.5)))
+    top = top.resize((W,H))
+    im = Image.composite(Image.new("RGB",(W,H),(8,6,8)), im, top)
     if panel:
         pl = Image.new("RGBA",(W,H),(0,0,0,0))
         ImageDraw.Draw(pl).rectangle([36,424,436,604], fill=(8,6,10,178))
         pl = pl.filter(ImageFilter.GaussianBlur(26))
         im = Image.alpha_composite(im.convert("RGBA"), pl).convert("RGB")
-    band = Image.new("L", (1, H), 0)
+    band = Image.new("L",(1,H),0)
     for y in range(H):
         t = max(0.0, (y-start)/(H-start))
         band.putpixel((0,y), int(maxdark*(t**1.9)))
     band = band.resize((W,H))
     im = Image.composite(Image.new("RGB",(W,H),(6,6,8)), im, band)
     d = ImageDraw.Draw(im)
+    WHITE=(252,248,240); SHADOW=(6,5,7)
+    def stext(xy, txt, font, fill, direction="rtl", shadow=2):
+        d.text((xy[0]+shadow, xy[1]+shadow), txt, font=font, fill=SHADOW, direction=direction, language="ar")
+        d.text(xy, txt, font=font, fill=fill, direction=direction, language="ar")
     d.rectangle([54,470,60,546], fill=K.SAND)
-    d.text((78,452), name, font=K.F("Tajawal-Black.ttf",66), fill=K.PAPER, direction="rtl", language="ar")
+    fn = K.F("Tajawal-Black.ttf", 66)
+    stext((78,452), name, fn, WHITE, shadow=3)
     fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",17)
     x=80
     for ch in sub.upper():
-        d.text((x,556), ch, font=fs, fill=K.shade(K.SAND,0.85)); x += d.textlength(ch,font=fs)+3.4
-    d.text((54,46), "دُكّان", font=K.F("Tajawal-Bold.ttf",19), fill=K.SAND, direction="rtl", language="ar")
+        d.text((x+1,557), ch, font=fs, fill=SHADOW)
+        d.text((x,556), ch, font=fs, fill=(246,232,208)); x += d.textlength(ch,font=fs)+3.4
+    stext((54,46), "دُكان", K.F("Tajawal-Bold.ttf",19), WHITE, shadow=2)
     fc = K.F("Tajawal-Regular.ttf",17); right=W-54; phrase="© جمال أيمن"
     pw = d.textlength(phrase, font=fc, direction="rtl", language="ar")
-    d.text((right-pw, H-52), phrase, font=fc, fill=K.DIM, direction="rtl", language="ar")
+    stext((right-pw, H-52), phrase, fc, WHITE, shadow=2)
     yw = d.textlength("٢٠٢٦", font=fc, direction="ltr", language="ar")
-    d.text((right-pw-yw-9, H-52), "٢٠٢٦", font=fc, fill=K.DIM, direction="ltr", language="ar")
+    d.text((right-pw-yw-9+2, H-52+2), "٢٠٢٦", font=fc, fill=SHADOW, direction="ltr", language="ar")
+    d.text((right-pw-yw-9, H-52), "٢٠٢٦", font=fc, fill=WHITE, direction="ltr", language="ar")
     return im
 
 def add_light(im, box, color, blur, gain=1.0):
@@ -129,33 +143,34 @@ def taper(pts,w0,w1):
 
 def dragon_layer():
     lay = Image.new("RGBA",(900,720),(0,0,0,0)); d = ImageDraw.Draw(lay)
-    DARK=(26,12,10,255); MID=(40,20,16,255)
-    S=(620,286); A=(452,54); B=(596,40); C=(706,108)
-    V1=(536,150); V2=(656,156); V3=(690,236)
-    # الجناح البعيد
-    d.polygon([(578,282),(600,150),(660,168),(648,262)], fill=(40,20,16,255))
-    # الجناح القريب
-    d.polygon([S,(560,140),A,V1,B,V2,C,V3], fill=DARK)
-    for tip in (A,B,C):
-        d.polygon(taper(bez(S,((S[0]+tip[0])/2+8,(S[1]+tip[1])/2),tip,10),13,2), fill=MID)
+    DARK=(26,12,10,255); MID=(44,22,18,255)
+    S=(632,268)                      # أعلى الكتف
+    T1=(474,64); T2=(620,34)
+    V1=(548,112); V2=(716,238)
+    # الجناح البعيد (ورا، أغمق شوية)
+    d.polygon([(604,258),(452,116),(534,150),(556,80),(586,252)], fill=(46,22,18,255))
+    # الجناح القريب: من الكتف ولبرّه
+    d.polygon([S,T1,V1,T2,V2], fill=DARK)
+    for tip in (T1,T2):
+        d.polygon(taper(bez(S,((S[0]+tip[0])/2+6,(S[1]+tip[1])/2),tip,12),20,3), fill=MID)
     # الجسم
     d.ellipse([524,268,706,378], fill=DARK)
     # الرقبة
-    d.polygon(taper(bez((664,296),(736,222),(774,158)),40,22), fill=DARK)
-    # الراس
-    d.ellipse([750,116,812,168], fill=DARK)
-    d.polygon([(800,132),(866,142),(864,158),(802,160)], fill=DARK)
-    d.polygon([(802,158),(858,160),(852,176),(800,170)], fill=(48,24,18,255))
-    d.polygon(taper(bez((792,122),(776,98),(758,90)),8,3), fill=DARK)
-    d.polygon(taper(bez((772,128),(752,108),(730,104)),7,3), fill=DARK)
+    d.polygon(taper(bez((668,296),(742,224),(778,168)),42,24), fill=DARK)
+    # الراس: طويل وضيق من قدام
+    d.polygon([(756,148),(812,152),(876,168),(872,182),(806,186),(760,180)], fill=DARK)
+    d.polygon([(812,152),(872,168),(866,176),(810,172)], fill=MID)      # الفك السفلي
+    d.polygon([(756,146),(800,140),(806,156),(758,160)], fill=DARK)     # الجمجمة
+    d.polygon(taper(bez((768,148),(742,120),(714,112)),9,3), fill=DARK) # قرن
+    d.polygon(taper(bez((786,144),(772,122),(756,112)),7,3), fill=DARK)
     # الديل + طرف سهم
     d.polygon(taper(bez((540,348),(420,394),(300,342)),36,6), fill=DARK)
     d.polygon([(306,342),(252,326),(272,344),(252,360)], fill=DARK)
-    # رجلين
-    d.polygon(taper([(596,372),(582,454),(574,480)],20,6), fill=DARK)
-    d.polygon(taper([(670,372),(694,450),(702,474)],19,6), fill=DARK)
+    # رجلين مطويّة تحت (طاير)
+    d.polygon(taper([(596,372),(586,440),(578,462)],19,6), fill=DARK)
+    d.polygon(taper([(672,372),(692,438),(700,458)],18,6), fill=DARK)
     # عين
-    d.ellipse([812,136,830,150], fill=(252,214,150,255))
+    d.ellipse([818,160,834,172], fill=(252,214,150,255))
     return lay
 
 def zill():
