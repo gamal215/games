@@ -36,7 +36,7 @@
   "name": "打架",
   "sub": "火柴人乱斗",
   "short": "霓虹擂台上的火柴人，武器从天而降。",
-  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "long": "浏览器里的派对乱斗：武器往下掉，地板一块块塌，所有人都在把别人推出去。",
   "tags": [
    "Brawler",
    "Party",
@@ -47,7 +47,7 @@
   "name": "Драка",
   "sub": "Драка человечков",
   "short": "Человечки на неоновом ринге, оружие падает с неба.",
-  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "long": "Браузерный праздничный мордобой: падает оружие, проваливаются плиты, и все стараются вытолкнуть всех.",
   "tags": [
    "Brawler",
    "Party",
@@ -58,7 +58,7 @@
   "name": "ケナカ",
   "sub": "棒人間の乱闘",
   "short": "ネオンのリングの棒人間、空から武器が降る。",
-  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "long": "ブラウザのパーティ格闘。武器が降り、床が抜け、みんながみんなを押し出そうとする。",
   "tags": [
    "Brawler",
    "Party",

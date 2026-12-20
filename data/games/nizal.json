@@ -34,7 +34,7 @@
   "name": "对决",
   "sub": "一把剑，一个对手",
   "short": "手机上的快节奏决斗：一把剑，一个对手，看准时机。",
-  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "long": "一个不用任何库的小型格斗游戏：出招的时机就是一切。",
   "tags": [
    "Combat",
    "Quick",
@@ -45,7 +45,7 @@
   "name": "Низаль",
   "sub": "Один меч, один противник",
   "short": "Быстрая дуэль на телефоне: один меч, один противник, решает тайминг.",
-  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "long": "Крошечный файтинг без библиотек: всё решает момент удара.",
   "tags": [
    "Combat",
    "Quick",
@@ -56,7 +56,7 @@
   "name": "ニザール",
   "sub": "一振りの剣、一人の相手",
   "short": "スマホの速い決闘。一振りの剣、一人の相手、勝つのは間合い。",
-  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "long": "ライブラリを使わない小さな格闘ゲーム。殴るタイミングがすべてです。",
   "tags": [
    "Combat",
    "Quick",

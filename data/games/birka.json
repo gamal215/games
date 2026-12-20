@@ -36,7 +36,7 @@
   "name": "池塘",
   "sub": "摆好位置",
   "short": "把池塘放好，让圈内的建筑产出更多。每局三十秒。",
-  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "long": "一个小型决策游戏：一个池塘、很多建筑，位置决定一切。",
   "tags": [
    "Strategy",
    "Decision",
@@ -47,7 +47,7 @@
   "name": "Пруд",
   "sub": "Поставь точно",
   "short": "Поставь пруд так, чтобы здания в его круге давали больше. Раунд — тридцать секунд.",
-  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "long": "Маленькая игра решений: один пруд, много зданий, и всё решает место.",
   "tags": [
    "Strategy",
    "Decision",
@@ -58,7 +58,7 @@
   "name": "池",
   "sub": "うまく置こう",
   "short": "池を置いて、円の中の建物の生産を増やそう。1ラウンド30秒。",
-  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "long": "小さな判断のゲーム。池はひとつ、建物はたくさん、決めるのは置き場所です。",
   "tags": [
    "Strategy",
    "Decision",

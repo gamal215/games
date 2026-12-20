@@ -102,30 +102,42 @@ def stars(r):
     return '<span class="stars">' + on + off + '</span>'
 
 LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+PT_UNIT = {"en": ("min", "Open-ended"), "zh": ("分钟", "不限时"),
+           "ru": ("мин", "Без конца"), "ja": ("分", "エンドレス")}
 def playtime_txt(g, lang):
     v = g["playtime"]
     if lang == "ar":
         return v
+    unit, endless = PT_UNIT.get(lang, PT_UNIT["en"])
     if v == "مفتوح":
-        return "Open-ended"
-    v = v.translate(LAT).replace("دقايق", "min").replace("دقيقة", "min").strip()
-    return v
+        return endless
+    nums = re.findall(r"[٠-٩0-9]+", v)
+    if not nums:
+        return v.translate(LAT)
+    n = "".join(str(AR_DIG[c]) if c in AR_DIG else c for c in nums[0])
+    return f"{n} {unit}"
 
 def size_txt(g, lang):
     mb = g.get("size_mb") or 0
     if mb >= 1:
         v = (f"{mb:.1f}".rstrip("0").rstrip(".")) if mb < 10 else f"{mb:.0f}"
-        return (f"≈ {ad(v)} ميجا" if lang == "ar" else f"≈ {v} MB")
+        if lang == "ar":
+            return f"≈ {ad(v)} ميجا"
+        return f"≈ {v} МБ" if lang == "ru" else f"≈ {v} MB"
     kb = max(30, int(mb * 1000))
-    return (f"≈ {ad(kb)} كيلو" if lang == "ar" else f"≈ {kb} KB")
+    if lang == "ar":
+        return f"≈ {ad(kb)} كيلو"
+    return f"≈ {kb} KB"
 
-def head(lang, title, desc, base, canon, og_img=None, extra=""):
+def head(lang, title, desc, base, canon, og_img=None, extra="", alts=None):
     brand = SITE['name_ar'] if lang == 'ar' else SITE['name_en']
     t = esc(title) if brand in title else f"{esc(title)} | {brand}"
     og = f"{URL}{og_img.lstrip('/')}" if og_img else ""
     alt = canon.replace("/en/", "/") if lang == "en" else canon.replace("/g/", "/en/g/")
     _u = URL.rstrip("/") + "/"
     _map = {"ar": _u, "en": _u + "en/", "zh": _u + "zh/", "ru": _u + "ru/", "ja": _u + "ja/"}
+    if alts:
+        _map = alts
     hl = "".join(f'<link rel="alternate" hreflang="{k}" href="{esc(v)}">' for k, v in _map.items())
     ogtags = ""
     if og:
@@ -229,7 +241,7 @@ def game_card(g, lang, base, lazy=True):
     rt = ad(f'{g["rating"]:.1f}'.replace(".", "٫")) if lang == "ar" else f'{g["rating"]:.1f}'
     tags = " ".join(d["tags"])
     lz = 'loading="lazy"' if lazy else ''
-    return (f'<a class="card" href="{base}g/{g["slug"]}.html" data-name="{esc(d["name"])} {esc(d["sub"])}" '
+    return (f'<a class="card" href="{base}{gurl(g, lang)}" data-name="{esc(d["name"])} {esc(d["sub"])}" '
             f'data-tags="{esc(tags)} {esc(d["short"])}" data-cat="{g["cat"]}" data-rating="{g["rating"]}" data-date="{g["released"]}">'
             f'<div class="ph"><img src="{base}covers-{CV}/{g["slug"]}.webp" alt="{esc(d["name"])}" width="720" height="405" '
             f'{lz}><span class="cap">{esc(d["name"])}</span></div>'
@@ -352,93 +364,121 @@ def short_play(g):
         return False
     return max(nums) < 3
 
+GCAT = {
+ "ar": CAT_AR, "en": CAT_EN,
+ "zh": {"action": "动作", "adventure": "冒险", "calm": "安静", "strategy": "策略", "arcade": "快速", "learn": "学习", "story": "故事"},
+ "ru": {"action": "Экшн", "adventure": "Приключение", "calm": "Спокойное", "strategy": "Стратегия", "arcade": "Быстрое", "learn": "Обучение", "story": "История"},
+ "ja": {"action": "アクション", "adventure": "冒険", "calm": "静か", "strategy": "戦略", "arcade": "短時間", "learn": "学習", "story": "物語"},
+}
+
+GT = {
+ "ar": dict(meta=("التصنيف", "وقت اللعب", "الحجم"), play="العب دلوقتي", dl="حمّل APK",
+   back="→ كل الألعاب", shots="من جوّه اللعبة", more="شوف كمان",
+   note="اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب.",
+   apkn="نسخة APK للتثبيت — {sz}، وتشتغل أوفلاين.",
+   bad="اللي مش حلو فيها: ", short="أقصر من ٣ دقايق",
+   rtitle="تقييم اللاعبين", rnone="لسه محدش قيّم اللعبة.", raria="قيّم اللعبة من ٥",
+   rph="ملاحظتك (اختياري)", rsend="ابعت التقييم"),
+ "en": dict(meta=("Category", "Play time", "Size"), play="Play now", dl="Download APK",
+   back="→ All games", shots="From inside the game", more="More games",
+   note="The game opens in the browser — no download, no account.",
+   apkn="An APK to install — {sz}, works offline.",
+   bad="What's not great: ", short="Under 3 minutes",
+   rtitle="Player ratings", rnone="Nobody has rated this game yet.", raria="Rate the game out of 5",
+   rph="Your note (optional)", rsend="Send rating"),
+ "zh": dict(meta=("分类", "游戏时长", "大小"), play="现在开玩", dl="下载 APK",
+   back="→ 全部游戏", shots="游戏里的画面", more="还有这些",
+   note="游戏直接在浏览器里打开，不用下载，也不用账号。",
+   apkn="APK 安装版 — {sz}，可以离线玩。",
+   bad="不足之处：", short="不到三分钟",
+   rtitle="玩家评分", rnone="还没有人给这个游戏打分。", raria="给游戏打分，满分五分",
+   rph="你的评语（可选）", rsend="提交评分"),
+ "ru": dict(meta=("Жанр", "Время игры", "Размер"), play="Играть", dl="Скачать APK",
+   back="→ Все игры", shots="Из самой игры", more="Ещё игры",
+   note="Игра открывается в браузере — без загрузки и без аккаунта.",
+   apkn="APK для установки — {sz}, работает офлайн.",
+   bad="Что не очень: ", short="Меньше трёх минут",
+   rtitle="Оценки игроков", rnone="Игру ещё никто не оценил.", raria="Оцени игру от 1 до 5",
+   rph="Твой комментарий (необязательно)", rsend="Отправить оценку"),
+ "ja": dict(meta=("ジャンル", "プレイ時間", "サイズ"), play="今すぐ遊ぶ", dl="APK をダウンロード",
+   back="→ すべてのゲーム", shots="ゲームの中から", more="こちらもどうぞ",
+   note="ブラウザで開くだけで遊べます。ダウンロードもアカウントも要りません。",
+   apkn="インストール用の APK — {sz}、オフラインで動きます。",
+   bad="いまいちなところ：", short="3分未満",
+   rtitle="プレイヤーの評価", rnone="まだ誰も評価していません。", raria="5点満点で評価",
+   rph="ひとこと（任意）", rsend="評価を送る"),
+}
+
+def gurl(g, lang):
+    """مسار صفحة اللعبة بالنسبة لجذر الموقع."""
+    return ("g/" if lang == "ar" else lang + "/g/") + g["slug"] + ".html"
+
 def game_page(g, lang):
     base = "../" if lang == "ar" else "../../"
     d = L(g, lang)
-    cat = (CAT_AR if lang == "ar" else CAT_EN)[g["cat"]]
-    canon = (URL + f'g/{g["slug"]}.html') if lang == "ar" else (URL + f'en/g/{g["slug"]}.html')
+    t = GT[lang]
+    cat = GCAT[lang][g["cat"]]
+    canon = URL + gurl(g, lang)
     size = size_txt(g, lang)
-    rt = ad(f'{g["rating"]:.1f}'.replace(".", "٫")) if lang == "ar" else f'{g["rating"]:.1f}'
-    if lang == "ar":
-        meta = [("التصنيف", cat), ("وقت اللعب", g["playtime"]), ("الحجم", size)]
-        play, dl, back, shots_t, more = "العب دلوقتي", "حمّل APK", "→ كل الألعاب", "من جوّه اللعبة", "شوف كمان"
-        note = "اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب."
-        apk_note = f'<div class="note">نسخة APK للتثبيت — {ad(g.get("apk_mb", ""))} ميجا، وتشتغل أوفلاين.</div>'
-        apk_small = f'{ad(g.get("apk_mb", ""))} ميجا'
-    else:
-        meta = [("Category", cat), ("Play time", playtime_txt(g, "en")), ("Size", size)]
-        play, dl, back, shots_t, more = "Play now", "Download APK", "→ All games", "From inside the game", "More games"
-        note = "The game opens in the browser — no download, no account."
-        apk_note = f'<div class="note">An APK to install — {g.get("apk_mb", "")} MB, works offline.</div>'
-        apk_small = f'{g.get("apk_mb", "")} MB'
-    meta_html = ""
-    for k, v in meta:
-        if False:
-            pass
-        else:
-            meta_html += f'<span>{esc(k)}: {esc(v)}</span>'
+    meta = [(t["meta"][0], cat), (t["meta"][1], playtime_txt(g, lang)), (t["meta"][2], size)]
+    meta_html = "".join(f'<span>{esc(k)}: {esc(v)}</span>' for k, v in meta)
     shot_file = os.path.join(B, "shots", g["slug"] + "-1.webp")
     shots_html = (f'<img src="{base}shots/{g["slug"]}-1.webp" alt="{esc(d["name"])}" loading="lazy" width="720" height="405">'
                   if os.path.exists(shot_file) else "")
-    tags = "".join(f'<span>{esc(t)}</span>' for t in d["tags"])
+    tags = "".join(f'<span>{esc(x)}</span>' for x in d["tags"])
     tl = []
     if d.get("bad"):
-        tl.append(("اللي مش حلو فيها: " if lang == "ar" else "What's not great: ") + d["bad"])
+        tl.append(t["bad"] + d["bad"])
     if short_play(g):
-        tl.append("أقصر من ٣ دقايق" if lang == "ar" else "Under 3 minutes")
+        tl.append(t["short"])
     twolines = ('<ul class="honest">' + "".join(f"<li>{esc(x)}</li>" for x in tl) + "</ul>") if tl else ""
     apk = ""
+    apk_note = ""
     if g.get("apk"):
-        apk = f'<a class="btn s" href="{esc(g["apk"])}" rel="noopener">{dl} <small>{apk_small}</small></a>'
-    if lang == "ar":
-        ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
-                   f'<h2>تقييم اللاعبين</h2>'
-                   f'<p class="rate-line" id="rate-line">لسه محدش قيّم اللعبة.</p>'
-                   f'<div class="stars-show" id="stars-show" hidden></div>'
-                   f'<div class="stars" role="group" aria-label="قيّم اللعبة من ٥">'
-                   + "".join(f'<button type="button" data-s="{i}" aria-label="{i} من ٥">★</button>' for i in range(1, 6)) +
-                   f'</div>'
-                   f'<textarea id="rate-text" maxlength="600" rows="2" placeholder="ملاحظتك (اختياري)"></textarea>'
-                   f'<button type="button" class="btn s" id="rate-send">ابعت التقييم</button>'
-                   f'<p class="rate-msg" id="rate-msg" hidden></p></section>')
-    else:
-        ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
-                   f'<h2>Player ratings</h2>'
-                   f'<p class="rate-line" id="rate-line">Nobody has rated this game yet.</p>'
-                   f'<div class="stars-show" id="stars-show" hidden></div>'
-                   f'<div class="stars" role="group" aria-label="Rate the game out of 5">'
-                   + "".join(f'<button type="button" data-s="{i}" aria-label="{i} out of 5">★</button>' for i in range(1, 6)) +
-                   f'</div>'
-                   f'<textarea id="rate-text" maxlength="600" rows="2" placeholder="Your note (optional)"></textarea>'
-                   f'<button type="button" class="btn s" id="rate-send">Send rating</button>'
-                   f'<p class="rate-msg" id="rate-msg" hidden></p></section>')
+        sz = (f'{ad(g.get("apk_mb", ""))} ميجا' if lang == "ar" else
+              (f'{g.get("apk_mb", "")} МБ' if lang == "ru" else f'{g.get("apk_mb", "")} MB'))
+        apk = f'<a class="btn s" href="{esc(g["apk"])}" rel="noopener">{t["dl"]} <small>{sz}</small></a>'
+        apk_note = f'<div class="note">{esc(t["apkn"].format(sz=sz))}</div>'
+    ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
+               f'<h2>{t["rtitle"]}</h2>'
+               f'<p class="rate-line" id="rate-line">{t["rnone"]}</p>'
+               f'<div class="stars-show" id="stars-show" hidden></div>'
+               f'<div class="stars" role="group" aria-label="{esc(t["raria"])}">'
+               + "".join(f'<button type="button" data-s="{i}" aria-label="{i}/5">★</button>' for i in range(1, 6)) +
+               f'</div>'
+               f'<textarea id="rate-text" maxlength="600" rows="2" placeholder="{esc(t["rph"])}"></textarea>'
+               f'<button type="button" class="btn s" id="rate-send">{t["rsend"]}</button>'
+               f'<p class="rate-msg" id="rate-msg" hidden></p></section>')
     rel = [x for x in GAMES if x["cat"] == g["cat"] and x["slug"] != g["slug"]][:4]
     if len(rel) < 3:
         rel += [x for x in GAMES if x["slug"] != g["slug"] and x not in rel][:3 - len(rel)]
     rel_html = "\n".join(game_card(x, lang, base) for x in rel)
+    others = [x for x in GAMES if x["slug"] != g["slug"]]
+    alt = [g["en"]["name"] if lang == "ar" else g["ar"]["name"]]
     schema = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": d["name"],
-                         "alternateName": (g["en"]["name"] if lang == "ar" else g["ar"]["name"]),
+                         "alternateName": alt[0],
                          "description": d["long"], "url": canon, "image": f"{URL}og-{CV}/{g['slug']}.jpg",
                          "genre": cat, "applicationCategory": "Game", "operatingSystem": "Any (browser)",
-                         "inLanguage": ["ar", "en"], "author": {"@type": "Person", "name": "جمال أيمن"},
+                         "inLanguage": LANGS, "author": {"@type": "Person", "name": "جمال أيمن"},
                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP",
                                     "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
+    alts = {k: URL + gurl(g, k) for k in LANGS}
     return head(lang, f'{d["name"]} — {d["sub"]}', d["short"], base, canon, f'og-{CV}/{g["slug"]}.jpg',
-                f'<script type="application/ld+json">{schema}</script>') + header(lang, base) + f"""
+                f'<script type="application/ld+json">{schema}</script>', alts) + header(lang, base) + f"""
 <main class="wrap">
-<a class="back" href="{base}index.html">{back}</a>
+<a class="back" href="{base}index.html">{t["back"]}</a>
 <div class="cover"><img src="{base}covers-{CV}/{g['slug']}.webp" alt="{esc(d['name'])}" width="720" height="405"></div>
 <div class="dhead"><h1>{esc(d['name'])}</h1><div class="sub">{esc(d['sub'])}</div></div>
 <div class="meta">{meta_html}</div>
 <p class="lead">{esc(d['long'])}</p>
-<div class="actions">{f'<a class="btn p" href="{esc(g["url"])}" rel="noopener">{play} ←</a>' if g.get('url') else ''}{apk}</div>
-<div class="note">{note}</div>
-{f'<div class="note">{apk_note}</div>' if g.get('apk') else ''}
+<div class="actions">{f'<a class="btn p" href="{esc(g["url"])}" rel="noopener">{t["play"]} ←</a>' if g.get('url') else ''}{apk}</div>
+<div class="note">{t["note"]}</div>
+{apk_note}
 <div class="tags">{tags}</div>
 {twolines}
 {ratebox}
-{f'<section class="sec"><div class="sec-h"><h2>{shots_t}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
-<section class="sec"><div class="sec-h"><h2>{more}</h2></div><div class="grid">{rel_html}</div></section>
+{f'<section class="sec"><div class="sec-h"><h2>{t["shots"]}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
+<section class="sec"><div class="sec-h"><h2>{t["more"]}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
 """ + footer(lang, base)
 
@@ -774,8 +814,8 @@ write("en/index.html", home("en"))
 for _l in ("zh", "ru", "ja"):
     write(f"{_l}/index.html", home(_l))
 for g in GAMES:
-    write(f'g/{g["slug"]}.html', game_page(g, "ar"))
-    write(f'en/g/{g["slug"]}.html', game_page(g, "en"))
+    for _l in LANGS:
+        write(gurl(g, _l), game_page(g, _l))
 write("terms.html", terms("ar"))
 write("en/terms.html", terms("en"))
 write("submit.html", submit("ar"))
@@ -792,7 +832,7 @@ write("about.html", about("ar"))
 write("en/about.html", about("en"))
 
 urls = ["", "terms.html", "submit.html", "about.html", "en/", "en/terms.html", "en/submit.html", "en/about.html"]
-urls += [f'g/{g["slug"]}.html' for g in GAMES] + [f'en/g/{g["slug"]}.html' for g in GAMES]
+urls += [gurl(g, _l) for g in GAMES for _l in LANGS]
 urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html", "wall.html", "en/wall.html", "dev.html", "en/dev.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:

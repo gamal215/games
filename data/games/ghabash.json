@@ -36,7 +36,7 @@
   "name": "微光水面",
   "sub": "只映光的水",
   "short": "只映光的水面上的游戏：拖动行走，点击发光。",
-  "long": "One scene, black water, and light that appears as you get close.",
+  "long": "一个场景，黑色的水，靠近才出现的光。",
   "tags": [
    "Calm",
    "Light",
@@ -47,7 +47,7 @@
   "name": "Габаш",
   "sub": "Вода, что отражает только свет",
   "short": "Игра по воде, что отражает только свет: тяни, чтобы идти, касайся, чтобы светиться.",
-  "long": "One scene, black water, and light that appears as you get close.",
+  "long": "Одна сцена, чёрная вода и свет, который появляется, когда подходишь ближе.",
   "tags": [
    "Calm",
    "Light",
@@ -58,7 +58,7 @@
   "name": "ガバシュ",
   "sub": "光だけを映す水",
   "short": "光だけを映す水の上のゲーム。ドラッグで歩き、触れて光る。",
-  "long": "One scene, black water, and light that appears as you get close.",
+  "long": "場面はひとつ、黒い水、近づくと現れる光。",
   "tags": [
    "Calm",
    "Light",

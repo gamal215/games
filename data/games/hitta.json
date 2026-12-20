@@ -36,7 +36,7 @@
   "name": "一小块",
   "sub": "画出土地，村庄自己建起来",
   "short": "画出水、沙、作物和房屋；村庄从相邻的东西长出来。",
-  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "long": "一次涂一格，村子就自己变样：清真寺、磨坊、码头、棕榈。四种时段，还有动物、船和走路的人。",
   "tags": [
    "Calm",
    "Building",
@@ -47,7 +47,7 @@
   "name": "Хитта",
   "sub": "Раскрась землю — деревня построится сама",
   "short": "Раскрась воду, песок, посевы и дома — деревня растёт из соседства.",
-  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "long": "Красишь по клетке за раз, и деревня меняется сама: мечеть, мельница, причал, пальмы. Четыре времени суток, животные, лодки и люди в пути.",
   "tags": [
    "Calm",
    "Building",
@@ -58,7 +58,7 @@
   "name": "ヒッタ",
   "sub": "土地を塗れば村が建つ",
   "short": "水、砂、作物、家を塗る。村は隣り合うものから育つ。",
-  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "long": "1マスずつ塗ると、村がひとりでに変わっていく。モスク、水車小屋、桟橋、ヤシの木。4つの時間帯、動物、舟、歩く人びと。",
   "tags": [
    "Calm",
    "Building",

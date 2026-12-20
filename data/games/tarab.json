@@ -36,7 +36,7 @@
   "name": "塔拉布",
   "sub": "乌德琴、奈伊笛与手鼓",
   "short": "乌德琴、奈伊笛和手鼓是武器，旋律就是连击。",
-  "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
+  "long": "节奏游戏和格斗同时进行：踩准拍子，打中敌人。旋律由代码在希贾兹调式上生成，画面是平面海报风。",
   "tags": [
    "Rhythm",
    "Combat",
@@ -47,7 +47,7 @@
   "name": "Тараб",
   "sub": "Уд, най и табла",
   "short": "Уд, най и табла — оружие, мелодия — комбо.",
-  "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
+  "long": "Ритм-игра и драка сразу: попадай в ритм, бей врага. Мелодии генерируются кодом на макаме хиджаз, вид — плоский плакат.",
   "tags": [
    "Rhythm",
    "Combat",
@@ -58,7 +58,7 @@
   "name": "タラブ",
   "sub": "ウード、ネイ、タブラ",
   "short": "ウード、ネイ、タブラが武器。旋律がコンボ。",
-  "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
+  "long": "リズムゲームでありながら戦い。拍を取って敵を打つ。旋律はヒジャーズのマカームでコードが生成し、絵はフラットなポスター調。",
   "tags": [
    "Rhythm",
    "Combat",

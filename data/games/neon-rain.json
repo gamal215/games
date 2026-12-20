@@ -36,7 +36,7 @@
   "name": "霓虹街",
   "sub": "夜里的湿街",
   "short": "夜里湿漉漉的霓虹街。走到尽头。",
-  "long": "One street: rain, neon, and a walk to the end of it.",
+  "long": "一条街：雨、霓虹，一直走到尽头。",
   "tags": [
    "Quick",
    "Neon",
@@ -47,7 +47,7 @@
   "name": "Неоновая улица",
   "sub": "Мокрая улица ночью",
   "short": "Мокрая неоновая улица ночью. Дойди до её конца.",
-  "long": "One street: rain, neon, and a walk to the end of it.",
+  "long": "Одна улица: дождь, неон и дорога до её конца.",
   "tags": [
    "Quick",
    "Neon",
@@ -58,7 +58,7 @@
   "name": "ネオン街",
   "sub": "夜の濡れた通り",
   "short": "夜の濡れたネオン街。その果てまで行く。",
-  "long": "One street: rain, neon, and a walk to the end of it.",
+  "long": "一本の通り。雨とネオン、そして端まで歩く。",
   "tags": [
    "Quick",
    "Neon",

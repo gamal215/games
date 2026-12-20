@@ -36,7 +36,7 @@
   "name": "墨之场",
   "sub": "小小画布游戏",
   "short": "小小的画布游戏，没有库，也不联网。",
-  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "long": "一个小小的布上水墨实验，打开就能玩。",
   "tags": [
    "Quick",
    "Canvas",
@@ -47,7 +47,7 @@
   "name": "Чернильный полигон",
   "sub": "Крошечная игра на холсте",
   "short": "Крошечная игра на холсте — без библиотек и без сети.",
-  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "long": "Небольшой эксперимент с тушью по холсту, открывается мгновенно.",
   "tags": [
    "Quick",
    "Canvas",
@@ -58,7 +58,7 @@
   "name": "インクの広場",
   "sub": "小さなキャンバスゲーム",
   "short": "ライブラリも通信もない、小さなキャンバスゲーム。",
-  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "long": "画布に墨を置く小さな実験。開いた瞬間に遊べます。",
   "tags": [
    "Quick",
    "Canvas",
