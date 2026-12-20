@@ -213,13 +213,13 @@ def game_page(g, lang):
     size = size_txt(g, lang)
     rt = ad(f'{g["rating"]:.1f}'.replace(".", "٫")) if lang == "ar" else f'{g["rating"]:.1f}'
     if lang == "ar":
-        meta = [("التصنيف", cat), ("تقييمنا", rt + " / ٥"), ("وقت اللعب", g["playtime"]), ("الحجم", size)]
+        meta = [("التصنيف", cat), ("تقييمنا", stars(g["rating"])), ("وقت اللعب", g["playtime"]), ("الحجم", size)]
         play, dl, back, shots_t, more = "العب دلوقتي", "حمّل APK", "→ كل الألعاب", "من جوّه اللعبة", "شوف كمان"
         note = "اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب."
         apk_note = f'<div class="note">نسخة APK للتثبيت — {ad(g.get("apk_mb", ""))} ميجا، وتشتغل أوفلاين.</div>'
         apk_small = f'{ad(g.get("apk_mb", ""))} ميجا'
     else:
-        meta = [("Category", cat), ("Our rating", rt + " / 5"), ("Play time", playtime_txt(g, "en")), ("Size", size)]
+        meta = [("Category", cat), ("Our rating", stars(g["rating"])), ("Play time", playtime_txt(g, "en")), ("Size", size)]
         play, dl, back, shots_t, more = "Play now", "Download APK", "→ All games", "From inside the game", "More games"
         note = "The game opens in the browser — no download, no account."
         apk_note = f'<div class="note">An APK to install — {g.get("apk_mb", "")} MB, works offline.</div>'
@@ -340,9 +340,9 @@ def submit(lang):
 <li>غلاف أو صورة من جوّه اللعبة — إحنا نظبّط المقاس.</li>
 <li>التصنيف ووقت اللعب التقريبي.</li>
 </ul>
-<h2>ابعت</h2>
-<p>افتح مسألة على GitHub بالمعلومات دي، وهنرد عليك هناك:</p>
-<p><a class="btn p" href="{esc(iss)}" target="_blank" rel="noopener">قدّم لعبتك على GitHub</a></p>
+<h2>الاستقبال</h2>
+<div class="box"><b>قريبًا: استقبال ألعاب المبرمجين.</b><br>
+<span>الفورم هيفتح هنا، وكل لعبة بتعدّي على فحص قبل النشر. لحد ساعتها المتجر فيه ألعاب جمال أيمن بس.</span></div>
 <p class="note">مفيش رسوم، ومفيش حاجة بتتباع في المتجر.</p>
 </main>"""
     else:
@@ -361,9 +361,9 @@ def submit(lang):
 <h2>What we need</h2>
 <ul><li>The name and one line describing it.</li><li>A play link, and a download link if there is one.</li>
 <li>A cover or one screenshot — we handle the size.</li><li>A category and a rough play time.</li></ul>
-<h2>Send it</h2>
-<p>Open an issue on GitHub with those details and we will answer there:</p>
-<p><a class="btn p" href="{esc(iss)}" target="_blank" rel="noopener">Submit on GitHub</a></p>
+<h2>Intake</h2>
+<div class="box"><b>Coming soon: developer submissions.</b><br>
+<span>The form opens here, and every game passes a check before it is published. Until then the store holds Gamal Ayman's games only.</span></div>
 <p class="note">No fees, and nothing is sold in the store.</p>
 </main>"""
     return head(lang, title, desc, base, canon) + header(lang, base) + body + footer(lang, base)
