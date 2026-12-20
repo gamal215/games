@@ -188,3 +188,12 @@ try{
   });
   load();
 })();
+
+/* أوفلاين خفيف — بس على https، وبنسخة الأصول الحالية */
+(function(){
+  if(!('serviceWorker' in navigator) || location.protocol!=='https:') return;
+  var me=document.currentScript && document.currentScript.src;
+  if(!me) return;
+  var sw=me.replace(/assets\/app-[a-f0-9]+\.js/, 'sw.js');
+  navigator.serviceWorker.register(sw,{scope:sw.replace(/sw\.js$/,'')}).catch(function(){});
+})();

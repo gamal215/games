@@ -590,6 +590,9 @@ def wallpage(lang):
 </main>'''
     return head(lang, wt[0], wt[1], base, canon) + header(lang, base) + body + footer(lang, base)
 
+_sw = open(os.path.join(B, "sw.tpl.js"), encoding="utf-8").read().replace("__V__", V)
+open(os.path.join(B, "sw.js"), "w", encoding="utf-8").write(_sw)
+
 def write(path, s):
     p = os.path.join(B, path)
     d = os.path.dirname(p)
