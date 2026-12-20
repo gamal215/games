@@ -1,0 +1,33 @@
+{
+ "slug": "ghabash",
+ "order": 19,
+ "featured": false,
+ "cat": "calm",
+ "rating": 4.0,
+ "size_mb": 0.2,
+ "playtime": "١٠ دقايق",
+ "released": "2026-12-19",
+ "url": "https://gamal215.github.io/ghabash/",
+ "ar": {
+  "name": "غَبَش",
+  "sub": "مية ما بتعكسش غير النور",
+  "short": "لعبة على مية ما بتعكسش غير النور: اسحب بإيدك تمشي، ولمس تشعّ.",
+  "long": "مشهد واحد، مية سودة، ونور بيظهر لما تقرب. لعبة هادية بتتفرّج فيها أكتر ما بتلعبها.",
+  "tags": [
+   "هادي",
+   "ضوء",
+   "تجربة"
+  ]
+ },
+ "en": {
+  "name": "Ghabash",
+  "sub": "Water that reflects only light",
+  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "long": "One scene, black water, and light that appears as you get close.",
+  "tags": [
+   "Calm",
+   "Light",
+   "Experiment"
+  ]
+ }
+}

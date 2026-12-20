@@ -1,0 +1,33 @@
+{
+ "slug": "dusk-slice",
+ "order": 21,
+ "featured": false,
+ "cat": "story",
+ "rating": 4.5,
+ "size_mb": 0.1,
+ "playtime": "٢–٣ دقايق",
+ "released": "2026-12-20",
+ "url": "https://gamal215.github.io/dusk-slice/",
+ "ar": {
+  "name": "ختم الغسق: الفصل الأول",
+  "sub": "الكتاب اللي بلا اسم",
+  "short": "عيّنة قصيرة قابلة للعب من رواية «ختم الغسق»: ٢–٣ دقايق، وقرار في الآخر.",
+  "long": "المدينة كلها نسيت أسماءها. تسأل اللي في الشارع، وتقرا السِّجِلّ، وتدفع التمن من ذكرى. عيّنة من الفصل الأول من رواية ختم الغسق — تأليف جمال أيمن.",
+  "tags": [
+   "حكاية",
+   "قرار",
+   "من رواية"
+  ]
+ },
+ "en": {
+  "name": "Seal of Dusk: Chapter One",
+  "sub": "The book with no name",
+  "short": "A short playable slice of the novel Seal of Dusk: two or three minutes, and a choice.",
+  "long": "The city has forgotten its names. Ask the people in the street, read the record, and pay with a memory. A slice of chapter one of the novel by Gamal Ayman.",
+  "tags": [
+   "Story",
+   "Choice",
+   "From a novel"
+  ]
+ }
+}

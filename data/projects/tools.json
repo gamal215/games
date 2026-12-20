@@ -1,0 +1,17 @@
+{
+ "slug": "tools",
+ "order": 2,
+ "cat": "أدوات",
+ "accent": "#6b5a2e",
+ "ar": {
+  "name": "أدوات جمال",
+  "short": "كل الأدوات المجانية اللي عملها في مكان واحد — عربي وخفيف.",
+  "tag": "أدوات"
+ },
+ "en": {
+  "name": "Gamal's Tools",
+  "short": "All his free tools in one place, in Arabic, and light.",
+  "tag": "Tools"
+ },
+ "url": "https://gamal215.github.io/tools/"
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "thonis",
+ "order": 6,
+ "featured": false,
+ "cat": "adventure",
+ "rating": 3.5,
+ "size_mb": 8.2,
+ "playtime": "٣٠–٦٠ دقيقة",
+ "released": "2026-12-11",
+ "url": "https://thonis-v5.pages.dev/",
+ "ar": {
+  "name": "ثونيس الغارقة",
+  "sub": "جزيرة وطوف وبحر",
+  "short": "جزيرة وطوف وبحر: ممالك وتجار وقراصنة ووحوش بحرية، ومدينة غارقة تحت المية.",
+  "long": "تبدأ على شط: تجمع خشب وحجر وليف، تبني طوف، وتعدّي على مدينة ثونيس الغارقة. أربع ممالك بمراسي وتجار، قراصنة، بحرية، وحية بحرية مستنياك.",
+  "tags": [
+   "مغامرة",
+   "بحر",
+   "بقاء"
+  ]
+ },
+ "en": {
+  "name": "Thonis",
+  "sub": "Island, raft and sea",
+  "short": "Island, raft and sea: kingdoms, traders, pirates and sea monsters.",
+  "long": "Start on a shore: gather wood, stone and fibre, build a raft and cross to the sunken city of Thonis. Four kingdoms with ports and traders, pirates, a navy and a sea serpent.",
+  "tags": [
+   "Adventure",
+   "Sea",
+   "Survival"
+  ]
+ }
+}

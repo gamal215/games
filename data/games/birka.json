@@ -1,0 +1,33 @@
+{
+ "slug": "birka",
+ "order": 15,
+ "featured": false,
+ "cat": "strategy",
+ "rating": 4.0,
+ "size_mb": 0.1,
+ "playtime": "٥ دقايق",
+ "released": "2026-12-15",
+ "url": "https://gamal215.github.io/mistara/birka/",
+ "ar": {
+  "name": "البركة",
+  "sub": "حطّها في أحسن مكان",
+  "short": "حطّ البركة في أحسن مكان: كل مبني جوا الدايرة إنتاجه بيتضاعف ٢٫٢. جولة ٣٠ ثانية.",
+  "long": "لعبة قرار صغيرة: البركة واحدة والمباني كتير، والمكان هو اللي بيفرق. جولة ٣٠ ثانية ونتيجة في الآخر.",
+  "tags": [
+   "استراتيجية",
+   "قرار",
+   "سريعة"
+  ]
+ },
+ "en": {
+  "name": "The Pond",
+  "sub": "Place it well",
+  "short": "Place the pond so buildings inside its circle produce more. Thirty-second rounds.",
+  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "tags": [
+   "Strategy",
+   "Decision",
+   "Quick"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "hares-almasalla",
+ "order": 12,
+ "featured": false,
+ "cat": "action",
+ "rating": 3.5,
+ "size_mb": 5.4,
+ "playtime": "١٠–٢٠ دقيقة",
+ "released": "2026-12-14",
+ "url": "https://gamal215.github.io/hares-almasalla/",
+ "ar": {
+  "name": "حارس المسلّة",
+  "sub": "احمي المسلّة من الغيلان",
+  "short": "احمي المسلّة من الغيلان، موجة ورا موجة، بلمسة واحدة.",
+  "long": "بطل مصري بيدافع عن مسلّة قديمة والغيلان جاية من كل ناحية. موجات بتصعّب، وكل موجة بتحتاج حركة أسرع.",
+  "tags": [
+   "أكشن",
+   "موجات",
+   "مصر"
+  ]
+ },
+ "en": {
+  "name": "Guardian of the Obelisk",
+  "sub": "Hold the obelisk",
+  "short": "Guard an obelisk from ghouls, wave after wave, with one thumb.",
+  "long": "An Egyptian hero defends an old obelisk while ghouls come from every side. Each wave asks for faster hands.",
+  "tags": [
+   "Action",
+   "Waves",
+   "Egypt"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "mada",
+ "order": 9,
+ "featured": false,
+ "cat": "action",
+ "rating": 4.0,
+ "size_mb": 1.0,
+ "playtime": "١٥–٣٠ دقيقة",
+ "released": "2026-12-15",
+ "url": "https://gamal215.github.io/mada/",
+ "ar": {
+  "name": "مدى",
+  "sub": "عالم أنمي صغير",
+  "short": "اجمع ٨ شظايا من المرج وشارع الكرز والصحراء والأطلال، وواجه سيد العتمة.",
+  "long": "عالم أنمي ٣دي صغير بتمشيه: مرج، شارع كرز، صحراء وأطلال. فيه عصا تحرّك، أربع مهارات بوقت تهدئة، ومخلوق بيطاردك، وفي الآخر سيد العتمة.",
+  "tags": [
+   "أكشن",
+   "أنمي",
+   "عالم صغير"
+  ]
+ },
+ "en": {
+  "name": "Mada",
+  "sub": "A small anime world",
+  "short": "Gather eight shards from meadow, cherry street, desert and ruins, then face the lord of darkness.",
+  "long": "A small 3D anime world you walk: meadow, cherry street, desert and ruins, with a joystick, four cooldown skills, a creature that chases you, and a boss at the end.",
+  "tags": [
+   "Action",
+   "Anime",
+   "Small world"
+  ]
+ }
+}

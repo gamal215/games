@@ -1,0 +1,33 @@
+{
+ "slug": "bla-leil",
+ "order": 8,
+ "featured": false,
+ "cat": "adventure",
+ "rating": 4.0,
+ "size_mb": 5.4,
+ "playtime": "٣٠–٤٥ دقيقة",
+ "released": "2026-12-08",
+ "url": "https://gamal215.github.io/bla-leil/",
+ "ar": {
+  "name": "بلا ليل",
+  "sub": "قفز على أسطح القاهرة",
+  "short": "قفز بين أسطح القاهرة المملوكية، والقمر فوق. ميتروفانيا في المتصفح.",
+  "long": "لعبة ميتروفانيا في المتصفح: قفز، سقوط، وأسطح متوصّلة، والقمر فوق القاهرة القديمة. خفيفة وبتفتح على طول من غير تحميل.",
+  "tags": [
+   "ميتروفانيا",
+   "قفز",
+   "قاهرة"
+  ]
+ },
+ "en": {
+  "name": "Bla Leil",
+  "sub": "Rooftops of Cairo",
+  "short": "A rooftop metroidvania over Mamluk Cairo, moon above.",
+  "long": "Jump and fall across connected rooftops over old Cairo. It opens in the browser with nothing to install.",
+  "tags": [
+   "Metroidvania",
+   "Platformer",
+   "Cairo"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "souq",
+ "order": 14,
+ "featured": false,
+ "cat": "learn",
+ "rating": 4.0,
+ "size_mb": 0.1,
+ "playtime": "٥–١٠ دقايق",
+ "released": "2026-12-15",
+ "url": "https://gamal215.github.io/mistara/souq/",
+ "ar": {
+  "name": "سوق الخضار",
+  "sub": "لعبة ترتيب للأطفال",
+  "short": "اسحب كل حاجة لسلّتها: فاكهة وورقيات وخضار. ٣ قلوب، ومن غير ولا كلمة إنجليزي.",
+  "long": "لعبة أطفال بلا كلام: سهم بيرسم نفسه بيوريك فين تحطّ كل حاجة. مناسبة لأول مرة يمسك الموبايل.",
+  "tags": [
+   "أطفال",
+   "تعليمي",
+   "ترتيب"
+  ]
+ },
+ "en": {
+  "name": "Veggie Market",
+  "sub": "A sorting game for kids",
+  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
+  "tags": [
+   "Kids",
+   "Learning",
+   "Sorting"
+  ]
+ }
+}

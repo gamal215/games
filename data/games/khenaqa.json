@@ -1,0 +1,33 @@
+{
+ "slug": "khenaqa",
+ "order": 13,
+ "featured": false,
+ "cat": "action",
+ "rating": 4.0,
+ "size_mb": 0.1,
+ "playtime": "٥–١٥ دقيقة",
+ "released": "2026-12-15",
+ "url": "https://gamal215.github.io/khenaqa/",
+ "ar": {
+  "name": "خناقة",
+  "sub": "ستيك مان في حلبة نيون",
+  "short": "ستيك مان في حلبة نيون وأسلحة بتقع من السما. إنت و٣ بوتات، واللي يقع يخسر.",
+  "long": "لعبة خناقة حزبية على المتصفح: تقع أسلحة وبلاط بيتهد، وكل واحد بيحاول يزقّ التاني برّا. بتفتح على طول وبتشتغل على الموبايل.",
+  "tags": [
+   "خناقة",
+   "حزبية",
+   "نيون"
+  ]
+ },
+ "en": {
+  "name": "Khenaqa",
+  "sub": "Stickman brawl",
+  "short": "Stickmen in a neon ring with weapons falling from the sky.",
+  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "tags": [
+   "Brawler",
+   "Party",
+   "Neon"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "sawti",
+ "order": 7,
+ "cat": "أدوات",
+ "accent": "#2e5a7a",
+ "ar": {
+  "name": "صوتي",
+  "short": "اكتب كلامك بالعربي واسمعه بصوت — بيشتغل على الجهاز.",
+  "tag": "أدوات"
+ },
+ "en": {
+  "name": "Sawti",
+  "short": "Type Arabic and hear it read aloud, on the device.",
+  "tag": "Tools"
+ },
+ "url": "https://gamal215.github.io/sawti/"
+}

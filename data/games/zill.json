@@ -1,0 +1,33 @@
+{
+ "slug": "zill",
+ "order": 2,
+ "featured": false,
+ "cat": "strategy",
+ "rating": 4.5,
+ "size_mb": 0.8,
+ "playtime": "٤٥–٩٠ دقيقة",
+ "released": "2026-12-09",
+ "url": "https://gamal215.github.io/zill/",
+ "ar": {
+  "name": "ظِلّ التِّنِّين",
+  "sub": "عرش الرمل",
+  "short": "أربع بيوت على عرش الرمل، تنانين، وخيانة. امشي الطريق واختار مين يوقف معاك.",
+  "long": "عالم عربي أصلي: الصحرا الحمرا، واحة النخل، ممر التنين، وحجر الشمس. معسكرك بيطلّع عساكر، والبيوت بتتحارب وبتتصالح — والتنين مستني على العرش.",
+  "tags": [
+   "استراتيجية",
+   "عالم مفتوح",
+   "تنانين"
+  ]
+ },
+ "en": {
+  "name": "Shadow of the Dragon",
+  "sub": "Throne of Sand",
+  "short": "Four houses, dragons and a throne of sand. Pick who stands with you.",
+  "long": "An original Arab world: red desert, palm oasis, dragon pass, sun stone. Your camp raises soldiers, the houses fight and make peace, and a dragon waits on the throne.",
+  "tags": [
+   "Strategy",
+   "Open world",
+   "Dragons"
+  ]
+ }
+}

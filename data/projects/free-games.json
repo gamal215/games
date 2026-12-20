@@ -1,0 +1,17 @@
+{
+ "slug": "free-games",
+ "order": 5,
+ "cat": "مجاني",
+ "accent": "#4a6b3a",
+ "ar": {
+  "name": "صفحة المجاني",
+  "short": "ألعاب وعروض مجانية بتتحدّث، ونسخ محفوظة من العروض اللي خلصت.",
+  "tag": "مجاني"
+ },
+ "en": {
+  "name": "Free Finds",
+  "short": "Free games and offers, updated, with saved copies of expired ones.",
+  "tag": "Free"
+ },
+ "url": "https://gamal215.github.io/mistara/free-games/"
+}

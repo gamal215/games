@@ -1,0 +1,17 @@
+{
+ "slug": "noor",
+ "order": 1,
+ "cat": "تعليم",
+ "accent": "#2f6f5e",
+ "ar": {
+  "name": "منصة نور",
+  "short": "منصة تعلّم عربي للمرحلة الابتدائية: دروس، تدريبات، وبوابة ولي أمر.",
+  "tag": "تعليم"
+ },
+ "en": {
+  "name": "Noor Platform",
+  "short": "An Arabic learning platform for primary school: lessons, practice and a parent portal.",
+  "tag": "Learning"
+ },
+ "url": "https://noor-platform-19f.pages.dev/"
+}

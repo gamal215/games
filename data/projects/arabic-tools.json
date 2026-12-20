@@ -1,0 +1,17 @@
+{
+ "slug": "arabic-tools",
+ "order": 3,
+ "cat": "أدوات",
+ "accent": "#3a4a6b",
+ "ar": {
+  "name": "أدوات عربية",
+  "short": "مكتبات عربية صغيرة: تشكيل، تفقيط، عروض، بحث، وشعر — بلا أي مكتبة خارجية.",
+  "tag": "كود"
+ },
+ "en": {
+  "name": "Arabic Tools",
+  "short": "Small Arabic libraries: diacritics, number words, prosody, search and poetry layout.",
+  "tag": "Code"
+ },
+ "url": "https://gamal215.github.io/arabic-tools/"
+}

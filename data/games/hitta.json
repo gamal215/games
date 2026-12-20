@@ -1,0 +1,33 @@
+{
+ "slug": "hitta",
+ "order": 3,
+ "featured": false,
+ "cat": "calm",
+ "rating": 4.5,
+ "size_mb": 3.8,
+ "playtime": "مفتوح",
+ "released": "2026-12-09",
+ "url": "https://gamal215.github.io/hitta/",
+ "ar": {
+  "name": "حِتّة",
+  "sub": "الوّن أرضك والقرية تكبر لوحدها",
+  "short": "الوّن أرضك: مية ورمل وزرع وبيوت، والقرية بتكبر لوحدها حسب اللي حواليها. مفيش وقت ولا خسارة.",
+  "long": "ترسم بلاطة بلاطة، والقرية بتتغيّر من غير ما تطلب: جامع، طاحونة، مرسى، نخل. أربع أوقات في اليوم، وحيوانات ومراكب وناس بتمشي.",
+  "tags": [
+   "هادي",
+   "بناء",
+   "قرية نيلية"
+  ]
+ },
+ "en": {
+  "name": "Hitta",
+  "sub": "Paint your land, the village builds itself",
+  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "tags": [
+   "Calm",
+   "Building",
+   "Nile village"
+  ]
+ }
+}

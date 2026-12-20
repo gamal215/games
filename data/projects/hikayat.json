@@ -1,0 +1,17 @@
+{
+ "slug": "hikayat",
+ "order": 4,
+ "cat": "أطفال",
+ "accent": "#8a4a6b",
+ "ar": {
+  "name": "حكايات",
+  "short": "موقع الطفل يعمل حكايته فيلم كرتون: عوالم وشخصيات ومشاهد.",
+  "tag": "أطفال"
+ },
+ "en": {
+  "name": "Hikayat",
+  "short": "A child builds their own cartoon: worlds, characters and scenes.",
+  "tag": "Kids"
+ },
+ "url": "https://gamal215.github.io/hikayat/"
+}

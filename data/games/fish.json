@@ -1,0 +1,33 @@
+{
+ "slug": "fish",
+ "order": 16,
+ "featured": false,
+ "cat": "calm",
+ "rating": 4.0,
+ "size_mb": 0.1,
+ "playtime": "١٥–٣٠ دقيقة",
+ "released": "2026-12-14",
+ "url": "https://gamal215.github.io/mistara/fish/",
+ "ar": {
+  "name": "جزيرة الصياد",
+  "sub": "صيد ومواسم وجزر",
+  "short": "١٠ أنواع سمك في ٤ مستويات، سوق، مهام، و٤٥ ثانية في الجولة — و٦ جزر بكل واحدة شط وناس.",
+  "long": "تقف على الشط، ترمي السنارة، وتشدّ. في مواسم وطقس ومراكب رايحة جاية، ومهام بتفتح حاجات جديدة، وطوف بين الجزر.",
+  "tags": [
+   "هادي",
+   "صيد",
+   "جزر"
+  ]
+ },
+ "en": {
+  "name": "Fisher's Island",
+  "sub": "Fishing, seasons, islands",
+  "short": "Ten fish in four rarities, a market, missions, and six islands each with its own coast.",
+  "long": "Stand on the shore, cast, and pull. Seasons and weather, boats passing, missions that open new things, and a raft between islands.",
+  "tags": [
+   "Calm",
+   "Fishing",
+   "Islands"
+  ]
+ }
+}

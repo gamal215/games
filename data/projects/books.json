@@ -1,0 +1,17 @@
+{
+ "slug": "books",
+ "order": 11,
+ "cat": "روايات",
+ "accent": "#6b2e2e",
+ "ar": {
+  "name": "الروايات",
+  "short": "ختم الغسق وغيرها — قراءة على Wattpad، ونسخة على itch.io.",
+  "tag": "روايات"
+ },
+ "en": {
+  "name": "Novels",
+  "short": "Seal of Dusk and more, on Wattpad and itch.io.",
+  "tag": "Novels"
+ },
+ "url": "https://www.wattpad.com/user/GamalAymanArabic"
+}

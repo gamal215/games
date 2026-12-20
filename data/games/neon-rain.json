@@ -1,0 +1,33 @@
+{
+ "slug": "neon-rain",
+ "order": 20,
+ "featured": false,
+ "cat": "arcade",
+ "rating": 4.0,
+ "size_mb": 0.2,
+ "playtime": "٥ دقايق",
+ "released": "2026-12-18",
+ "url": "https://gamal215.github.io/neon-rain/",
+ "ar": {
+  "name": "شارع النِّيون",
+  "sub": "شارع ليلي مبلول",
+  "short": "شارع ليلي مبلول ولافتات نيون — اوصل لآخر الشارع.",
+  "long": "لعبة شارع واحدة: مطر، نيون، ومشي لحد آخر الشارع. خفيفة وبتفتح على طول.",
+  "tags": [
+   "سريعة",
+   "نيون",
+   "مطر"
+  ]
+ },
+ "en": {
+  "name": "Neon Rain",
+  "sub": "A wet street at night",
+  "short": "A wet neon street at night. Get to the end of it.",
+  "long": "One street: rain, neon, and a walk to the end of it.",
+  "tags": [
+   "Quick",
+   "Neon",
+   "Rain"
+  ]
+ }
+}

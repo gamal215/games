@@ -1,0 +1,33 @@
+{
+ "slug": "masarat",
+ "order": 5,
+ "featured": false,
+ "cat": "learn",
+ "rating": 4.5,
+ "size_mb": 0.3,
+ "playtime": "١٥–٢٠ دقيقة",
+ "released": "2026-12-11",
+ "url": "https://gamal215.github.io/masarat/1956.html",
+ "ar": {
+  "name": "مسارات ١٩٥٦",
+  "sub": "قرارات مصر",
+  "short": "قرارات ١٩٥٦: اختار، وشوف كل طريق تاني كان هيوصل فين — من غير ما حد يقولك مين الصح.",
+  "long": "لعبة تاريخية بالورق والصور: بتقرا المشهد، بتاخد قرار، وبتشوف نتيجته، وبعدها بتشوف الطريق التاني كان هيوصل فين. عشرين دور وحوالي ١٥ دقيقة.",
+  "tags": [
+   "تعليمي",
+   "تاريخ",
+   "قرارات"
+  ]
+ },
+ "en": {
+  "name": "Masarat 1956",
+  "sub": "Decisions of Egypt",
+  "short": "1956 decisions: choose a path, then see where the other one led.",
+  "long": "A history game on paper and photographs: read the scene, decide, see what happens, then see the road you did not take. Twenty turns, about fifteen minutes.",
+  "tags": [
+   "Learning",
+   "History",
+   "Decisions"
+  ]
+ }
+}

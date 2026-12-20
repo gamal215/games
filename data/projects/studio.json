@@ -1,0 +1,17 @@
+{
+ "slug": "studio",
+ "order": 6,
+ "cat": "أدوات",
+ "accent": "#7a4a2e",
+ "ar": {
+  "name": "استوديو جمال",
+  "short": "اختار نوع اللعبة وشكلها، وطلّع لعبة صغيرة قابلة للعب في دقيقة.",
+  "tag": "أدوات"
+ },
+ "en": {
+  "name": "Gamal Studio",
+  "short": "Pick a game type and a look, get a small playable game in a minute.",
+  "tag": "Tools"
+ },
+ "url": "https://gamal215.github.io/studio/"
+}

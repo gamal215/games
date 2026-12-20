@@ -1,0 +1,17 @@
+{
+ "slug": "judhur",
+ "order": 10,
+ "cat": "أدوات",
+ "accent": "#5a4a2e",
+ "ar": {
+  "name": "جذور",
+  "short": "منظّم أسماء ونسب يعمل أوفلاين، بمستويات دليل ومصادر.",
+  "tag": "أدوات"
+ },
+ "en": {
+  "name": "Judhur",
+  "short": "An offline lineage organiser for Arabic names, with evidence levels.",
+  "tag": "Tools"
+ },
+ "url": "https://gamal215.github.io/judhur/"
+}

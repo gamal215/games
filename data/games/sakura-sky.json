@@ -1,0 +1,35 @@
+{
+ "slug": "sakura-sky",
+ "order": 7,
+ "featured": false,
+ "cat": "adventure",
+ "rating": 4.0,
+ "size_mb": 6.6,
+ "playtime": "مفتوح",
+ "released": "2026-11-30",
+ "url": "https://gamal215.github.io/sakura-sky/",
+ "apk": "https://github.com/gamal215/sakura-sky/releases/download/v1.0.0/2-sakura-sky-1.0.0-v28-f73abc11.apk",
+ "apk_mb": 5.9,
+ "ar": {
+  "name": "سماء الساكورا",
+  "sub": "عالم ياباني مفتوح",
+  "short": "عالم ياباني مفتوح ٣دي: ممالك وناس ومواسم وحروب — وفيه نسخة تتحمّلها وتلعب أوفلاين.",
+  "long": "ساموراي بيلفّ على يابان قديمة: قلعة، قرى، بوابات حمرا، وكرز. ممالك وأسماء وناس بتتكلم، ومواسم بتتغيّر، وحروب بتخلص بالصلح. فيه ملف APK تثبّته وتلعب من غير نت.",
+  "tags": [
+   "مغامرة",
+   "عالم مفتوح",
+   "أوفلاين"
+  ]
+ },
+ "en": {
+  "name": "Sakura Sky",
+  "sub": "A Japanese open world",
+  "short": "A Japanese open world in 3D: kingdoms, people, seasons and wars. An APK is available for offline play.",
+  "long": "A samurai walks an old Japan: a castle, villages, red gates and cherry trees. Kingdoms, named people who talk, seasons that change, and wars that end in peace. An APK installs it for offline play.",
+  "tags": [
+   "Adventure",
+   "Open world",
+   "Offline"
+  ]
+ }
+}

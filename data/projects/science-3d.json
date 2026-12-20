@@ -1,0 +1,17 @@
+{
+ "slug": "science-3d",
+ "order": 9,
+ "cat": "تعليم",
+ "accent": "#2e6b6b",
+ "ar": {
+  "name": "مجسمات علمية ٣دي",
+  "short": "الذرّة والمجموعة الشمسية وعالم الكم — بالعربي وبدون مكتبات.",
+  "tag": "تعليم"
+ },
+ "en": {
+  "name": "Science 3D",
+  "short": "The atom, the solar system and the quantum world, in Arabic.",
+  "tag": "Learning"
+ },
+ "url": "https://gamal215.github.io/science-3d/"
+}

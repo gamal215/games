@@ -1,0 +1,33 @@
+{
+ "slug": "myth",
+ "order": 17,
+ "featured": false,
+ "cat": "story",
+ "rating": 4.0,
+ "size_mb": 0.6,
+ "playtime": "٥–١٠ دقايق",
+ "released": "2026-12-13",
+ "url": "https://gamal215.github.io/myth/",
+ "ar": {
+  "name": "الميزان: معبد الرمل",
+  "sub": "خمس مشاعل قبل الفجر",
+  "short": "ولّع ٥ مشاعل قبل الفجر، والظل بيطاردك. خد بالك من العاصفة.",
+  "long": "لعبة ميثولوجيا مصرية: تمشي في معبد رملي في الليل، تجمع حطب، وتولّع المشاعل قبل الشمس. الظل بيلحقك، والعاصفة بتفرّق الحطب.",
+  "tags": [
+   "ميثولوجيا",
+   "ليل",
+   "مطاردة"
+  ]
+ },
+ "en": {
+  "name": "The Scale: Temple of Sand",
+  "sub": "Five torches before dawn",
+  "short": "Light five torches before dawn while a shadow follows you.",
+  "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
+  "tags": [
+   "Mythology",
+   "Night",
+   "Chase"
+  ]
+ }
+}

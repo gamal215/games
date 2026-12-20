@@ -1,0 +1,33 @@
+{
+ "slug": "ink-range",
+ "order": 18,
+ "featured": false,
+ "cat": "arcade",
+ "rating": 3.5,
+ "size_mb": 0.1,
+ "playtime": "دقيقة",
+ "released": "2026-12-09",
+ "url": "https://gamal215.github.io/ink-range/",
+ "ar": {
+  "name": "ميدان الحبر",
+  "sub": "لعبة كانفس صغيرة",
+  "short": "لعبة كانفس صغيرة بلا مكتبات ولا نت. تبدأ وتخلص في دقيقة.",
+  "long": "تجربة صغيرة: رسم بالحبر على كانفس، بلا أي مكتبة ولا طلب شبكة. بتفتح على طول.",
+  "tags": [
+   "سريعة",
+   "كانفس",
+   "خفيفة"
+  ]
+ },
+ "en": {
+  "name": "Ink Range",
+  "sub": "A tiny canvas game",
+  "short": "A tiny canvas game with no libraries and no network.",
+  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "tags": [
+   "Quick",
+   "Canvas",
+   "Light"
+  ]
+ }
+}

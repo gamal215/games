@@ -1,0 +1,33 @@
+{
+ "slug": "tarab",
+ "order": 4,
+ "featured": false,
+ "cat": "arcade",
+ "rating": 4.0,
+ "size_mb": 0.1,
+ "playtime": "١٠–٢٠ دقيقة",
+ "released": "2026-12-09",
+ "url": "https://gamal215.github.io/tarab/",
+ "ar": {
+  "name": "طرب",
+  "sub": "عود وناي وطبلة",
+  "short": "العود والناي والطبلة أسلحة، واللحن هو الكومبو. كل نغمة على مقام حجاز.",
+  "long": "لعبة إيقاع وقتال في نفس الوقت: تضرب على الوَنّة، وتضرب الخصم. الألحان متولّدة في الكود على مقام حجاز، والشكل بوستر مسطّح بخط عريض.",
+  "tags": [
+   "إيقاع",
+   "قتال",
+   "مزيكا"
+  ]
+ },
+ "en": {
+  "name": "Tarab",
+  "sub": "Oud, ney and tabla",
+  "short": "Oud, ney and tabla are the weapons; the melody is the combo.",
+  "long": "A rhythm game and a fight at once: hit the beat, hit the enemy. Melodies generated in code on the Hijaz maqam, in a flat poster look.",
+  "tags": [
+   "Rhythm",
+   "Combat",
+   "Music"
+  ]
+ }
+}

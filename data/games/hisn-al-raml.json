@@ -1,0 +1,33 @@
+{
+ "slug": "hisn-al-raml",
+ "order": 10,
+ "featured": false,
+ "cat": "action",
+ "rating": 4.0,
+ "size_mb": 2.3,
+ "playtime": "١٠–٢٠ دقيقة",
+ "released": "2026-12-09",
+ "url": "https://gamal215.github.io/hisn-al-raml/",
+ "ar": {
+  "name": "حصن الرمل",
+  "sub": "دافع عن البوابة",
+  "short": "دافع عن بوابة حصن في الصحرا: موجات، خمس أنواع أعداء، وبوس كل ٥ موجات.",
+  "long": "لعبة دفاع بإيد واحدة: العدو جاي على البوابة، وإنت بتضرب وتطوّر وتختار ترقية بعد كل موجة. دنيا بتتغيّر من الغروب لليل، وبراميل ومكافآت.",
+  "tags": [
+   "أكشن",
+   "دفاع",
+   "موجات"
+  ]
+ },
+ "en": {
+  "name": "Fort of Sand",
+  "sub": "Hold the gate",
+  "short": "Defend a desert fort gate: waves, five enemy types, a boss every fifth.",
+  "long": "A one-hand defence game: enemies come for the gate, you fight, upgrade, and pick a perk after each wave, from sunset into night.",
+  "tags": [
+   "Action",
+   "Defence",
+   "Waves"
+  ]
+ }
+}

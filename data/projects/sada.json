@@ -1,0 +1,17 @@
+{
+ "slug": "sada",
+ "order": 8,
+ "cat": "أدوات",
+ "accent": "#4a3a6b",
+ "ar": {
+  "name": "صدى",
+  "short": "مشغّل موسيقى عربي خفيف بواجهة زجاجية.",
+  "tag": "أدوات"
+ },
+ "en": {
+  "name": "Sada",
+  "short": "A light Arabic music player with a glass interface.",
+  "tag": "Tools"
+ },
+ "url": "https://gamal215.github.io/sada/"
+}

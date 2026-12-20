@@ -1,0 +1,33 @@
+{
+ "slug": "suhail",
+ "order": 1,
+ "featured": true,
+ "cat": "adventure",
+ "rating": 4.5,
+ "size_mb": 23,
+ "playtime": "٢٠–٤٠ دقيقة",
+ "released": "2026-12-18",
+ "url": "https://gamal215.github.io/suhail/",
+ "ar": {
+  "name": "سُهيل",
+  "sub": "حَيّ في مدينة ما بتنام",
+  "short": "حَيّ مصريّ في مدينة أنمي ما بتنام: امشي في الشارع المبلول، كلّم نور، واعرف الحكاية.",
+  "long": "شارع مبلول، لافتات لسه شغالة، وفيه حد واقف مستنيك. تمشي بإيدك، تلف الكاميرا، وتكلّم نور. مدينة كاملة على الموبايل من غير تحميل ولا حساب.",
+  "tags": [
+   "مغامرة",
+   "مدينة أنمي",
+   "مشي واستكشاف"
+  ]
+ },
+ "en": {
+  "name": "Suhail",
+  "sub": "A neighbourhood in a city that never sleeps",
+  "short": "An anime city street that never sleeps: walk it, talk to Nour, follow the story.",
+  "long": "A wet street, neon still on, and someone waiting for you. Drag to walk, turn the camera, talk to Nour. A whole city on a phone, no download, no account.",
+  "tags": [
+   "Adventure",
+   "Anime city",
+   "Exploration"
+  ]
+ }
+}

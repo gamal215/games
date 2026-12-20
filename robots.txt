@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gamal215.github.io/games/sitemap.xml
