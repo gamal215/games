@@ -95,3 +95,22 @@ try{
     });
   });
 })();
+
+/* عدّاد اللعب — Worker بسيط، مفيش توكن ولا سر */
+(function(){
+  var API='https://dokkan-ratings.becky-assistant.workers.dev';
+  var m=location.pathname.match(/g\/([a-z0-9-]+)\.html/);
+  var slug=m&&m[1];
+  var out=document.getElementById('plays');
+  if(!slug) return;
+  if(out){
+    fetch(API+'/stats?game='+slug).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.plays>0){ out.hidden=false; out.textContent=(document.documentElement.lang==='ar'?'اتفتحت ':'Opened ')+d.plays+(document.documentElement.lang==='ar'?' مرة':' times'); }
+    }).catch(function(){});
+  }
+  document.querySelectorAll('a.btn.p').forEach(function(a){
+    a.addEventListener('click',function(){
+      try{ navigator.sendBeacon(API+'/play', new Blob([JSON.stringify({game:slug})],{type:'application/json'})); }catch(e){}
+    });
+  });
+})();

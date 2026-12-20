@@ -175,7 +175,7 @@ def game_card(g, lang, base, lazy=True):
             f'<div class="ph"><img src="{base}covers-{CV}/{g["slug"]}.webp" alt="{esc(d["name"])}" width="720" height="405" '
             f'{lz}><span class="cap">{esc(d["name"])}</span></div>'
             f'<div class="b"><h3>{esc(d["name"])}</h3><div class="sub">{esc(d["sub"])}</div>'
-            f'<div class="meta"><span>{esc(cat)}</span></div>'
+            f'<div class="meta"><span id="plays" hidden></span><span>{esc(cat)}</span></div>'
             f'</div></a>')
 
 def proj_card(p, lang):

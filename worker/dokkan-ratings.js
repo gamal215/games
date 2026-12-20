@@ -33,6 +33,44 @@ export default {
 
     const slug = (url.searchParams.get("game") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
 
+
+    // ===== عدّاد اللعب =====
+    if (url.pathname === "/play" && req.method === "POST") {
+      let b; try { b = await req.json(); } catch (e) { return json({error:"bad json"},400,H); }
+      const g = (b.game || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+      if (!g) return json({ error: "game required" }, 400, H);
+      const ip = req.headers.get("CF-Connecting-IP") || "0.0.0.0";
+      const fp = await sha(ip + "|" + (req.headers.get("User-Agent") || "").slice(0, 120));
+      const now = Date.now();
+      const day = Math.floor(now / 86400000);
+      const seenKey = "seen:" + g + ":" + fp;
+      const seen = await env.RATINGS.get(seenKey);
+      const plays = parseInt((await env.RATINGS.get("plays:" + g)) || "0", 10) + 1;
+      await env.RATINGS.put("plays:" + g, String(plays));
+      if (!seen) {
+        const uniq = parseInt((await env.RATINGS.get("uniq:" + g)) || "0", 10) + 1;
+        await env.RATINGS.put("uniq:" + g, String(uniq));
+        await env.RATINGS.put(seenKey, "1", { expirationTtl: 2592000 });
+      } else {
+        const ret = parseInt((await env.RATINGS.get("ret:" + g)) || "0", 10) + 1;
+        await env.RATINGS.put("ret:" + g, String(ret));
+      }
+      const dk = "day:" + g + ":" + day;
+      const dc = parseInt((await env.RATINGS.get(dk)) || "0", 10) + 1;
+      await env.RATINGS.put(dk, String(dc), { expirationTtl: 86400 * 40 });
+      return json({ ok: true, plays, returning: !!seen }, 200, H);
+    }
+
+    if (url.pathname === "/stats") {
+      const g = slug;
+      if (!g) return json({ error: "game required" }, 400, H);
+      const plays = parseInt((await env.RATINGS.get("plays:" + g)) || "0", 10);
+      const uniq = parseInt((await env.RATINGS.get("uniq:" + g)) || "0", 10);
+      const ret = parseInt((await env.RATINGS.get("ret:" + g)) || "0", 10);
+      return json({ game: g, plays, players: uniq, returns: ret,
+                    returnRate: uniq ? Math.round((ret / uniq) * 100) : 0 }, 200, H);
+    }
+
     // قراءة التقييمات
     if (req.method === "GET") {
       if (!slug) return json({ error: "game required" }, 400, H);
