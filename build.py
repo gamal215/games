@@ -147,6 +147,7 @@ def header(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
     nav = (f'<a class="hide-s" href="{base}wall.html">{WALLT.get(lang, WALLT["en"])}</a>'
+           f'<a class="hide-s" href="{base}dev.html">{"حساب المطور" if lang == "ar" else "Developer"}</a>'
            f'<a class="hide-s" href="{base}terms.html">{t["nav"][0]}</a>'
            f'<a class="hide-s" href="{base}submit.html">{t["nav"][1]}</a>'
            f'<a class="hide-s" href="{base}about.html">{t["nav"][2]}</a>')
@@ -163,6 +164,7 @@ def footer(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
     links = (f'<a href="{base}wall.html">{WALLT.get(lang, WALLT["en"])}</a>'
+             f'<a href="{base}dev.html">{"حساب المطور" if lang == "ar" else "Developer"}</a>'
              f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
              f'<a href="{base}about.html">{t["nav"][2]}</a>'
              f'<a href="{base}log.html">{"السجل" if lang == "ar" else "Log"}</a>')
@@ -467,7 +469,7 @@ def submit(lang):
     if lang == "ar":
         body = f"""
 <main class="wrap prose"><h1>قدّم لعبتك</h1>
-<p class="date">الاستقبال فتح مبدئيًا — أول ما نوصل لمرحلة الاستقبال الكامل هنفتح فورم على المتجر.</p>
+<p class="date">الاستقبال مفتوح: ابعت لعبتك من الفورم تحت، وكل لعبة بتعدّي على مراجعة قبل النشر.</p>
 <p>دُكّان مش بيراقب الأفكار. لو لعبتك فيها رأي أو أيديولوجية أو أسلوب غريب، ده مش سبب للرفض. الرفض للضرر بس.</p>
 <h2>الشروط</h2>
 <ul>
@@ -485,15 +487,25 @@ def submit(lang):
 <li>التصنيف ووقت اللعب التقريبي.</li>
 </ul>
 <h2>الاستقبال</h2>
-<div class="box"><b>قريبًا: استقبال ألعاب المبرمجين.</b><br>
-<span>الفورم هيفتح هنا، وكل لعبة بتعدّي على فحص قبل النشر. لحد ساعتها المتجر فيه ألعاب جمال أيمن بس.</span></div>
+<h2>الاستقبال</h2>
+<form id="subform" class="subform">
+  <div class="field"><label for="s-title">اسم اللعبة</label><input id="s-title" maxlength="60" required></div>
+  <div class="field"><label for="s-url">لينك اللعب (https)</label><input id="s-url" type="url" dir="ltr" placeholder="https://" required></div>
+  <div class="field"><label for="s-desc">وصف اللعبة</label><textarea id="s-desc" rows="4" maxlength="600" required placeholder="إيه اللعبة، وإزاي بتتلعب، ووقت اللعب التقريبي."></textarea></div>
+  <div class="field"><label for="s-cat">التصنيف</label><select id="s-cat"><option value="action">أكشن</option><option value="puzzle">ألغاز</option><option value="story">قصة</option><option value="quick">سريعة</option><option value="world">عوالم</option></select></div>
+  <label class="chk"><input type="checkbox" id="s-rights"> <span>اللعبة والأصول كلها من حقّي، ومفيش فيها ضرر، وأنا مسؤول عنها.</span></label>
+  <button type="submit" class="btn s">ابعت اللعبة</button>
+  <p class="rate-msg" id="s-msg" hidden></p>
+  <p class="note">لازم يكون عندك حساب مطوّر. <a href="dev.html">افتح حساب</a> — مجاني، والنقاط اللي بتتجمع حبر على ورق جوّه المتجر بس.</p>
+</form>
+<p class="note">مفيش رسوم، ومفيش حاجة بتتباع في المتجر.</p>
 <div class="soon"><button type="button" class="btn s" disabled>اعمل نسختك</button><span>قريبًا</span></div>
 <p class="note">مفيش رسوم، ومفيش حاجة بتتباع في المتجر.</p>
 </main>"""
     else:
         body = f"""
 <main class="wrap prose"><h1>Submit a game</h1>
-<p class="date">Early intake — a full form opens when the store reaches its submission stage.</p>
+<p class="date">Intake is open: send your game with the form below, and every game is reviewed before it is published.</p>
 <p>DOKKAN does not police ideas. An opinion, an ideology or an unusual style is not a reason to refuse a game. Harm is.</p>
 <h2>The rules</h2>
 <ul>
@@ -507,8 +519,18 @@ def submit(lang):
 <ul><li>The name and one line describing it.</li><li>A play link, and a download link if there is one.</li>
 <li>A cover or one screenshot — we handle the size.</li><li>A category and a rough play time.</li></ul>
 <h2>Intake</h2>
-<div class="box"><b>Coming soon: developer submissions.</b><br>
-<span>The form opens here, and every game passes a check before it is published. Until then the store holds Gamal Ayman's games only.</span></div>
+<h2>Intake</h2>
+<form id="subform" class="subform">
+  <div class="field"><label for="s-title">Game name</label><input id="s-title" maxlength="60" required></div>
+  <div class="field"><label for="s-url">Play link (https)</label><input id="s-url" type="url" dir="ltr" placeholder="https://" required></div>
+  <div class="field"><label for="s-desc">About the game</label><textarea id="s-desc" rows="4" maxlength="600" required placeholder="What it is, how it plays, and a rough play time."></textarea></div>
+  <div class="field"><label for="s-cat">Category</label><select id="s-cat"><option value="action">Action</option><option value="puzzle">Puzzle</option><option value="story">Story</option><option value="quick">Quick</option><option value="world">World</option></select></div>
+  <label class="chk"><input type="checkbox" id="s-rights"> <span>The game and every asset are mine to publish, nothing in it causes harm, and I am responsible for it.</span></label>
+  <button type="submit" class="btn s">Send the game</button>
+  <p class="rate-msg" id="s-msg" hidden></p>
+  <p class="note">You need a developer account. <a href="dev.html">Create one</a> — free, and the points you collect are ink on paper inside the store only.</p>
+</form>
+<p class="note">No fees, and nothing is sold in the store.</p>
 <p class="note">No fees, and nothing is sold in the store.</p>
 </main>"""
     return head(lang, title, desc, base, canon) + header(lang, base) + body + footer(lang, base)
@@ -593,6 +615,58 @@ def wallpage(lang):
 _sw = open(os.path.join(B, "sw.tpl.js"), encoding="utf-8").read().replace("__V__", V)
 open(os.path.join(B, "sw.js"), "w", encoding="utf-8").write(_sw)
 
+
+DEVTX = {
+ "ar": dict(title="حساب المطور", kick="سجّل، قدّم ألعابك، وتابع لعبها وتقييماتها — وكسب نقاط تصرفها على مميزات جوّه المتجر.",
+   login="دخول", reg="حساب جديد", name="الاسم", email="البريد", pw="كلمة السر (٨ حروف على الأقل)",
+   send="كمّل", out="خروج", pts="نقاطك", slots="فتحات التقديم", subs="تقديماتك", none="مفيش تقديمات لسه.",
+   ledger="سجل النقاط", spend="اصرف نقاطك", slot="فتحة تقديم إضافية", feat="تمييز لعبة أسبوع",
+   submit="قدّم لعبة", points_note="النقاط حبر على ورق جوّه المتجر: مفيش تحويل، مفيش شراء، مفيش سحب، ومالهاش أي قيمة نقدية."),
+ "en": dict(title="Developer account", kick="Sign up, submit your games, follow their plays and ratings — and earn points you spend on perks inside the store.",
+   login="Sign in", reg="Create account", name="Name", email="Email", pw="Password (8+ characters)",
+   send="Continue", out="Sign out", pts="Your points", slots="Submission slots", subs="Your submissions", none="No submissions yet.",
+   ledger="Points history", spend="Spend points", slot="Extra submission slot", feat="Feature a game for a week",
+   submit="Submit a game", points_note="Points are ink on paper inside the store: no transfers, no buying, no withdrawal, and no cash value of any kind."),
+}
+
+def devpage(lang):
+    base = "" if lang == "ar" else "../"
+    t = DEVTX.get(lang, DEVTX["en"])
+    canon = URL + ("" if lang == "ar" else "en/") + "dev.html"
+    body = f'''<main class="wrap prose" id="dev">
+<h1>{esc(t["title"])}</h1>
+<p class="kick">{esc(t["kick"])}</p>
+
+<div id="dev-auth">
+  <div class="tabs"><button type="button" class="tab on" data-m="login">{esc(t["login"])}</button><button type="button" class="tab" data-m="reg">{esc(t["reg"])}</button></div>
+  <div class="field" id="f-name" hidden><label for="d-name">{esc(t["name"])}</label><input id="d-name" autocomplete="name"></div>
+  <div class="field"><label for="d-email">{esc(t["email"])}</label><input id="d-email" type="email" autocomplete="email" dir="ltr"></div>
+  <div class="field"><label for="d-pass">{esc(t["pw"])}</label><input id="d-pass" type="password" autocomplete="current-password" dir="ltr"></div>
+  <button type="button" class="btn s" id="d-go">{esc(t["send"])}</button>
+  <p class="rate-msg" id="d-msg" hidden></p>
+</div>
+
+<div id="dev-panel" hidden>
+  <div class="devtop"><b id="d-hello"></b><button type="button" class="btn s" id="d-out">{esc(t["out"])}</button></div>
+  <div class="devstats"><div><span class="k">{esc(t["pts"])}</span><span class="v" id="d-points">—</span></div>
+      <div><span class="k">{esc(t["slots"])}</span><span class="v" id="d-slots">—</span></div></div>
+  <h2>{esc(t["subs"])}</h2>
+  <ul class="sublist" id="d-subs"><li class="none">{esc(t["none"])}</li></ul>
+  <p><a class="btn s" href="{base}submit.html">{esc(t["submit"])}</a></p>
+  <h2>{esc(t["spend"])}</h2>
+  <div class="spendrow">
+    <button type="button" class="btn s" data-buy="slot">{esc(t["slot"])} · <span id="p-slot">40</span></button>
+    <button type="button" class="btn s" data-buy="feature">{esc(t["feat"])} · <span id="p-feat">60</span></button>
+  </div>
+  <p class="rate-msg" id="d-spendmsg" hidden></p>
+  <h2>{esc(t["ledger"])}</h2>
+  <ul class="ledger" id="d-ledger"></ul>
+  <p class="note">{esc(t["points_note"])}</p>
+</div>
+<script src="{base}assets/app-{V}.js" defer></script>
+</main>'''
+    return head(lang, t["title"], t["kick"], base, canon) + header(lang, base) + body + footer(lang, base)
+
 def write(path, s):
     p = os.path.join(B, path)
     d = os.path.dirname(p)
@@ -611,6 +685,8 @@ write("terms.html", terms("ar"))
 write("en/terms.html", terms("en"))
 write("submit.html", submit("ar"))
 write("en/submit.html", submit("en"))
+write("dev.html", devpage("ar"))
+write("en/dev.html", devpage("en"))
 write("wall.html", wallpage("ar"))
 write("en/wall.html", wallpage("en"))
 write("log.html", logpage("ar"))
@@ -620,7 +696,7 @@ write("en/about.html", about("en"))
 
 urls = ["", "terms.html", "submit.html", "about.html", "en/", "en/terms.html", "en/submit.html", "en/about.html"]
 urls += [f'g/{g["slug"]}.html' for g in GAMES] + [f'en/g/{g["slug"]}.html' for g in GAMES]
-urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html", "wall.html", "en/wall.html"]
+urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html", "log.html", "en/log.html", "wall.html", "en/wall.html", "dev.html", "en/dev.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"<url><loc>{URL}{u}</loc><changefreq>weekly</changefreq></url>")

@@ -197,3 +197,107 @@ try{
   var sw=me.replace(/assets\/app-[a-f0-9]+\.js/, 'sw.js');
   navigator.serviceWorker.register(sw,{scope:sw.replace(/sw\.js$/,'')}).catch(function(){});
 })();
+
+/* حساب المطور — الـWorker بتاع الحسابات. النقاط حبر على ورق جوّه المتجر. */
+(function(){
+  var root=document.getElementById('dev'); if(!root) return;
+  var API='https://dokkan-dev.becky-assistant.workers.dev';
+  var KEY='dokkan_dev', ar=document.documentElement.lang==='ar';
+  var tok=localStorage.getItem(KEY)||'';
+  var mode='login';
+  var auth=document.getElementById('dev-auth'), panel=document.getElementById('dev-panel');
+  var msg=document.getElementById('d-msg');
+  function say(el,txt){ if(!el) return; el.hidden=!txt; el.textContent=txt||''; }
+  function api(path,opt){
+    opt=opt||{};
+    opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{},tok?{'Authorization':'Bearer '+tok}:{});
+    return fetch(API+path,opt).then(function(r){return r.json().then(function(j){ j.__status=r.status; return j; })});
+  }
+  [].forEach.call(root.querySelectorAll('.tab'),function(t){
+    t.addEventListener('click',function(){
+      mode=t.getAttribute('data-m');
+      [].forEach.call(root.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===t)});
+      document.getElementById('f-name').hidden=(mode!=='reg');
+      document.getElementById('d-pass').setAttribute('autocomplete',mode==='reg'?'new-password':'current-password');
+    });
+  });
+  document.getElementById('d-go').addEventListener('click',function(){
+    var name=(document.getElementById('d-name').value||'').trim();
+    var email=(document.getElementById('d-email').value||'').trim();
+    var pw=document.getElementById('d-pass').value||'';
+    say(msg,'');
+    var body = mode==='reg' ? {name:name,email:email,pass:pw} : {email:email,pass:pw};
+    api(mode==='reg'?'/register':'/login',{method:'POST',body:JSON.stringify(body)}).then(function(d){
+      if(d && d.ok){ tok=d.token; localStorage.setItem(KEY,tok); load(); return; }
+      var map={taken:ar?'البريد ده متسجل قبل كده.':'That email already has an account.',
+               email:ar?'البريد مش صحيح.':'That email looks wrong.',
+               pw:ar?'كلمة السر قصيرة — ٨ حروف على الأقل.':'Password too short — 8 characters at least.',
+               name:ar?'الاسم قصير.':'Name too short.',
+               bad:ar?'البريد أو كلمة السر غلط.':'Wrong email or password.'};
+      say(msg,map[d&&d.error]||(ar?'حصلت مشكلة. جرّب تاني.':'Something went wrong. Try again.'));
+    }).catch(function(){ say(msg,ar?'مفيش اتصال.':'No connection.'); });
+  });
+  function load(){
+    if(!tok){ auth.hidden=false; panel.hidden=true; return; }
+    api('/me').then(function(d){
+      if(!d || d.__status===401){ tok=''; localStorage.removeItem(KEY); auth.hidden=false; panel.hidden=true; return; }
+      auth.hidden=true; panel.hidden=false;
+      document.getElementById('d-hello').textContent=d.name;
+      document.getElementById('d-points').textContent=ar?String(d.points).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}):d.points;
+      document.getElementById('d-slots').textContent=ar?String(d.slots).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}):d.slots;
+      if(d.prices){ document.getElementById('p-slot').textContent=d.prices.slot; document.getElementById('p-feat').textContent=d.prices.feature; }
+      var ul=document.getElementById('d-subs');
+      ul.innerHTML = (d.subs&&d.subs.length) ? d.subs.map(function(s){
+        var st={pending:ar?'قيد المراجعة':'In review',approved:ar?'منشورة':'Published',rejected:ar?'مرفوضة':'Declined'}[s.status]||s.status;
+        return '<li><b>'+s.title+'</b> <span class="chip">'+st+'</span> <span class="dim">'+s.at+'</span></li>';
+      }).join('') : '<li class="none">'+(ar?'مفيش تقديمات لسه.':'No submissions yet.')+'</li>';
+      var lg=document.getElementById('d-ledger');
+      lg.innerHTML=(d.ledger&&d.ledger.length)? d.ledger.map(function(x){
+        return '<li><b>'+(x.d>0?'+':'')+x.d+'</b> '+x.why+' <span class="dim">'+x.at+'</span></li>';
+      }).join('') : '<li class="none">'+(ar?'مفيش حركة نقاط لسه.':'No points activity yet.')+'</li>';
+    }).catch(function(){});
+  }
+  document.getElementById('d-out').addEventListener('click',function(){
+    tok=''; localStorage.removeItem(KEY); load();
+  });
+  [].forEach.call(root.querySelectorAll('[data-buy]'),function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.getAttribute('data-buy'), m=document.getElementById('d-spendmsg');
+      api('/spend',{method:'POST',body:JSON.stringify({item:item})}).then(function(d){
+        if(d&&d.ok){ say(m,ar?'تم. اتخصم من نقاطك.':'Done. Points deducted.'); load(); }
+        else if(d&&d.error==='points'){ say(m,ar?'النقاط مش كفاية.':'Not enough points.'); }
+        else if(d&&d.error==='game'){ say(m,ar?'اختار لعبة الأول.':'Pick a game first.'); }
+        else { say(m,ar?'مش عارف أصرف دلوقتي.':'Could not spend right now.'); }
+      }).catch(function(){ say(m,ar?'مفيش اتصال.':'No connection.'); });
+    });
+  });
+  load();
+})();
+
+/* فورم التقديم */
+(function(){
+  var f=document.getElementById('subform'); if(!f) return;
+  var API='https://dokkan-dev.becky-assistant.workers.dev';
+  var KEY='dokkan_dev', ar=document.documentElement.lang==='ar';
+  var m=document.getElementById('s-msg');
+  function say(t){ m.hidden=!t; m.textContent=t||''; }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var tok=localStorage.getItem(KEY)||'';
+    if(!tok){ say(ar?'لازم حساب مطوّر الأول — افتح حساب من صفحة «حساب المطور».':'You need a developer account first — create one on the developer page.'); return; }
+    var body={title:document.getElementById('s-title').value.trim(),
+              url:document.getElementById('s-url').value.trim(),
+              desc:document.getElementById('s-desc').value.trim(),
+              cat:document.getElementById('s-cat').value,
+              rights:document.getElementById('s-rights').checked};
+    say(ar?'بيبعت…':'Sending…');
+    fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&d.ok){ say(ar?'وصلت. هتراجعها وأرد عليك. النقاط: +':'Sent. I will review it and get back to you. Points: +'+d.note); f.reset(); }
+        else if(d&&d.error==='full'){ say(ar?'عندك تقديمات مفتوحة كتير — استنى المراجعة أو افتح فتحة إضافية بنقاطك.':'You have too many open submissions — wait for review or unlock an extra slot with points.'); }
+        else if(d&&d.error==='auth'){ say(ar?'الحساب مش متعرف — سجّل دخول تاني.':'Session expired — sign in again.'); }
+        else if(d&&d.error==='rights'){ say(ar?'لازم تأكد إن الحقوق حقّك.':'Please confirm the rights.'); }
+        else { say(ar?'مش عارف أبعت دلوقتي. جرّب تاني.':'Could not send right now. Try again.'); }
+      }).catch(function(){ say(ar?'مفيش اتصال.':'No connection.'); });
+  });
+})();

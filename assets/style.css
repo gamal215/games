@@ -245,3 +245,21 @@ html,body{overflow-x:hidden}
 .soon{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
 .soon .btn[disabled]{opacity:.45;cursor:not-allowed}
 .soon span{font-size:13px;opacity:.6}
+
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{background:none;border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{border-color:#ffd166;color:#ffd166}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.field label{font-size:13px;opacity:.75}
+.field input,.field textarea,.field select{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:inherit;border-radius:10px;padding:9px 11px;font:inherit;font-size:15px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:4px 0 14px;line-height:1.6}
+.devtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 14px}
+.devstats{display:flex;gap:12px;margin:0 0 8px}
+.devstats>div{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.devstats .k{display:block;font-size:12px;opacity:.65}
+.devstats .v{display:block;font-size:26px;font-weight:800;margin-top:4px}
+.sublist,.ledger{list-style:none;padding:0;margin:8px 0 0}
+.sublist li,.ledger li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sublist .chip{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,209,102,.16);color:#ffd166}
+.dim{opacity:.5;font-size:12px}
+.spendrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
