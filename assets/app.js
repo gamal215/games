@@ -302,3 +302,56 @@ try{
       }).catch(function(){ say(ar?'مفيش اتصال.':'No connection.'); });
   });
 })();
+
+/* مراجعة التقديمات — بمفتاح الإدارة */
+(function(){
+  var root=document.getElementById('admin'); if(!root) return;
+  var API='https://dokkan-dev.becky-assistant.workers.dev';
+  var ar=document.documentElement.lang==='ar';
+  var key=sessionStorage.getItem('dokkan_admin')||'';
+  var msg=document.getElementById('a-msg');
+  function say(t){ msg.hidden=!t; msg.textContent=t||''; }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function render(list, el, decided){
+    el.innerHTML = list.length ? list.map(function(s){
+      var acts = decided ? '' :
+        '<span class="admacts"><button type="button" class="btn s" data-ok="'+s.id+'">'+(ar?'موافقة':'Approve')+'</button>'+
+        '<button type="button" class="btn s" data-no="'+s.id+'">'+(ar?'رفض':'Reject')+'</button></span>';
+      var why = s.reason ? ' <span class="dim">'+(ar?'سبب: ':'Reason: ')+esc(s.reason)+'</span>' : '';
+      return '<li><b>'+esc(s.title)+'</b> <span class="dim">'+esc(s.dev)+' · '+esc(s.at)+'</span>'+
+             '<div class="admrow"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a></div>'+
+             '<div class="admrow dim">'+esc(s.desc)+'</div>'+why+acts+'</li>';
+    }).join('') : '<li class="none">'+(ar?'مفيش تقديمات في الانتظار.':'Nothing waiting.')+'</li>';
+  }
+  function load(){
+    if(!key){ say(ar?'محتاج مفتاح الإدارة.':'Admin key needed.'); return; }
+    fetch(API+'/admin/queue',{headers:{'X-Admin-Key':key}}).then(function(r){return r.json()}).then(function(d){
+      if(d && d.error==='auth'){ say(ar?'المفتاح غلط.':'Wrong key.'); return; }
+      say('');
+      render(d.pending||[], document.getElementById('a-pending'), false);
+      render(d.done||[], document.getElementById('a-done'), true);
+    }).catch(function(){ say(ar?'مفيش اتصال.':'No connection.'); });
+  }
+  function decide(id, status, reason){
+    fetch(API+'/admin/approve',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},
+      body:JSON.stringify({id:id,status:status,reason:reason||''})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&d.ok){ say(status==='approved'?(ar?'اتوافقت. هتظهر في البيلد الجاي.':'Approved. It appears on the next build.'):(ar?'اترفضت.':'Rejected.')); load(); }
+        else say(ar?'مش عارف أحفظ.':'Could not save.');
+      }).catch(function(){ say(ar?'مفيش اتصال.':'No connection.'); });
+  }
+  root.addEventListener('click', function(e){
+    var t=e.target;
+    if(t.getAttribute && t.getAttribute('data-ok')) decide(t.getAttribute('data-ok'),'approved','');
+    if(t.getAttribute && t.getAttribute('data-no')){
+      var r=prompt(ar?'سبب الرفض (بيتبعت للمطور):':'Reason for rejection (shown to the developer):');
+      if(r) decide(t.getAttribute('data-no'),'rejected',r);
+    }
+  });
+  document.getElementById('a-go').addEventListener('click', function(){
+    key=(document.getElementById('a-key').value||'').trim();
+    sessionStorage.setItem('dokkan_admin', key);
+    load();
+  });
+  if(key){ load(); }
+})();

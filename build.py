@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني صفحات المتجر من data/ — صفحة لكل لعبة، عربي وإنجليزي، مع SEO."""
-import json, os, glob, html, re, subprocess, collections
+import json, os, glob, html, re, subprocess, collections, urllib.request
 from urllib.parse import quote
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -8,6 +8,18 @@ SITE = json.load(open(os.path.join(B, "data/site.json"), encoding="utf-8"))
 GAMES = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(B, "data/games/*.json"))], key=lambda g: g["order"])
 PROJ = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(B, "data/projects/*.json"))], key=lambda g: g["order"])
 URL = SITE["url"].rstrip("/") + "/"
+DEV_API = "https://dokkan-dev.becky-assistant.workers.dev"
+
+def _fetch(path):
+    """بيقرا من الـWorker وقت البناء. لو الشبكة وقعت، البيلد بيكمّل من غيره."""
+    try:
+        with urllib.request.urlopen(DEV_API + path, timeout=6) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return {}
+
+PUBLISHED = (_fetch("/published") or {}).get("games", [])
+FEATURED = (_fetch("/featured") or {}).get("featured", [])
 import hashlib
 _css = open(os.path.join(B, "assets/style.css"), "rb").read()
 _js = open(os.path.join(B, "assets/app.js"), "rb").read()
@@ -224,6 +236,19 @@ def game_card(g, lang, base, lazy=True):
             f'<div class="meta"><span id="plays" hidden></span><span>{esc(cat)}</span></div>'
             f'</div></a>')
 
+DEV_CATS = {"action": ("أكشن", "Action"), "puzzle": ("ألغاز", "Puzzle"), "story": ("قصة", "Story"), "quick": ("سريعة", "Quick"), "world": ("عوالم", "World")}
+
+def dev_card(g, lang):
+    """كارت لعبة مطوّر منشورة — من غير غلاف، وبيفتح عند المطوّر."""
+    cat = DEV_CATS.get(g.get("cat"), ("لعبة", "Game"))[0 if lang == "ar" else 1]
+    tag = "من مطوّر" if lang == "ar" else "Community"
+    play = "العب" if lang == "ar" else "Play"
+    return (f'<a class="card dev" href="{esc(g["url"])}" target="_blank" rel="noopener" '
+            f'data-name="{esc(g["title"])} {esc(g.get("dev",""))}" data-tags="{esc(g.get("desc",""))[:120]}" data-cat="dev" data-date="{esc(g.get("at",""))}">'
+            f'<div class="ph devph"><span class="cap">{esc(g["title"])}</span><span class="devtag">{tag}</span></div>'
+            f'<div class="b"><h3>{esc(g["title"])}</h3><div class="sub">{esc(g.get("dev",""))} · {esc(cat)}</div>'
+            f'<div class="meta"><span>{play} ↗</span></div></div></a>')
+
 def proj_card(p, lang):
     d = p["ar"] if lang == "ar" else p["en"]
     return (f'<a class="pcard" style="--ac:{p["accent"]}" href="{esc(p["url"])}" target="_blank" rel="noopener">'
@@ -266,7 +291,18 @@ def home(lang):
     chip_html = "".join(f'<button class="chip" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in chips)
     sort_html = "".join(f'<option value="{v}">{t}</option>' for v, t in sort_opts)
     cards = "\n".join(game_card(g, lang, base, lazy=(i > 3)) for i, g in enumerate(GAMES))
+    if PUBLISHED:
+        cards += "\n" + "\n".join(dev_card(g, lang) for g in PUBLISHED)
     projs = "\n".join(proj_card(p, lang) for p in PROJ)
+    if FEATURED and lang in ("ar", "en"):
+        _ft = "مميّز من المطورين" if lang == "ar" else "Featured from developers"
+        _until = "لحد" if lang == "ar" else "until"
+        feat_html = ('<section class="sec"><div class="sec-h"><h2>' + _ft + '</h2></div><div class="featbox">' +
+                     "".join(f'<a href="{esc(f["url"])}" target="_blank" rel="noopener"><b>{esc(f["title"])}</b>'
+                             f'<span>{esc(f.get("by",""))} · {_until} {esc(f["until"])}</span></a>' for f in FEATURED) +
+                     '</div></section>')
+    else:
+        feat_html = ""
     schema = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name_ar"], "url": URL,
                          "inLanguage": ["ar", "en"], "publisher": {"@type": "Person", "name": "جمال أيمن"}}, ensure_ascii=False)
     return head(lang, title, desc, base, URL if lang == "ar" else URL + "en/", f"og-{CV}/{f['slug']}.jpg",
@@ -286,7 +322,7 @@ def home(lang):
   <select id="sort" aria-label="sort">{sort_html}</select>
 </div>
 <div class="chips" id="chips">{chip_html}</div>
-<div class="grid" id="grid">
+{feat_html}<div class="grid" id="grid">
 {cards}
 <div class="empty" id="empty" hidden>{empty}</div>
 </div>
@@ -695,6 +731,36 @@ def devpage(lang):
 </main>'''
     return head(lang, t["title"], t["kick"], base, canon) + header(lang, base) + body + footer(lang, base)
 
+
+ADMTX = {
+ "ar": dict(title="مراجعة التقديمات", kick="بمفتاح الإدارة بس. الطابور، والموافقة أو الرفض بسبب مكتوب.",
+   key="مفتاح الإدارة", go="افتح الطابور", pending="في الانتظار", done="اتحسمت",
+   approve="موافقة", reject="رفض", reason="سبب الرفض (بيتبعت للمطور)", none="مفيش تقديمات في الانتظار.",
+   note="الموافقة بتخلي اللعبة تظهر في المتجر بعد البيلد الجاي، وبتدي المطور +٥٠ نقطة."),
+ "en": dict(title="Review submissions", kick="Admin key only. The queue, and approve or reject with a written reason.",
+   key="Admin key", go="Open the queue", pending="Waiting", done="Decided",
+   approve="Approve", reject="Reject", reason="Reason (shown to the developer)", none="Nothing waiting.",
+   note="Approving makes the game appear in the store on the next build, and gives the developer +50 points."),
+}
+
+def adminpage(lang):
+    base = "" if lang == "ar" else "../"
+    t = ADMTX.get(lang, ADMTX["en"])
+    canon = URL + ("" if lang == "ar" else "en/") + "admin.html"
+    body = f'''<main class="wrap prose" id="admin">
+<h1>{esc(t["title"])}</h1>
+<p class="kick">{esc(t["kick"])}</p>
+<div class="field"><label for="a-key">{esc(t["key"])}</label><input id="a-key" type="password" dir="ltr" autocomplete="off"></div>
+<button type="button" class="btn s" id="a-go">{esc(t["go"])}</button>
+<p class="rate-msg" id="a-msg" hidden></p>
+<h2>{esc(t["pending"])}</h2>
+<ul class="sublist" id="a-pending"><li class="none">—</li></ul>
+<h2>{esc(t["done"])}</h2>
+<ul class="sublist" id="a-done"><li class="none">—</li></ul>
+<p class="note">{esc(t["note"])}</p>
+</main>'''
+    return head(lang, t["title"], t["kick"], base, canon) + header(lang, base) + body + footer(lang, base)
+
 def write(path, s):
     p = os.path.join(B, path)
     d = os.path.dirname(p)
@@ -713,6 +779,8 @@ write("terms.html", terms("ar"))
 write("en/terms.html", terms("en"))
 write("submit.html", submit("ar"))
 write("en/submit.html", submit("en"))
+write("admin.html", adminpage("ar"))
+write("en/admin.html", adminpage("en"))
 write("dev.html", devpage("ar"))
 write("en/dev.html", devpage("en"))
 write("wall.html", wallpage("ar"))

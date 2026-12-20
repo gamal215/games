@@ -180,10 +180,11 @@ async function handle(req, env) {
         d.slots = (d.slots || BASE_SLOTS) + 1;
         await env.RATINGS.put("dev:" + d.id, JSON.stringify(d));
       } else {
-        const gameId = clean(b.game, 60);
-        if (!gameId) return json({ error: "game" }, 400, H);
+        const subId = clean(b.sub, 40);
+        const s = subId ? await env.RATINGS.get("sub:" + subId, "json") : null;
+        if (!s || s.devId !== d.id) return json({ error: "game" }, 400, H);
         const until = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
-        await env.RATINGS.put("feat:" + d.id, JSON.stringify({ game: gameId, until }));
+        await env.RATINGS.put("feat:" + d.id, JSON.stringify({ title: s.title, url: s.url, by: d.name, until }));
       }
       const pts = await addPoints(env, d.id, -cost, item === "slot" ? "فتحة تقديم إضافية" : "تمييز لعبة أسبوع");
       return json({ ok: true, points: pts, slots: d.slots || BASE_SLOTS }, 200, H);
@@ -198,9 +199,38 @@ async function handle(req, env) {
       const s = await env.RATINGS.get("sub:" + clean(b.id, 40), "json");
       if (!s) return json({ error: "not found" }, 404, H);
       s.status = clean(b.status, 12) === "rejected" ? "rejected" : "approved";
+      s.reason = clean(b.reason, 200);
       await env.RATINGS.put("sub:" + s.id, JSON.stringify(s));
       if (s.status === "approved") await addPoints(env, s.devId, APPROVE_POINTS, "الموافقة على لعبة");
       return json({ ok: true, status: s.status }, 200, H);
+    }
+
+
+    // ===== المنشور للعامة =====
+    if (path === "/published" && req.method === "GET") {
+      const ids = (await env.RATINGS.get("queue", "json")) || [];
+      const out = [];
+      for (const sid of ids.slice(0, 100)) {
+        const s = await env.RATINGS.get("sub:" + sid, "json");
+        if (s && s.status === "approved") out.push({ title: s.title, url: s.url, desc: s.desc, cat: s.cat, dev: s.dev, at: s.at });
+      }
+      return json({ games: out }, 200, H);
+    }
+
+    // ===== الطابور للمراجعة =====
+    if (path === "/admin/queue" && req.method === "GET") {
+      const key = req.headers.get("X-Admin-Key") || "";
+      const real = await env.RATINGS.get("admin_key");
+      if (!real || key !== real) return json({ error: "auth" }, 401, H);
+      const ids = (await env.RATINGS.get("queue", "json")) || [];
+      const pending = [], done = [];
+      for (const sid of ids.slice(0, 200)) {
+        const s = await env.RATINGS.get("sub:" + sid, "json");
+        if (!s) continue;
+        const item = { id: s.id, title: s.title, url: s.url, desc: s.desc, cat: s.cat, dev: s.dev, at: s.at, status: s.status, reason: s.reason || "" };
+        (s.status === "pending" ? pending : done).push(item);
+      }
+      return json({ pending, done: done.slice(0, 30) }, 200, H);
     }
 
     // ===== مميزات المتجر (قراءة عامة) =====
