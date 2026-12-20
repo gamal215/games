@@ -31,5 +31,38 @@
    "Experiment"
   ],
   "bad": "No sound, and no saving progress."
+ },
+ "zh": {
+  "name": "微光水面",
+  "sub": "只映光的水",
+  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "long": "One scene, black water, and light that appears as you get close.",
+  "tags": [
+   "Calm",
+   "Light",
+   "Experiment"
+  ]
+ },
+ "ru": {
+  "name": "Габаш",
+  "sub": "Вода, что отражает только свет",
+  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "long": "One scene, black water, and light that appears as you get close.",
+  "tags": [
+   "Calm",
+   "Light",
+   "Experiment"
+  ]
+ },
+ "ja": {
+  "name": "ガバシュ",
+  "sub": "光だけを映す水",
+  "short": "A game on water that reflects only light: drag to walk, touch to glow.",
+  "long": "One scene, black water, and light that appears as you get close.",
+  "tags": [
+   "Calm",
+   "Light",
+   "Experiment"
+  ]
  }
 }

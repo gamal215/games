@@ -30,5 +30,38 @@
    "Quick"
   ],
   "bad": "The questions are fixed — play once and you'll know the answers."
+ },
+ "zh": {
+  "name": "谁知道？",
+  "sub": "两分钟挑战",
+  "short": "Ten Arabic trivia questions in two minutes, a score out of ten, and a challenge link for a friend. No sign-up, no download.",
+  "long": "A quick Arabic quiz: ten questions, twelve seconds each, two minutes total. The first three are easy, the last three are hard. You get a score out of ten and a challenge link to send a friend on WhatsApp. Every question is written by us.",
+  "tags": [
+   "Trivia",
+   "Quiz",
+   "Quick"
+  ]
+ },
+ "ru": {
+  "name": "Кто знает?",
+  "sub": "Двухминутный вызов",
+  "short": "Ten Arabic trivia questions in two minutes, a score out of ten, and a challenge link for a friend. No sign-up, no download.",
+  "long": "A quick Arabic quiz: ten questions, twelve seconds each, two minutes total. The first three are easy, the last three are hard. You get a score out of ten and a challenge link to send a friend on WhatsApp. Every question is written by us.",
+  "tags": [
+   "Trivia",
+   "Quiz",
+   "Quick"
+  ]
+ },
+ "ja": {
+  "name": "誰が知ってる？",
+  "sub": "2分間チャレンジ",
+  "short": "Ten Arabic trivia questions in two minutes, a score out of ten, and a challenge link for a friend. No sign-up, no download.",
+  "long": "A quick Arabic quiz: ten questions, twelve seconds each, two minutes total. The first three are easy, the last three are hard. You get a score out of ten and a challenge link to send a friend on WhatsApp. Every question is written by us.",
+  "tags": [
+   "Trivia",
+   "Quiz",
+   "Quick"
+  ]
  }
 }

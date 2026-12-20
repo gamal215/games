@@ -31,5 +31,38 @@
    "Sorting"
   ],
   "bad": "No sound, and no keyboard."
+ },
+ "zh": {
+  "name": "蔬菜市场",
+  "sub": "儿童分类游戏",
+  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
+  "tags": [
+   "Kids",
+   "Learning",
+   "Sorting"
+  ]
+ },
+ "ru": {
+  "name": "Овощной рынок",
+  "sub": "Сортировка для детей",
+  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
+  "tags": [
+   "Kids",
+   "Learning",
+   "Sorting"
+  ]
+ },
+ "ja": {
+  "name": "野菜市場",
+  "sub": "子どもの仕分けゲーム",
+  "short": "Drag each thing to its basket: fruit, greens, vegetables. Three hearts.",
+  "long": "A wordless kids' game: an arrow draws itself to show where each thing goes.",
+  "tags": [
+   "Kids",
+   "Learning",
+   "Sorting"
+  ]
  }
 }

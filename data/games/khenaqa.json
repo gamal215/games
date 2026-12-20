@@ -31,5 +31,38 @@
    "Neon"
   ],
   "bad": "No progress saving."
+ },
+ "zh": {
+  "name": "打架",
+  "sub": "火柴人乱斗",
+  "short": "Stickmen in a neon ring with weapons falling from the sky.",
+  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "tags": [
+   "Brawler",
+   "Party",
+   "Neon"
+  ]
+ },
+ "ru": {
+  "name": "Драка",
+  "sub": "Драка человечков",
+  "short": "Stickmen in a neon ring with weapons falling from the sky.",
+  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "tags": [
+   "Brawler",
+   "Party",
+   "Neon"
+  ]
+ },
+ "ja": {
+  "name": "ケナカ",
+  "sub": "棒人間の乱闘",
+  "short": "Stickmen in a neon ring with weapons falling from the sky.",
+  "long": "A browser party brawler: weapons drop, tiles fall, and everyone tries to push everyone out.",
+  "tags": [
+   "Brawler",
+   "Party",
+   "Neon"
+  ]
  }
 }

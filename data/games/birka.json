@@ -31,5 +31,38 @@
    "Quick"
   ],
   "bad": "No sound, and touch or mouse only."
+ },
+ "zh": {
+  "name": "池塘",
+  "sub": "摆好位置",
+  "short": "Place the pond so buildings inside its circle produce more. Thirty-second rounds.",
+  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "tags": [
+   "Strategy",
+   "Decision",
+   "Quick"
+  ]
+ },
+ "ru": {
+  "name": "Пруд",
+  "sub": "Поставь точно",
+  "short": "Place the pond so buildings inside its circle produce more. Thirty-second rounds.",
+  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "tags": [
+   "Strategy",
+   "Decision",
+   "Quick"
+  ]
+ },
+ "ja": {
+  "name": "池",
+  "sub": "うまく置こう",
+  "short": "Place the pond so buildings inside its circle produce more. Thirty-second rounds.",
+  "long": "A small decision game: one pond, many buildings, and the place is what decides.",
+  "tags": [
+   "Strategy",
+   "Decision",
+   "Quick"
+  ]
  }
 }

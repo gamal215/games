@@ -29,5 +29,38 @@
    "Fishing",
    "Islands"
   ]
+ },
+ "zh": {
+  "name": "渔夫之岛",
+  "sub": "钓鱼、季节、岛屿",
+  "short": "Ten fish in four rarities, a market, missions, and six islands each with its own coast.",
+  "long": "Stand on the shore, cast, and pull. Seasons and weather, boats passing, missions that open new things, and a raft between islands.",
+  "tags": [
+   "Calm",
+   "Fishing",
+   "Islands"
+  ]
+ },
+ "ru": {
+  "name": "Остров рыбака",
+  "sub": "Рыбалка, сезоны, острова",
+  "short": "Ten fish in four rarities, a market, missions, and six islands each with its own coast.",
+  "long": "Stand on the shore, cast, and pull. Seasons and weather, boats passing, missions that open new things, and a raft between islands.",
+  "tags": [
+   "Calm",
+   "Fishing",
+   "Islands"
+  ]
+ },
+ "ja": {
+  "name": "漁師の島",
+  "sub": "釣りと季節と島",
+  "short": "Ten fish in four rarities, a market, missions, and six islands each with its own coast.",
+  "long": "Stand on the shore, cast, and pull. Seasons and weather, boats passing, missions that open new things, and a raft between islands.",
+  "tags": [
+   "Calm",
+   "Fishing",
+   "Islands"
+  ]
  }
 }

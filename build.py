@@ -203,8 +203,12 @@ def logpage(lang):
             + f'<p style="color:#cfc8bb;max-width:60ch">{esc(intro)}</p>' + "".join(rows) + "</main>"
             + footer(lang, base))
 
+def L(g, lang):
+    """نص اللعبة بلغة الصفحة، وبيرجع للإنجليزي لو الترجمة لسه مش موجودة."""
+    return g.get(lang) or g["en"]
+
 def game_card(g, lang, base, lazy=True):
-    d = g["ar"] if lang == "ar" else g["en"]
+    d = L(g, lang)
     cat = (CAT_AR if lang == "ar" else CAT_EN)[g["cat"]]
     rt = ad(f'{g["rating"]:.1f}'.replace(".", "٫")) if lang == "ar" else f'{g["rating"]:.1f}'
     tags = " ".join(d["tags"])
@@ -226,7 +230,7 @@ def home(lang):
     base = "" if lang == "ar" else "../"
     t = I18N[lang]
     f = GAMES[0]
-    fd = f["ar"] if lang == "ar" else f["en"]
+    fd = L(f, lang)
     n = len(GAMES)
     if lang == "ar":
         title = "دُكّان — ألعاب ومشاريع جمال أيمن"
@@ -311,7 +315,7 @@ def short_play(g):
 
 def game_page(g, lang):
     base = "../" if lang == "ar" else "../../"
-    d = g["ar"] if lang == "ar" else g["en"]
+    d = L(g, lang)
     cat = (CAT_AR if lang == "ar" else CAT_EN)[g["cat"]]
     canon = (URL + f'g/{g["slug"]}.html') if lang == "ar" else (URL + f'en/g/{g["slug"]}.html')
     size = size_txt(g, lang)
@@ -535,7 +539,7 @@ def wallpage(lang):
     for g in GAMES:
         if not g.get("url") and not g.get("apk"):
             continue
-        d = g["ar"] if lang == "ar" else g["en"]
+        d = L(g, lang)
         if not g.get("url"):
             rows.append(
                 f'<tr data-g="{g["slug"]}" data-apk="1">'

@@ -31,5 +31,38 @@
    "Open world",
    "Offline"
   ]
+ },
+ "zh": {
+  "name": "樱花天空",
+  "sub": "日式开放世界",
+  "short": "A Japanese open world in 3D: kingdoms, people, seasons and wars. An APK is available for offline play.",
+  "long": "A samurai walks an old Japan: a castle, villages, red gates and cherry trees. Kingdoms, named people who talk, seasons that change, and wars that end in peace. An APK installs it for offline play.",
+  "tags": [
+   "Adventure",
+   "Open world",
+   "Offline"
+  ]
+ },
+ "ru": {
+  "name": "Небо сакуры",
+  "sub": "Японский открытый мир",
+  "short": "A Japanese open world in 3D: kingdoms, people, seasons and wars. An APK is available for offline play.",
+  "long": "A samurai walks an old Japan: a castle, villages, red gates and cherry trees. Kingdoms, named people who talk, seasons that change, and wars that end in peace. An APK installs it for offline play.",
+  "tags": [
+   "Adventure",
+   "Open world",
+   "Offline"
+  ]
+ },
+ "ja": {
+  "name": "桜空",
+  "sub": "日本のオープンワールド",
+  "short": "A Japanese open world in 3D: kingdoms, people, seasons and wars. An APK is available for offline play.",
+  "long": "A samurai walks an old Japan: a castle, villages, red gates and cherry trees. Kingdoms, named people who talk, seasons that change, and wars that end in peace. An APK installs it for offline play.",
+  "tags": [
+   "Adventure",
+   "Open world",
+   "Offline"
+  ]
  }
 }

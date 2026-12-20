@@ -31,5 +31,38 @@
    "Nile village"
   ],
   "bad": "No sound, and no keyboard."
+ },
+ "zh": {
+  "name": "一小块",
+  "sub": "画出土地，村庄自己建起来",
+  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "tags": [
+   "Calm",
+   "Building",
+   "Nile village"
+  ]
+ },
+ "ru": {
+  "name": "Хитта",
+  "sub": "Раскрась землю — деревня построится сама",
+  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "tags": [
+   "Calm",
+   "Building",
+   "Nile village"
+  ]
+ },
+ "ja": {
+  "name": "ヒッタ",
+  "sub": "土地を塗れば村が建つ",
+  "short": "Paint water, sand, crops and houses; the village grows from what is next to what.",
+  "long": "You paint a tile at a time and the village changes by itself: mosque, mill, jetty, palms. Four times of day, animals, boats and people walking.",
+  "tags": [
+   "Calm",
+   "Building",
+   "Nile village"
+  ]
  }
 }

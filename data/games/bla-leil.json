@@ -31,5 +31,38 @@
    "Cairo"
   ],
   "bad": "A 1.6 MB page, and progress only lasts while the tab stays open."
+ },
+ "zh": {
+  "name": "无夜",
+  "sub": "开罗的屋顶",
+  "short": "A rooftop metroidvania over Mamluk Cairo, moon above.",
+  "long": "Jump and fall across connected rooftops over old Cairo. It opens in the browser with nothing to install.",
+  "tags": [
+   "Metroidvania",
+   "Platformer",
+   "Cairo"
+  ]
+ },
+ "ru": {
+  "name": "Без ночи",
+  "sub": "Крыши Каира",
+  "short": "A rooftop metroidvania over Mamluk Cairo, moon above.",
+  "long": "Jump and fall across connected rooftops over old Cairo. It opens in the browser with nothing to install.",
+  "tags": [
+   "Metroidvania",
+   "Platformer",
+   "Cairo"
+  ]
+ },
+ "ja": {
+  "name": "夜なし",
+  "sub": "カイロの屋根",
+  "short": "A rooftop metroidvania over Mamluk Cairo, moon above.",
+  "long": "Jump and fall across connected rooftops over old Cairo. It opens in the browser with nothing to install.",
+  "tags": [
+   "Metroidvania",
+   "Platformer",
+   "Cairo"
+  ]
  }
 }

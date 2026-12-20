@@ -29,5 +29,38 @@
    "Open world",
    "Dragons"
   ]
+ },
+ "zh": {
+  "name": "龙之影",
+  "sub": "沙之王座",
+  "short": "Four houses, dragons and a throne of sand. Pick who stands with you.",
+  "long": "An original Arab world: red desert, palm oasis, dragon pass, sun stone. Your camp raises soldiers, the houses fight and make peace, and a dragon waits on the throne.",
+  "tags": [
+   "Strategy",
+   "Open world",
+   "Dragons"
+  ]
+ },
+ "ru": {
+  "name": "Тень дракона",
+  "sub": "Трон песка",
+  "short": "Four houses, dragons and a throne of sand. Pick who stands with you.",
+  "long": "An original Arab world: red desert, palm oasis, dragon pass, sun stone. Your camp raises soldiers, the houses fight and make peace, and a dragon waits on the throne.",
+  "tags": [
+   "Strategy",
+   "Open world",
+   "Dragons"
+  ]
+ },
+ "ja": {
+  "name": "竜の影",
+  "sub": "砂の玉座",
+  "short": "Four houses, dragons and a throne of sand. Pick who stands with you.",
+  "long": "An original Arab world: red desert, palm oasis, dragon pass, sun stone. Your camp raises soldiers, the houses fight and make peace, and a dragon waits on the throne.",
+  "tags": [
+   "Strategy",
+   "Open world",
+   "Dragons"
+  ]
  }
 }

@@ -32,5 +32,38 @@
    "Android"
   ],
   "bad": "No browser version — you have to download and install the APK."
+ },
+ "zh": {
+  "name": "蜃景之地",
+  "sub": "3D开放世界 — alpha 5",
+  "short": "A 3D open world in the desert: walk, explore, and find cities shimmering on the horizon. The current build is alpha 5 for Android.",
+  "long": "A 3D open world across a wide desert: dunes, ruins, and mirage cities on the horizon. The game is still in alpha (alpha 5) and ships as an Android APK you install and play offline. There is no browser build.",
+  "tags": [
+   "Open world",
+   "Desert",
+   "Android"
+  ]
+ },
+ "ru": {
+  "name": "Земля миражей",
+  "sub": "Открытый 3D-мир — alpha 5",
+  "short": "A 3D open world in the desert: walk, explore, and find cities shimmering on the horizon. The current build is alpha 5 for Android.",
+  "long": "A 3D open world across a wide desert: dunes, ruins, and mirage cities on the horizon. The game is still in alpha (alpha 5) and ships as an Android APK you install and play offline. There is no browser build.",
+  "tags": [
+   "Open world",
+   "Desert",
+   "Android"
+  ]
+ },
+ "ja": {
+  "name": "蜃気楼の国",
+  "sub": "3Dオープンワールド — alpha 5",
+  "short": "A 3D open world in the desert: walk, explore, and find cities shimmering on the horizon. The current build is alpha 5 for Android.",
+  "long": "A 3D open world across a wide desert: dunes, ruins, and mirage cities on the horizon. The game is still in alpha (alpha 5) and ships as an Android APK you install and play offline. There is no browser build.",
+  "tags": [
+   "Open world",
+   "Desert",
+   "Android"
+  ]
  }
 }

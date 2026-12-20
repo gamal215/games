@@ -31,5 +31,38 @@
    "Waves"
   ],
   "bad": "No keyboard — touch or mouse only."
+ },
+ "zh": {
+  "name": "沙之堡垒",
+  "sub": "守住大门",
+  "short": "Defend a desert fort gate: waves, five enemy types, a boss every fifth.",
+  "long": "A one-hand defence game: enemies come for the gate, you fight, upgrade, and pick a perk after each wave, from sunset into night.",
+  "tags": [
+   "Action",
+   "Defence",
+   "Waves"
+  ]
+ },
+ "ru": {
+  "name": "Крепость песка",
+  "sub": "Держи ворота",
+  "short": "Defend a desert fort gate: waves, five enemy types, a boss every fifth.",
+  "long": "A one-hand defence game: enemies come for the gate, you fight, upgrade, and pick a perk after each wave, from sunset into night.",
+  "tags": [
+   "Action",
+   "Defence",
+   "Waves"
+  ]
+ },
+ "ja": {
+  "name": "砂の砦",
+  "sub": "門を守れ",
+  "short": "Defend a desert fort gate: waves, five enemy types, a boss every fifth.",
+  "long": "A one-hand defence game: enemies come for the gate, you fight, upgrade, and pick a perk after each wave, from sunset into night.",
+  "tags": [
+   "Action",
+   "Defence",
+   "Waves"
+  ]
  }
 }

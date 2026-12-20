@@ -31,5 +31,38 @@
    "Survival"
   ],
   "bad": "No sound, and no saving progress."
+ },
+ "zh": {
+  "name": "沉没的托尼斯",
+  "sub": "岛、木筏与海",
+  "short": "Island, raft and sea: kingdoms, traders, pirates and sea monsters.",
+  "long": "Start on a shore: gather wood, stone and fibre, build a raft and cross to the sunken city of Thonis. Four kingdoms with ports and traders, pirates, a navy and a sea serpent.",
+  "tags": [
+   "Adventure",
+   "Sea",
+   "Survival"
+  ]
+ },
+ "ru": {
+  "name": "Тонис затонувший",
+  "sub": "Остров, плот и море",
+  "short": "Island, raft and sea: kingdoms, traders, pirates and sea monsters.",
+  "long": "Start on a shore: gather wood, stone and fibre, build a raft and cross to the sunken city of Thonis. Four kingdoms with ports and traders, pirates, a navy and a sea serpent.",
+  "tags": [
+   "Adventure",
+   "Sea",
+   "Survival"
+  ]
+ },
+ "ja": {
+  "name": "沈んだトニス",
+  "sub": "島と筏と海",
+  "short": "Island, raft and sea: kingdoms, traders, pirates and sea monsters.",
+  "long": "Start on a shore: gather wood, stone and fibre, build a raft and cross to the sunken city of Thonis. Four kingdoms with ports and traders, pirates, a navy and a sea serpent.",
+  "tags": [
+   "Adventure",
+   "Sea",
+   "Survival"
+  ]
  }
 }

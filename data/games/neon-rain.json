@@ -31,5 +31,38 @@
    "Rain"
   ],
   "bad": "No sound, and mouse or touch only — no keyboard."
+ },
+ "zh": {
+  "name": "霓虹街",
+  "sub": "夜里的湿街",
+  "short": "A wet neon street at night. Get to the end of it.",
+  "long": "One street: rain, neon, and a walk to the end of it.",
+  "tags": [
+   "Quick",
+   "Neon",
+   "Rain"
+  ]
+ },
+ "ru": {
+  "name": "Неоновая улица",
+  "sub": "Мокрая улица ночью",
+  "short": "A wet neon street at night. Get to the end of it.",
+  "long": "One street: rain, neon, and a walk to the end of it.",
+  "tags": [
+   "Quick",
+   "Neon",
+   "Rain"
+  ]
+ },
+ "ja": {
+  "name": "ネオン街",
+  "sub": "夜の濡れた通り",
+  "short": "A wet neon street at night. Get to the end of it.",
+  "long": "One street: rain, neon, and a walk to the end of it.",
+  "tags": [
+   "Quick",
+   "Neon",
+   "Rain"
+  ]
  }
 }

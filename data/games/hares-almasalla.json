@@ -31,5 +31,38 @@
    "Egypt"
   ],
   "bad": "No keyboard — touch or mouse only."
+ },
+ "zh": {
+  "name": "方尖碑守卫",
+  "sub": "守住方尖碑",
+  "short": "Guard an obelisk from ghouls, wave after wave, with one thumb.",
+  "long": "An Egyptian hero defends an old obelisk while ghouls come from every side. Each wave asks for faster hands.",
+  "tags": [
+   "Action",
+   "Waves",
+   "Egypt"
+  ]
+ },
+ "ru": {
+  "name": "Страж обелиска",
+  "sub": "Удержи обелиск",
+  "short": "Guard an obelisk from ghouls, wave after wave, with one thumb.",
+  "long": "An Egyptian hero defends an old obelisk while ghouls come from every side. Each wave asks for faster hands.",
+  "tags": [
+   "Action",
+   "Waves",
+   "Egypt"
+  ]
+ },
+ "ja": {
+  "name": "オベリスクの守り手",
+  "sub": "オベリスクを守れ",
+  "short": "Guard an obelisk from ghouls, wave after wave, with one thumb.",
+  "long": "An Egyptian hero defends an old obelisk while ghouls come from every side. Each wave asks for faster hands.",
+  "tags": [
+   "Action",
+   "Waves",
+   "Egypt"
+  ]
  }
 }

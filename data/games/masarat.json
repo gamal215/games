@@ -29,5 +29,38 @@
    "History",
    "Decisions"
   ]
+ },
+ "zh": {
+  "name": "轨迹 1956",
+  "sub": "埃及的抉择",
+  "short": "1956 decisions: choose a path, then see where the other one led.",
+  "long": "A history game on paper and photographs: read the scene, decide, see what happens, then see the road you did not take. Twenty turns, about fifteen minutes.",
+  "tags": [
+   "Learning",
+   "History",
+   "Decisions"
+  ]
+ },
+ "ru": {
+  "name": "Траектории 1956",
+  "sub": "Решения Египта",
+  "short": "1956 decisions: choose a path, then see where the other one led.",
+  "long": "A history game on paper and photographs: read the scene, decide, see what happens, then see the road you did not take. Twenty turns, about fifteen minutes.",
+  "tags": [
+   "Learning",
+   "History",
+   "Decisions"
+  ]
+ },
+ "ja": {
+  "name": "軌跡 1956",
+  "sub": "エジプトの選択",
+  "short": "1956 decisions: choose a path, then see where the other one led.",
+  "long": "A history game on paper and photographs: read the scene, decide, see what happens, then see the road you did not take. Twenty turns, about fifteen minutes.",
+  "tags": [
+   "Learning",
+   "History",
+   "Decisions"
+  ]
  }
 }

@@ -29,5 +29,38 @@
    "Quick",
    "Mobile"
   ]
+ },
+ "zh": {
+  "name": "对决",
+  "sub": "一把剑，一个对手",
+  "short": "A fast duel on a phone: one sword, one opponent, timing wins.",
+  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "tags": [
+   "Combat",
+   "Quick",
+   "Mobile"
+  ]
+ },
+ "ru": {
+  "name": "Низаль",
+  "sub": "Один меч, один противник",
+  "short": "A fast duel on a phone: one sword, one opponent, timing wins.",
+  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "tags": [
+   "Combat",
+   "Quick",
+   "Mobile"
+  ]
+ },
+ "ja": {
+  "name": "ニザール",
+  "sub": "一振りの剣、一人の相手",
+  "short": "A fast duel on a phone: one sword, one opponent, timing wins.",
+  "long": "A tiny fighting game with no libraries: the timing of the strike is everything.",
+  "tags": [
+   "Combat",
+   "Quick",
+   "Mobile"
+  ]
  }
 }

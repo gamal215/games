@@ -31,5 +31,38 @@
    "Chase"
   ],
   "bad": "No sound."
+ },
+ "zh": {
+  "name": "天平：沙之神庙",
+  "sub": "黎明前的五支火把",
+  "short": "Light five torches before dawn while a shadow follows you.",
+  "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
+  "tags": [
+   "Mythology",
+   "Night",
+   "Chase"
+  ]
+ },
+ "ru": {
+  "name": "Весы: храм песка",
+  "sub": "Пять факелов до рассвета",
+  "short": "Light five torches before dawn while a shadow follows you.",
+  "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
+  "tags": [
+   "Mythology",
+   "Night",
+   "Chase"
+  ]
+ },
+ "ja": {
+  "name": "天秤：砂の神殿",
+  "sub": "夜明けまでに五つの松明",
+  "short": "Light five torches before dawn while a shadow follows you.",
+  "long": "An Egyptian mythology game: walk a sand temple at night, gather wood, and light the torches before sunrise while a shadow chases you.",
+  "tags": [
+   "Mythology",
+   "Night",
+   "Chase"
+  ]
  }
 }

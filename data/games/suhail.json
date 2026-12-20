@@ -31,5 +31,38 @@
    "Exploration"
   ],
   "bad": "One 2 MB page — slow on a weak connection, and no progress saving."
+ },
+ "zh": {
+  "name": "苏海尔",
+  "sub": "不眠之城的街区",
+  "short": "An anime city street that never sleeps: walk it, talk to Nour, follow the story.",
+  "long": "A wet street, neon still on, and someone waiting for you. Drag to walk, turn the camera, talk to Nour. A whole city on a phone, no download, no account.",
+  "tags": [
+   "Adventure",
+   "Anime city",
+   "Exploration"
+  ]
+ },
+ "ru": {
+  "name": "Сухайль",
+  "sub": "Квартал в городе, который не спит",
+  "short": "An anime city street that never sleeps: walk it, talk to Nour, follow the story.",
+  "long": "A wet street, neon still on, and someone waiting for you. Drag to walk, turn the camera, talk to Nour. A whole city on a phone, no download, no account.",
+  "tags": [
+   "Adventure",
+   "Anime city",
+   "Exploration"
+  ]
+ },
+ "ja": {
+  "name": "スハイル",
+  "sub": "眠らない街の一角",
+  "short": "An anime city street that never sleeps: walk it, talk to Nour, follow the story.",
+  "long": "A wet street, neon still on, and someone waiting for you. Drag to walk, turn the camera, talk to Nour. A whole city on a phone, no download, no account.",
+  "tags": [
+   "Adventure",
+   "Anime city",
+   "Exploration"
+  ]
  }
 }

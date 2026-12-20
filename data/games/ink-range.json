@@ -31,5 +31,38 @@
    "Light"
   ],
   "bad": "A one-minute game — don't expect a long session."
+ },
+ "zh": {
+  "name": "墨之场",
+  "sub": "小小画布游戏",
+  "short": "A tiny canvas game with no libraries and no network.",
+  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "tags": [
+   "Quick",
+   "Canvas",
+   "Light"
+  ]
+ },
+ "ru": {
+  "name": "Чернильный полигон",
+  "sub": "Крошечная игра на холсте",
+  "short": "A tiny canvas game with no libraries and no network.",
+  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "tags": [
+   "Quick",
+   "Canvas",
+   "Light"
+  ]
+ },
+ "ja": {
+  "name": "インクの広場",
+  "sub": "小さなキャンバスゲーム",
+  "short": "A tiny canvas game with no libraries and no network.",
+  "long": "A small ink-on-canvas experiment that opens instantly.",
+  "tags": [
+   "Quick",
+   "Canvas",
+   "Light"
+  ]
  }
 }

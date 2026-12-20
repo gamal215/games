@@ -29,5 +29,38 @@
    "Anime",
    "Small world"
   ]
+ },
+ "zh": {
+  "name": "远方",
+  "sub": "小小的动漫世界",
+  "short": "Gather eight shards from meadow, cherry street, desert and ruins, then face the lord of darkness.",
+  "long": "A small 3D anime world you walk: meadow, cherry street, desert and ruins, with a joystick, four cooldown skills, a creature that chases you, and a boss at the end.",
+  "tags": [
+   "Action",
+   "Anime",
+   "Small world"
+  ]
+ },
+ "ru": {
+  "name": "Мада",
+  "sub": "Маленький аниме-мир",
+  "short": "Gather eight shards from meadow, cherry street, desert and ruins, then face the lord of darkness.",
+  "long": "A small 3D anime world you walk: meadow, cherry street, desert and ruins, with a joystick, four cooldown skills, a creature that chases you, and a boss at the end.",
+  "tags": [
+   "Action",
+   "Anime",
+   "Small world"
+  ]
+ },
+ "ja": {
+  "name": "マダー",
+  "sub": "小さなアニメの世界",
+  "short": "Gather eight shards from meadow, cherry street, desert and ruins, then face the lord of darkness.",
+  "long": "A small 3D anime world you walk: meadow, cherry street, desert and ruins, with a joystick, four cooldown skills, a creature that chases you, and a boss at the end.",
+  "tags": [
+   "Action",
+   "Anime",
+   "Small world"
+  ]
  }
 }
