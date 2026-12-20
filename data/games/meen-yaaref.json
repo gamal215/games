@@ -1,0 +1,24 @@
+{
+ "slug": "meen-yaaref",
+ "order": 22,
+ "featured": false,
+ "cat": "arcade",
+ "rating": 4.0,
+ "playtime": "دقيقتين",
+ "released": "2026-12-20",
+ "url": "https://gamal215.github.io/meen-yaaref/",
+ "ar": {
+  "name": "مين يعرف؟",
+  "sub": "تحدي الدقيقتين",
+  "short": "١٠ أسئلة في دقيقتين، نتيجة من ١٠، ولينك تحدّي لصاحبك. من غير تسجيل ولا تحميل.",
+  "long": "تحدي عربي سريع: ١٠ أسئلة، ١٢ ثانية للسؤال، والجولة كلها دقيقتين. أول ٣ أسئلة ساهلة وآخر ٣ صعبة، وفي الآخر نتيجة من ١٠ ولينك تحدّي تبعت به لصاحبك على واتساب. كل الأسئلة من تأليفنا.",
+  "tags": ["تحدي", "أسئلة", "سريعة"]
+ },
+ "en": {
+  "name": "Meen Yaaref?",
+  "sub": "The two-minute challenge",
+  "short": "Ten Arabic trivia questions in two minutes, a score out of ten, and a challenge link for a friend. No sign-up, no download.",
+  "long": "A quick Arabic quiz: ten questions, twelve seconds each, two minutes total. The first three are easy, the last three are hard. You get a score out of ten and a challenge link to send a friend on WhatsApp. Every question is written by us.",
+  "tags": ["Trivia", "Quiz", "Quick"]
+ }
+}
