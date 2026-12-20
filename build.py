@@ -246,7 +246,7 @@ def dev_card(g, lang):
     play = "العب" if lang == "ar" else "Play"
     return (f'<a class="card dev" href="{esc(g["url"])}" target="_blank" rel="noopener" '
             f'data-name="{esc(g["title"])} {esc(g.get("dev",""))}" data-tags="{esc(g.get("desc",""))[:120]}" data-cat="dev" data-date="{esc(g.get("at",""))}">'
-            f'<div class="ph devph"><span class="cap">{esc(g["title"])}</span><span class="devtag">{tag}</span></div>'
+            f'<div class="ph devph"><span class="devtag">{tag}</span></div>'
             f'<div class="b"><h3>{esc(g["title"])}</h3><div class="sub">{esc(g.get("dev",""))} · {esc(cat)}</div>'
             f'<div class="meta"><span>{play} ↗</span></div></div></a>')
 
@@ -260,7 +260,7 @@ def home(lang):
     t = I18N[lang]
     f = GAMES[0]
     fd = L(f, lang)
-    n = len(GAMES)
+    n = len(GAMES) + len(PUBLISHED)
     if lang == "ar":
         title = "دُكّان — ألعاب ومشاريع جمال أيمن"
         desc = f"متجر ألعاب عربي: {ad(n)} لعبة تلعبها في المتصفح من غير تحميل، ومشاريع جمال أيمن كلها في مكان واحد."
