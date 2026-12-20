@@ -553,12 +553,6 @@ def blad_alsirab():
     d.polygon([(0, hz), (300, hz-26), (640, hz+10), (980, hz-30), (1200, hz-4), (1200, 675), (0, 675)], fill=(52, 36, 40))
     d.polygon([(0, 540), (340, 500), (700, 556), (1010, 512), (1200, 548), (1200, 675), (0, 675)], fill=(34, 24, 30))
     d.polygon([(0, 620), (420, 584), (900, 636), (1200, 600), (1200, 675), (0, 675)], fill=(22, 16, 20))
-    for x, y, s in [(300, 640, 1.6), (430, 656, 1.45), (546, 646, 1.3)]:
-        d.ellipse([x-26*s, y-26*s, x+26*s, y+4*s], fill=(14, 10, 14))
-        d.ellipse([x+16*s, y-44*s, x+44*s, y-14*s], fill=(14, 10, 14))
-        d.polygon([(x+40*s, y-44*s), (x+52*s, y-56*s), (x+50*s, y-40*s)], fill=(14, 10, 14))
-        for i in range(4):
-            d.line([(x-16*s+i*11*s, y), (x-16*s+i*11*s, y+30*s)], fill=(14, 10, 14), width=max(2, int(5*s)))
     mirage = Image.new("RGB", (W, H), (0, 0, 0))
     md = ImageDraw.Draw(mirage)
     md.rectangle([0, hz-16, W, hz+34], fill=(120, 92, 84))
