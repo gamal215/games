@@ -10,8 +10,11 @@
 
   function norm(s) {
     return (s || '').toLowerCase()
-      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')   // تشكيل
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/گ/g, 'ك').replace(/پ/g, 'ب')
+      .replace(/\s+/g, ' ')
+      .replace(/(^|\s)ال(?=[^\s])/g, '$1');                          // «الصلاه» = «صلاه»
   }
   cards.forEach(function (c) {
     c._n = norm(c.getAttribute('data-name') + ' ' + c.getAttribute('data-tags'));
