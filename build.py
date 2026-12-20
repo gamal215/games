@@ -527,6 +527,7 @@ def wallpage(lang):
 {chr(10).join(rows)}
 </tbody></table>
 <noscript><p class="kick">JS مطلوب لعرض النتايج.</p></noscript>
+<script src="{base}assets/app-{V}.js" defer></script>
 </main>'''
     return head(lang, wt[0], wt[1], base, canon) + header(lang, base) + body + footer(lang, base)
 

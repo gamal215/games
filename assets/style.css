@@ -225,3 +225,5 @@ html,body{overflow-x:hidden}
 .walltab .sc{font-variant-numeric:tabular-nums;font-weight:700}
 .walltab .sc.none{font-weight:400;opacity:.45;font-size:13px}
 .walltab .chal{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffd166;color:#111;font-weight:700;font-size:13px;text-decoration:none}
+
+.walltab .chal[hidden]{display:none}
