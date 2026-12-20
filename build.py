@@ -140,7 +140,7 @@ def game_card(g, lang, base, lazy=True):
             f'<div class="ph"><img src="{base}covers-{CV}/{g["slug"]}.webp" alt="{esc(d["name"])}" width="720" height="405" '
             f'{lz}></div>'
             f'<div class="b"><h3>{esc(d["name"])}</h3><div class="sub">{esc(d["sub"])}</div>'
-            f'<div class="meta">{stars(g["rating"])}<span>{esc(cat)}</span></div>'
+            f'<div class="meta"><span>{esc(cat)}</span></div>'
             f'</div></a>')
 
 def proj_card(p, lang):
@@ -161,7 +161,7 @@ def home(lang):
         sec1, sec1s = "الألعاب", ad(len(GAMES)) + " لعبة"
         ph = "دوّر على لعبة…"
         chips = [("all", "الكل")] + list(CAT_AR.items())
-        sort_opts = [("new", "الأحدث"), ("rating", "الأعلى تقييمًا"), ("name", "الاسم")]
+        sort_opts = [("new", "الأحدث"), ("name", "الاسم")]
         sec2, sec2s = "مشاريع", "غير الألعاب"
         empty = "مفيش لعبة بالاسم ده."
     else:
@@ -173,7 +173,7 @@ def home(lang):
         sec1, sec1s = "Games", f"{len(GAMES)} games"
         ph = "Search a game…"
         chips = [("all", "All")] + list(CAT_EN.items())
-        sort_opts = [("new", "Newest"), ("rating", "Top rated"), ("name", "Name")]
+        sort_opts = [("new", "Newest"), ("name", "Name")]
         sec2, sec2s = "Projects", "Beyond games"
         empty = "No game with that name."
     chip_html = "".join(f'<button class="chip" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in chips)
@@ -221,21 +221,21 @@ def game_page(g, lang):
     size = size_txt(g, lang)
     rt = ad(f'{g["rating"]:.1f}'.replace(".", "٫")) if lang == "ar" else f'{g["rating"]:.1f}'
     if lang == "ar":
-        meta = [("التصنيف", cat), ("تقييمنا", stars(g["rating"])), ("وقت اللعب", g["playtime"]), ("الحجم", size)]
+        meta = [("التصنيف", cat), ("وقت اللعب", g["playtime"]), ("الحجم", size)]
         play, dl, back, shots_t, more = "العب دلوقتي", "حمّل APK", "→ كل الألعاب", "من جوّه اللعبة", "شوف كمان"
         note = "اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب."
         apk_note = f'<div class="note">نسخة APK للتثبيت — {ad(g.get("apk_mb", ""))} ميجا، وتشتغل أوفلاين.</div>'
         apk_small = f'{ad(g.get("apk_mb", ""))} ميجا'
     else:
-        meta = [("Category", cat), ("Our rating", stars(g["rating"])), ("Play time", playtime_txt(g, "en")), ("Size", size)]
+        meta = [("Category", cat), ("Play time", playtime_txt(g, "en")), ("Size", size)]
         play, dl, back, shots_t, more = "Play now", "Download APK", "→ All games", "From inside the game", "More games"
         note = "The game opens in the browser — no download, no account."
         apk_note = f'<div class="note">An APK to install — {g.get("apk_mb", "")} MB, works offline.</div>'
         apk_small = f'{g.get("apk_mb", "")} MB'
     meta_html = ""
     for k, v in meta:
-        if k in ("تقييمنا", "Our rating"):
-            meta_html += f'<span>{esc(k)}: {stars(g["rating"])}</span>'
+        if False:
+            pass
         else:
             meta_html += f'<span>{esc(k)}: {esc(v)}</span>'
     shot_file = os.path.join(B, "shots", g["slug"] + "-1.webp")
