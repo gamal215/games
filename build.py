@@ -9,7 +9,12 @@ GAMES = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.
 PROJ = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(B, "data/projects/*.json"))], key=lambda g: g["order"])
 URL = SITE["url"].rstrip("/") + "/"
 import hashlib
-V = hashlib.md5(open(os.path.join(B, "assets/style.css"), "rb").read() + open(os.path.join(B, "assets/app.js"), "rb").read()).hexdigest()[:6]
+_css = open(os.path.join(B, "assets/style.css"), "rb").read()
+_js = open(os.path.join(B, "assets/app.js"), "rb").read()
+V = hashlib.md5(_css + _js).hexdigest()[:6]
+# اسم الملف بيتغيّر مع كل تعديل عشان كاش GitHub Pages ميسيبش نسخة قديمة
+open(os.path.join(B, f"assets/style-{V}.css"), "wb").write(_css)
+open(os.path.join(B, f"assets/app-{V}.js"), "wb").write(_js)
 
 AR_D = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 def ad(s):
@@ -74,7 +79,7 @@ def head(lang, title, desc, base, canon, og_img=None, extra=""):
 {ogtags}
 <link rel="icon" href="{base}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/Tajawal-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}assets/style.css?v={V}">
+<link rel="stylesheet" href="{base}assets/style-{V}.css">
 {extra}
 </head>
 <body>
@@ -197,7 +202,7 @@ def home(lang):
 <div class="pgrid">{projs}</div>
 </section>
 </main>
-<script src="{base}assets/app.js?v={V}" defer></script>
+<script src="{base}assets/app-{V}.js" defer></script>
 """ + footer(lang, base)
 
 def game_page(g, lang):
