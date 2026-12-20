@@ -30,6 +30,52 @@ def ad(s):
 def esc(s):
     return html.escape(str(s), quote=True)
 
+
+LANGS = ["ar", "en", "zh", "ru", "ja"]
+DIR = {"ar": "rtl", "en": "ltr", "zh": "ltr", "ru": "ltr", "ja": "ltr"}
+LANGNAME = {"ar": "العربية", "en": "English", "zh": "中文", "ru": "Русский", "ja": "日本語"}
+I18N = {
+ "ar": {"nav": ("الشروط", "قدّم لعبتك", "المطوّر"), "foot": "© جمال أيمن ٢٠٢٦ · كل الألعاب مجانية",
+        "h1": "ألعاب تلعبها من غير تحميل", "kick": "لعبة الأسبوع", "cta": "العب دلوقتي",
+        "band": "المتجر مش بيراقب الأفكار، بيراقب الضرر بس.", "banda": "اقرا الشروط",
+        "sec1": "الألعاب", "games": "لعبة", "ph": "دوّر على لعبة…",
+        "cats": ["الكل", "أكشن", "مغامرة", "هادي", "استراتيجية", "سريعة", "تعليمي", "حكاية"],
+        "sort": ["الأحدث", "الاسم"], "sec2": "مشاريع", "sec2s": "غير الألعاب",
+        "empty": "مفيش لعبة بالاسم ده.", "tag": "DOKKAN"},
+ "en": {"nav": ("Terms", "Submit a game", "Developer"), "foot": "© Gamal Ayman 2026 · All games are free",
+        "h1": "Games you play without installing", "kick": "Game of the week", "cta": "Play now",
+        "band": "The store does not police ideas. It polices harm.", "banda": "Read the terms",
+        "sec1": "Games", "games": "games", "ph": "Search a game…",
+        "cats": ["All", "Action", "Adventure", "Calm", "Strategy", "Quick", "Learning", "Story"],
+        "sort": ["Newest", "Name"], "sec2": "Projects", "sec2s": "Beyond games",
+        "empty": "No game with that name.", "tag": "دُكّان"},
+ "zh": {"nav": ("条款", "提交游戏", "开发者"), "foot": "© 贾迈勒·艾曼 2026 · 所有游戏免费",
+        "h1": "打开就能玩的游戏", "kick": "本周游戏", "cta": "立即开玩",
+        "band": "任何游戏，任何想法，任何风格。这里只管伤害，不管想法。", "banda": "阅读条款",
+        "sec1": "游戏", "games": "个游戏", "ph": "搜索游戏…",
+        "cats": ["全部", "动作", "冒险", "放松", "策略", "快速", "学习", "故事"],
+        "sort": ["最新", "名称"], "sec2": "项目", "sec2s": "不只是游戏",
+        "empty": "没有找到这个游戏。", "tag": "DOKKAN"},
+ "ru": {"nav": ("Условия", "Добавить игру", "Разработчик"), "foot": "© Гамаль Айман 2026 · Все игры бесплатны",
+        "h1": "Игры, в которые играешь без установки", "kick": "Игра недели", "cta": "Играть",
+        "band": "Любая игра, любая идея, любой стиль. Магазин следит за вредом, а не за идеями.", "banda": "Читать условия",
+        "sec1": "Игры", "games": "игр", "ph": "Поиск игры…",
+        "cats": ["Все", "Экшен", "Приключения", "Спокойные", "Стратегия", "Быстрые", "Обучение", "Истории"],
+        "sort": ["Новые", "Название"], "sec2": "Проекты", "sec2s": "Не только игры",
+        "empty": "Игры с таким названием нет.", "tag": "DOKKAN"},
+ "ja": {"nav": ("利用規約", "ゲームを投稿", "開発者"), "foot": "© ガマル・アイマン 2026 · すべてのゲームは無料",
+        "h1": "インストールなしで遊べるゲーム", "kick": "今週のゲーム", "cta": "今すぐ遊ぶ",
+        "band": "どんなゲームも、どんなアイデアも、どんなスタイルも。見るのは危害だけ。", "banda": "規約を読む",
+        "sec1": "ゲーム", "games": "本", "ph": "ゲームを検索…",
+        "cats": ["すべて", "アクション", "アドベンチャー", "落ち着き", "ストラテジー", "短時間", "学習", "ストーリー"],
+        "sort": ["新しい順", "名前"], "sec2": "プロジェクト", "sec2s": "ゲーム以外",
+        "empty": "その名前のゲームはありません。", "tag": "DOKKAN"},
+}
+CATKEYS = ["all", "action", "adventure", "calm", "strategy", "arcade", "learn", "story"]
+
+def lang_dir(l):
+    return DIR.get(l, "ltr")
+
 CAT_AR = {"action": "أكشن", "adventure": "مغامرة", "calm": "هادي", "strategy": "استراتيجية", "arcade": "سريعة", "learn": "تعليمي", "story": "حكاية"}
 CAT_EN = {"action": "Action", "adventure": "Adventure", "calm": "Calm", "strategy": "Strategy", "arcade": "Quick", "learn": "Learning", "story": "Story"}
 
@@ -63,21 +109,23 @@ def head(lang, title, desc, base, canon, og_img=None, extra=""):
     t = esc(title) if brand in title else f"{esc(title)} | {brand}"
     og = f"{URL}{og_img.lstrip('/')}" if og_img else ""
     alt = canon.replace("/en/", "/") if lang == "en" else canon.replace("/g/", "/en/g/")
+    _u = URL.rstrip("/") + "/"
+    _map = {"ar": _u, "en": _u + "en/", "zh": _u + "zh/", "ru": _u + "ru/", "ja": _u + "ja/"}
+    hl = "".join(f'<link rel="alternate" hreflang="{k}" href="{esc(v)}">' for k, v in _map.items())
     ogtags = ""
     if og:
         ogtags = (f'<meta property="og:image" content="{esc(og)}">'
                   f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">'
                   f'<meta name="twitter:card" content="summary_large_image">')
     return f"""<!doctype html>
-<html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
+<html lang="{lang}" dir="{lang_dir(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canon)}">
-<link rel="alternate" hreflang="ar" href="{esc(alt if lang == 'en' else canon)}">
-<link rel="alternate" hreflang="en" href="{esc(canon if lang == 'en' else alt)}">
+{hl}
 <meta name="theme-color" content="#0b0c0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE['name_ar']}">
@@ -94,40 +142,27 @@ def head(lang, title, desc, base, canon, og_img=None, extra=""):
 """
 
 def header(lang, base):
-    home = base + "index.html"
-    terms = base + "terms.html"
-    sub = base + "submit.html"
-    about_ = base + "about.html"
-    if lang == "ar":
-        nav = (f'<a class="hide-s" href="{terms}">الشروط</a>'
-               f'<a class="hide-s" href="{sub}">قدّم لعبتك</a>'
-               f'<a class="hide-s" href="{about_}">المطوّر</a>')
-        other_t = "English"
-        en_href = base + "en/index.html"
-        name, tag = SITE["name_ar"], "DOKKAN"
-    else:
-        nav = (f'<a class="hide-s" href="{terms}">Terms</a>'
-               f'<a class="hide-s" href="{sub}">Submit a game</a>'
-               f'<a class="hide-s" href="{about_}">Developer</a>')
-        other_t = "العربية"
-        en_href = base + "index.html"
-        name, tag = SITE["name_en"], "دُكّان"
+    t = I18N[lang]
+    up = "../" if lang != "ar" else ""
+    nav = (f'<a class="hide-s" href="{base}terms.html">{t["nav"][0]}</a>'
+           f'<a class="hide-s" href="{base}submit.html">{t["nav"][1]}</a>'
+           f'<a class="hide-s" href="{base}about.html">{t["nav"][2]}</a>')
+    langs = "".join(f'<a class="lang" href="{up}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>'
+                    for k in LANGS if k != lang)
+    name, tag = SITE["name_ar"], t["tag"]
     return f"""<header><div class="wrap bar">
-<a class="logo" href="{home}">{name}<span>{tag}</span></a>
-<nav>{nav}<a class="lang" href="{en_href}">{other_t}</a></nav>
+<a class="logo" href="{base}index.html">{name}<span>{tag}</span></a>
+<nav>{nav}{langs}</nav>
 </div></header>
 """
 
 def footer(lang, base):
-    if lang == "ar":
-        txt = f"© جمال أيمن {ad(2026)} · كل الألعاب مجانية"
-        links = (f'<a href="{base}terms.html">الشروط</a><a href="{base}submit.html">قدّم لعبتك</a>'
-                 f'<a href="{base}about.html">المطوّر</a><a href="{base}en/index.html">English</a>')
-    else:
-        txt = "© Gamal Ayman 2026 · All games are free"
-        links = (f'<a href="{base}terms.html">Terms</a><a href="{base}submit.html">Submit a game</a>'
-                 f'<a href="{base}about.html">Developer</a><a href="{base}index.html">العربية</a>')
-    return f'<footer><div class="wrap row">{links}<span class="cc">{txt}</span></div></footer>\n</body></html>\n'
+    t = I18N[lang]
+    up = "../" if lang != "ar" else ""
+    links = (f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
+             f'<a href="{base}about.html">{t["nav"][2]}</a>')
+    links += "".join(f'<a href="{up}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
+    return f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n</body></html>\n'
 
 def game_card(g, lang, base, lazy=True):
     d = g["ar"] if lang == "ar" else g["en"]
@@ -150,32 +185,38 @@ def proj_card(p, lang):
 
 def home(lang):
     base = "" if lang == "ar" else "../"
+    t = I18N[lang]
     f = GAMES[0]
     fd = f["ar"] if lang == "ar" else f["en"]
+    n = len(GAMES)
     if lang == "ar":
         title = "دُكّان — ألعاب ومشاريع جمال أيمن"
-        desc = f"متجر ألعاب عربي: {ad(len(GAMES))} لعبة تلعبها في المتصفح من غير تحميل، ومشاريع جمال أيمن كلها في مكان واحد."
-        h1 = "ألعاب تلعبها من غير تحميل"
-        kick, cta = "لعبة الأسبوع", "العب دلوقتي"
-        band_b, band_s, band_a = SITE["freedom_ar"], "المتجر مش بيراقب الأفكار، بيراقب الضرر بس.", "اقرا الشروط"
-        sec1, sec1s = "الألعاب", ad(len(GAMES)) + " لعبة"
-        ph = "دوّر على لعبة…"
-        chips = [("all", "الكل")] + list(CAT_AR.items())
-        sort_opts = [("new", "الأحدث"), ("name", "الاسم")]
-        sec2, sec2s = "مشاريع", "غير الألعاب"
-        empty = "مفيش لعبة بالاسم ده."
-    else:
+        desc = f"متجر ألعاب عربي: {ad(n)} لعبة تلعبها في المتصفح من غير تحميل، ومشاريع جمال أيمن كلها في مكان واحد."
+        sec1s = ad(n) + " لعبة"
+    elif lang == "en":
         title = "DOKKAN — games and projects by Gamal Ayman"
-        desc = f"An Arabic game store: {len(GAMES)} games playable in the browser with nothing to install, and all of Gamal Ayman's projects in one place."
-        h1 = "Games you play without installing"
-        kick, cta = "Game of the week", "Play now"
-        band_b, band_s, band_a = SITE["freedom_en"], "The store does not police ideas. It polices harm.", "Read the terms"
-        sec1, sec1s = "Games", f"{len(GAMES)} games"
-        ph = "Search a game…"
-        chips = [("all", "All")] + list(CAT_EN.items())
-        sort_opts = [("new", "Newest"), ("name", "Name")]
-        sec2, sec2s = "Projects", "Beyond games"
-        empty = "No game with that name."
+        desc = f"An Arabic game store: {n} games playable in the browser with nothing to install, and all of Gamal Ayman's projects in one place."
+        sec1s = f"{n} games"
+    elif lang == "zh":
+        title = "DOKKAN — 贾迈勒·艾曼的游戏与项目"
+        desc = f"阿拉伯语游戏商店：{n} 个打开就能玩的浏览器游戏，无需安装；还有贾迈勒·艾曼的全部项目。"
+        sec1s = f"{n} 个游戏"
+    elif lang == "ru":
+        title = "DOKKAN — игры и проекты Гамаля Аймана"
+        desc = f"Магазин арабских игр: {n} игр прямо в браузере, без установки, и все проекты Гамаля Аймана в одном месте."
+        sec1s = f"{n} игр"
+    else:
+        title = "DOKKAN — ガマル・アイマンのゲームとプロジェクト"
+        desc = f"アラビア語のゲームストア：インストール不要で遊べる{n}本のゲームと、ガマル・アイマンのすべてのプロジェクト。"
+        sec1s = f"{n} 本"
+    h1 = t["h1"]; kick = t["kick"]; cta = t["cta"]
+    band_b = SITE["freedom_ar"] if lang == "ar" else SITE["freedom_en"]
+    band_s = t["band"]; band_a = t["banda"]
+    sec1 = t["sec1"]; ph = t["ph"]
+    chips = [(CATKEYS[i], t["cats"][i]) for i in range(len(CATKEYS))]
+    sort_opts = [("new", t["sort"][0]), ("name", t["sort"][1])]
+    sec2, sec2s = t["sec2"], t["sec2s"]
+    empty = t["empty"]
     chip_html = "".join(f'<button class="chip" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in chips)
     sort_html = "".join(f'<option value="{v}">{t}</option>' for v, t in sort_opts)
     cards = "\n".join(game_card(g, lang, base, lazy=(i > 3)) for i, g in enumerate(GAMES))
@@ -425,6 +466,8 @@ def write(path, s):
 
 write("index.html", home("ar"))
 write("en/index.html", home("en"))
+for _l in ("zh", "ru", "ja"):
+    write(f"{_l}/index.html", home(_l))
 for g in GAMES:
     write(f'g/{g["slug"]}.html', game_page(g, "ar"))
     write(f'en/g/{g["slug"]}.html', game_page(g, "en"))
@@ -437,6 +480,7 @@ write("en/about.html", about("en"))
 
 urls = ["", "terms.html", "submit.html", "about.html", "en/", "en/terms.html", "en/submit.html", "en/about.html"]
 urls += [f'g/{g["slug"]}.html' for g in GAMES] + [f'en/g/{g["slug"]}.html' for g in GAMES]
+urls = list(urls) + ["zh/index.html", "ru/index.html", "ja/index.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"<url><loc>{URL}{u}</loc><changefreq>weekly</changefreq></url>")
