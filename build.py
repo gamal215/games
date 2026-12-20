@@ -23,6 +23,16 @@ def stars(r):
     half = 1 if r - full >= 0.5 else 0
     return "★" * full + ("⯨" if half else "") + "☆" * (5 - full - half)
 
+LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+def playtime_txt(g, lang):
+    v = g["playtime"]
+    if lang == "ar":
+        return v
+    if v == "مفتوح":
+        return "Open-ended"
+    v = v.translate(LAT).replace("دقايق", "min").replace("دقيقة", "min").strip()
+    return v
+
 def size_txt(g, lang):
     mb = g.get("size_mb") or 0
     if mb >= 1:
@@ -200,7 +210,7 @@ def game_page(g, lang):
         apk_note = f'<div class="note">نسخة APK للتثبيت — {ad(g.get("apk_mb", ""))} ميجا، وتشتغل أوفلاين.</div>'
         apk_small = f'{ad(g.get("apk_mb", ""))} ميجا'
     else:
-        meta = [("Category", cat), ("Our rating", rt + " / 5"), ("Play time", g["playtime"]), ("Size", size)]
+        meta = [("Category", cat), ("Our rating", rt + " / 5"), ("Play time", playtime_txt(g, "en")), ("Size", size)]
         play, dl, back, shots_t, more = "Play now", "Download APK", "→ All games", "From inside the game", "More games"
         note = "The game opens in the browser — no download, no account."
         apk_note = f'<div class="note">An APK to install — {g.get("apk_mb", "")} MB, works offline.</div>'
