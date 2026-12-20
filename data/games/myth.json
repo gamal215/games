@@ -17,7 +17,8 @@
    "ميثولوجيا",
    "ليل",
    "مطاردة"
-  ]
+  ],
+  "bad": "مفيش أصوات."
  },
  "en": {
   "name": "The Scale: Temple of Sand",
@@ -28,6 +29,7 @@
    "Mythology",
    "Night",
    "Chase"
-  ]
+  ],
+  "bad": "No sound."
  }
 }

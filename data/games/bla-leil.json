@@ -17,7 +17,8 @@
    "ميتروفانيا",
    "قفز",
    "قاهرة"
-  ]
+  ],
+  "bad": "الصفحة ١٫٦ ميجا، والتقدم بيفضل بس طول ما التاب مفتوح — تقفله يضيع."
  },
  "en": {
   "name": "Bla Leil",
@@ -28,6 +29,7 @@
    "Metroidvania",
    "Platformer",
    "Cairo"
-  ]
+  ],
+  "bad": "A 1.6 MB page, and progress only lasts while the tab stays open."
  }
 }

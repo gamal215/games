@@ -17,7 +17,8 @@
    "هادي",
    "بناء",
    "قرية نيلية"
-  ]
+  ],
+  "bad": "مفيش أصوات، ومفيش كيبورد."
  },
  "en": {
   "name": "Hitta",
@@ -28,6 +29,7 @@
    "Calm",
    "Building",
    "Nile village"
-  ]
+  ],
+  "bad": "No sound, and no keyboard."
  }
 }

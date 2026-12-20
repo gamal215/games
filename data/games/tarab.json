@@ -17,7 +17,8 @@
    "إيقاع",
    "قتال",
    "مزيكا"
-  ]
+  ],
+  "bad": "مفيش حفظ للتقدم."
  },
  "en": {
   "name": "Tarab",
@@ -28,6 +29,7 @@
    "Rhythm",
    "Combat",
    "Music"
-  ]
+  ],
+  "bad": "No progress saving."
  }
 }

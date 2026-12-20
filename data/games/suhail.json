@@ -17,7 +17,8 @@
    "مغامرة",
    "مدينة أنمي",
    "مشي واستكشاف"
-  ]
+  ],
+  "bad": "صفحة واحدة ٢ ميجا — بتاخد وقت على نت ضعيف، ومفيش حفظ للتقدم."
  },
  "en": {
   "name": "Suhail",
@@ -28,6 +29,7 @@
    "Adventure",
    "Anime city",
    "Exploration"
-  ]
+  ],
+  "bad": "One 2 MB page — slow on a weak connection, and no progress saving."
  }
 }

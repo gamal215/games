@@ -17,7 +17,8 @@
    "هادي",
    "ضوء",
    "تجربة"
-  ]
+  ],
+  "bad": "مفيش أصوات، ومفيش حفظ للتقدم."
  },
  "en": {
   "name": "Ghabash",
@@ -28,6 +29,7 @@
    "Calm",
    "Light",
    "Experiment"
-  ]
+  ],
+  "bad": "No sound, and no saving progress."
  }
 }

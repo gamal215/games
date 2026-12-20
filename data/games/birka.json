@@ -17,7 +17,8 @@
    "استراتيجية",
    "قرار",
    "سريعة"
-  ]
+  ],
+  "bad": "مفيش أصوات، وبتشتغل باللمس أو الماوس بس."
  },
  "en": {
   "name": "The Pond",
@@ -28,6 +29,7 @@
    "Strategy",
    "Decision",
    "Quick"
-  ]
+  ],
+  "bad": "No sound, and touch or mouse only."
  }
 }

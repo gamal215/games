@@ -17,7 +17,8 @@
    "خناقة",
    "حزبية",
    "نيون"
-  ]
+  ],
+  "bad": "مفيش حفظ للتقدم."
  },
  "en": {
   "name": "Khenaqa",
@@ -28,6 +29,7 @@
    "Brawler",
    "Party",
    "Neon"
-  ]
+  ],
+  "bad": "No progress saving."
  }
 }

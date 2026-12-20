@@ -17,7 +17,8 @@
    "أطفال",
    "تعليمي",
    "ترتيب"
-  ]
+  ],
+  "bad": "مفيش أصوات، ومفيش كيبورد."
  },
  "en": {
   "name": "Veggie Market",
@@ -28,6 +29,7 @@
    "Kids",
    "Learning",
    "Sorting"
-  ]
+  ],
+  "bad": "No sound, and no keyboard."
  }
 }
