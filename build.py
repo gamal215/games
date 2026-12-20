@@ -372,35 +372,35 @@ GCAT = {
 }
 
 GT = {
- "ar": dict(meta=("التصنيف", "وقت اللعب", "الحجم"), play="العب دلوقتي", dl="حمّل APK",
+ "ar": dict(rsum="تقييم اللاعبين: {avg} من ٥ — {n} تقييم", rpick="اختار عدد النجوم الأول.", rok="شكرًا — التقييم اتسجل.", rerr="مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.", roff="مفيش اتصال. جرّب تاني.", meta=("التصنيف", "وقت اللعب", "الحجم"), play="العب دلوقتي", dl="حمّل APK",
    back="→ كل الألعاب", shots="من جوّه اللعبة", more="شوف كمان",
    note="اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب.",
    apkn="نسخة APK للتثبيت — {sz}، وتشتغل أوفلاين.",
    bad="اللي مش حلو فيها: ", short="أقصر من ٣ دقايق",
    rtitle="تقييم اللاعبين", rnone="لسه محدش قيّم اللعبة.", raria="قيّم اللعبة من ٥",
    rph="ملاحظتك (اختياري)", rsend="ابعت التقييم"),
- "en": dict(meta=("Category", "Play time", "Size"), play="Play now", dl="Download APK",
+ "en": dict(rsum="Players: {avg} of 5 — {n} ratings", rpick="Pick a star rating first.", rok="Thanks — your rating is in.", rerr="Could not save the rating. Try again in a bit.", roff="No connection. Try again.", meta=("Category", "Play time", "Size"), play="Play now", dl="Download APK",
    back="→ All games", shots="From inside the game", more="More games",
    note="The game opens in the browser — no download, no account.",
    apkn="An APK to install — {sz}, works offline.",
    bad="What's not great: ", short="Under 3 minutes",
    rtitle="Player ratings", rnone="Nobody has rated this game yet.", raria="Rate the game out of 5",
    rph="Your note (optional)", rsend="Send rating"),
- "zh": dict(meta=("分类", "游戏时长", "大小"), play="现在开玩", dl="下载 APK",
+ "zh": dict(rsum="玩家评分：{avg} / 5 — {n} 个评价", rpick="先选星级。", rok="谢谢，评分已经记下了。", rerr="这次没能记下评分，过一会儿再试。", roff="没有网络，再试一次。", meta=("分类", "游戏时长", "大小"), play="现在开玩", dl="下载 APK",
    back="→ 全部游戏", shots="游戏里的画面", more="还有这些",
    note="游戏直接在浏览器里打开，不用下载，也不用账号。",
    apkn="APK 安装版 — {sz}，可以离线玩。",
    bad="不足之处：", short="不到三分钟",
    rtitle="玩家评分", rnone="还没有人给这个游戏打分。", raria="给游戏打分，满分五分",
    rph="你的评语（可选）", rsend="提交评分"),
- "ru": dict(meta=("Жанр", "Время игры", "Размер"), play="Играть", dl="Скачать APK",
+ "ru": dict(rsum="Оценки: {avg} из 5 — {n}", rpick="Сначала выбери звёзды.", rok="Спасибо — оценка записана.", rerr="Не удалось сохранить оценку. Попробуй позже.", roff="Нет связи. Попробуй ещё.", meta=("Жанр", "Время игры", "Размер"), play="Играть", dl="Скачать APK",
    back="→ Все игры", shots="Из самой игры", more="Ещё игры",
    note="Игра открывается в браузере — без загрузки и без аккаунта.",
    apkn="APK для установки — {sz}, работает офлайн.",
    bad="Что не очень: ", short="Меньше трёх минут",
    rtitle="Оценки игроков", rnone="Игру ещё никто не оценил.", raria="Оцени игру от 1 до 5",
    rph="Твой комментарий (необязательно)", rsend="Отправить оценку"),
- "ja": dict(meta=("ジャンル", "プレイ時間", "サイズ"), play="今すぐ遊ぶ", dl="APK をダウンロード",
+ "ja": dict(rsum="評価：5点中 {avg} — {n} 件", rpick="先に星を選んでください。", rok="ありがとうございます。評価を記録しました。", rerr="評価を保存できませんでした。少し後で試してください。", roff="つながりません。もう一度。", meta=("ジャンル", "プレイ時間", "サイズ"), play="今すぐ遊ぶ", dl="APK をダウンロード",
    back="→ すべてのゲーム", shots="ゲームの中から", more="こちらもどうぞ",
    note="ブラウザで開くだけで遊べます。ダウンロードもアカウントも要りません。",
    apkn="インストール用の APK — {sz}、オフラインで動きます。",
@@ -439,7 +439,9 @@ def game_page(g, lang):
               (f'{g.get("apk_mb", "")} МБ' if lang == "ru" else f'{g.get("apk_mb", "")} MB'))
         apk = f'<a class="btn s" href="{esc(g["apk"])}" rel="noopener">{t["dl"]} <small>{sz}</small></a>'
         apk_note = f'<div class="note">{esc(t["apkn"].format(sz=sz))}</div>'
-    ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
+    ratebox = (f'<section class="rate" data-g="{g["slug"]}" data-t-sum="{esc(t["rsum"])}"'
+               f' data-t-none="{esc(t["rnone"])}" data-t-pick="{esc(t["rpick"])}"'
+               f' data-t-ok="{esc(t["rok"])}" data-t-err="{esc(t["rerr"])}" data-t-off="{esc(t["roff"])}">'
                f'<h2>{t["rtitle"]}</h2>'
                f'<p class="rate-line" id="rate-line">{t["rnone"]}</p>'
                f'<div class="stars-show" id="stars-show" hidden></div>'

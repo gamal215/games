@@ -148,6 +148,7 @@ try{
   var box=document.querySelector('.rate'); if(!box) return;
   var API='https://dokkan-ratings.becky-assistant.workers.dev';
   var slug=box.getAttribute('data-g'), ar=document.documentElement.lang==='ar';
+  var T=function(k,d){var v=box.getAttribute('data-t-'+k);return v||d;};
   var line=document.getElementById('rate-line'), stars=[].slice.call(box.querySelectorAll('.stars button'));
   var text=document.getElementById('rate-text'), send=document.getElementById('rate-send'), msg=document.getElementById('rate-msg');
   var picked=0, show=document.getElementById('stars-show');
@@ -163,28 +164,28 @@ try{
         var n=d.count, avg=(Math.round(d.avg*10)/10);
         if(ar){ n=String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]});
                 avg=String(avg).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}).replace('.','٫'); }
-        line.textContent=(ar?'تقييم اللاعبين: ':'Players: ')+avg+(ar?' من ٥ — ':' of 5 — ')+n+(ar?' تقييم':' ratings');
+        line.textContent=T('sum',ar?'تقييم اللاعبين: {avg} من ٥ — {n} تقييم':'Players: {avg} of 5 — {n} ratings').replace('{avg}',avg).replace('{n}',n);
         if(show){
           var full=Math.round(d.avg), s='';
           for(var i=1;i<=5;i++) s+='<span class="'+(i<=full?'':'off')+'">★</span>';
           show.innerHTML=s; show.hidden=false;
         }
       } else {
-        line.textContent=ar?'لسه محدش قيّم اللعبة.':'Nobody has rated this game yet.';
+        line.textContent=T('none',ar?'لسه محدش قيّم اللعبة.':'Nobody has rated this game yet.');
         if(show){ show.innerHTML=''; show.hidden=true; }
       }
     }).catch(function(){});
   }
   send.addEventListener('click', function(){
-    if(!picked){ msg.hidden=false; msg.textContent=ar?'اختار عدد النجوم الأول.':'Pick a star rating first.'; return; }
+    if(!picked){ msg.hidden=false; msg.textContent=T('pick',ar?'اختار عدد النجوم الأول.':'Pick a star rating first.'); return; }
     send.disabled=true;
     fetch(API+'/?game='+slug,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({stars:picked,text:text.value})})
       .then(function(r){return r.json()}).then(function(d){
         msg.hidden=false;
-        if(d&&d.ok){ msg.textContent=ar?'شكرًا — التقييم اتسجل.':'Thanks — your rating is in.'; text.value=''; load(); }
-        else { msg.textContent=ar?'مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.':'Could not save the rating. Try again in a bit.'; send.disabled=false; }
-      }).catch(function(){ msg.hidden=false; msg.textContent=ar?'مفيش اتصال. جرّب تاني.':'No connection. Try again.'; send.disabled=false; });
+        if(d&&d.ok){ msg.textContent=T('ok',ar?'شكرًا — التقييم اتسجل.':'Thanks — your rating is in.'); text.value=''; load(); }
+        else { msg.textContent=T('err',ar?'مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.':'Could not save the rating. Try again in a bit.'); send.disabled=false; }
+      }).catch(function(){ msg.hidden=false; msg.textContent=T('off',ar?'مفيش اتصال. جرّب تاني.':'No connection. Try again.'); send.disabled=false; });
   });
   load();
 })();

@@ -1,6 +1,6 @@
 /* دُكّان — أوفلاين خفيف. HTML دايماً من الشبكة الأول، والأصول المتفرّقة من الكاش. */
-const V = 'dokkan-4ee1eb';
-const CORE = ['./', './index.html', './assets/style-4ee1eb.css', './assets/app-4ee1eb.js'];
+const V = 'dokkan-a2c0f8';
+const CORE = ['./', './index.html', './assets/style-a2c0f8.css', './assets/app-a2c0f8.js'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
