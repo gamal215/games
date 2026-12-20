@@ -455,7 +455,38 @@ def terms(lang):
 <main class="wrap prose"><h1>{title}</h1><p class="date">{date}</p>
 <div class="box"><b>{esc(box)}</b><br><span>{esc(boxs)}</span></div>
 {body}
-</main>""" + footer(lang, base)
+{_extra_terms(lang)}</main>""" + footer(lang, base)
+
+PUB_AR = ("شروط النشر", [
+  "التقديم بفلوس؟ لأ. التقديم مجاني، والنشر مجاني، ومفيش أي حاجة بتتباع في المتجر.",
+  "كل لعبة بتتراجع قبل النشر. المراجعة بتبص على الضرر والحقوق بس — مش على الفكرة ولا الأسلوب.",
+  "لازم كل الأصول (صور، مزيكا، خطوط، كود) تكون من حقّك تنشرها.",
+  "إنت المسؤول عن لعبتك قانونيًا، والمتجر بيشيلها لو اتطلب منه قانونيًا.",
+  "المتجر ممكن يرفض لعبة فيها ضرر، أو يشيل لعبة منشورة لو ظهر ضرر بعد النشر.",
+])
+PUB_EN = ("Publishing terms", [
+  "Paying to submit? No. Submission is free, publishing is free, and nothing is sold in the store.",
+  "Every game is reviewed before publishing. The review looks at harm and rights only — never at the idea or the style.",
+  "Every asset (images, music, fonts, code) must be yours to publish.",
+  "You are legally responsible for your game, and the store removes it if legally required.",
+  "The store may refuse a game that causes harm, or remove a published game if harm shows up later.",
+])
+PTS_AR = ("نظام النقاط", [
+  "النقاط حبر على ورق جوّه المتجر: بتتجمع من نشاطك (زي تقديم لعبة)، وبتتصرف على مميزات جوّه المتجر (فتحة تقديم إضافية، تمييز لعبة أسبوع).",
+  "مالهاش أي قيمة نقدية، ومينفعش تشتريها بفلوس، ومينفعش تسحبها، ومينفعش تحوّلها لمستخدم تاني.",
+  "مش عملة، ومش أصل مالي، ومفيش أي وعد بتحويلها لحاجة برّه المتجر.",
+  "المتجر ممكن يعدّل أسعار المميزات أو يوقفها، والنقاط اللي معاك بتفضل ظاهرة في حسابك.",
+])
+PTS_EN = ("Points", [
+  "Points are ink on paper inside the store: you collect them from activity (such as submitting a game) and spend them on perks inside the store (an extra submission slot, featuring a game for a week).",
+  "They have no cash value, cannot be bought with money, cannot be withdrawn, and cannot be transferred to another user.",
+  "They are not a currency and not a financial asset, and there is no promise of converting them into anything outside the store.",
+  "The store may change perk prices or stop offering them; the points you hold stay visible in your account.",
+])
+
+def _extra_terms(lang):
+    pairs = [PUB_AR, PTS_AR] if lang == "ar" else [PUB_EN, PTS_EN]
+    return "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{x}</li>" for x in ps) + "</ul>" for h, ps in pairs)
 
 def submit(lang):
     base = "" if lang == "ar" else "../"
