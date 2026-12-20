@@ -305,7 +305,7 @@ def game_page(g, lang):
 <div class="dhead"><h1>{esc(d['name'])}</h1><div class="sub">{esc(d['sub'])}</div></div>
 <div class="meta">{meta_html}</div>
 <p class="lead">{esc(d['long'])}</p>
-<div class="actions"><a class="btn p" href="{esc(g['url'])}" rel="noopener">{play} ←</a>{apk}</div>
+<div class="actions">{f'<a class="btn p" href="{esc(g["url"])}" rel="noopener">{play} ←</a>' if g.get('url') else ''}{apk}</div>
 <div class="note">{note}</div>
 {f'<div class="note">{apk_note}</div>' if g.get('apk') else ''}
 <div class="tags">{tags}</div>

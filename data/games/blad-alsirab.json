@@ -1,0 +1,26 @@
+{
+ "slug": "blad-alsirab",
+ "order": 23,
+ "featured": false,
+ "cat": "adventure",
+ "rating": 0,
+ "playtime": "مفتوح",
+ "released": "2026-12-20",
+ "url": "",
+ "apk": "https://github.com/gamal215/gamal215.github.io/releases/download/blad-alsirab-alpha5/blad-alsirab-alpha5.apk",
+ "apk_mb": 26.3,
+ "ar": {
+  "name": "بلاد السراب",
+  "sub": "عالم مفتوح ٣دي — ألفا ٥",
+  "short": "عالم مفتوح ٣دي في صحرا: تمشي، تستكشف، وتلاقي مدن بتلمع على الأفق. النسخة الحالية ألفا ٥ للأندرويد.",
+  "long": "عالم مفتوح ثلاثي الأبعاد في صحرا واسعة: كثبان، أطلال، ومدن سراب على الأفق. اللعبة لسه في مرحلة ألفا (ألفا ٥)، وبتنزل كملف APK تثبّته على الأندرويد وتلعب من غير نت. مش ليها نسخة في المتصفح.",
+  "tags": ["عالم مفتوح", "صحرا", "أندرويد"]
+ },
+ "en": {
+  "name": "Land of Mirage",
+  "sub": "A 3D open world — alpha 5",
+  "short": "A 3D open world in the desert: walk, explore, and find cities shimmering on the horizon. The current build is alpha 5 for Android.",
+  "long": "A 3D open world across a wide desert: dunes, ruins, and mirage cities on the horizon. The game is still in alpha (alpha 5) and ships as an Android APK you install and play offline. There is no browser build.",
+  "tags": ["Open world", "Desert", "Android"]
+ }
+}

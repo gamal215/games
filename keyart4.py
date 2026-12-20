@@ -520,3 +520,32 @@ def meen_yaaref():
     im.save(os.path.join(B, "covers", "meen-yaaref.webp"), "WEBP", quality=86, method=6)
     im.save(os.path.join(B, "og", "meen-yaaref.jpg"), "JPEG", quality=84)
     print("meen-yaaref ok")
+
+def blad_alsirab():
+    im = base((34, 22, 40), (198, 118, 62))
+    im = sun(im, 600, 250, 190, (250, 210, 150))
+    d = ImageDraw.Draw(im)
+    # مدينة سراب على الأفق
+    d.polygon([(300, 300), (330, 210), (360, 300)], fill=(232, 186, 130))
+    d.rectangle([380, 240, 420, 300], fill=(228, 182, 126))
+    d.polygon([(420, 240), (450, 190), (480, 240)], fill=(230, 184, 128))
+    d.rectangle([500, 220, 540, 300], fill=(226, 180, 124))
+    d.polygon([(540, 220), (580, 160), (620, 220)], fill=(228, 182, 126))
+    d.rectangle([640, 235, 680, 300], fill=(226, 180, 124))
+    d.polygon([(680, 235), (720, 180), (760, 235)], fill=(230, 184, 128))
+    d.rectangle([780, 250, 820, 300], fill=(228, 182, 126))
+    # كثبان
+    d.polygon([(0, 430), (300, 350), (640, 440), (980, 366), (1200, 424), (1200, 675), (0, 675)], fill=(206, 140, 82))
+    d.polygon([(0, 500), (340, 430), (700, 512), (1010, 452), (1200, 496), (1200, 675), (0, 675)], fill=(168, 100, 58))
+    d.polygon([(0, 590), (420, 534), (900, 600), (1200, 560), (1200, 675), (0, 675)], fill=(110, 62, 40))
+    # قافلة صغيرة
+    for x, y, s in [(150, 560, 1.0), (230, 578, 0.85), (300, 566, 0.75)]:
+        d.ellipse([x-16*s, y-16*s, x+16*s, y+2*s], fill=(46, 26, 20))
+        d.ellipse([x+10*s, y-26*s, x+26*s, y-8*s], fill=(46, 26, 20))
+        for i in range(4):
+            d.line([(x-10*s+i*7*s, y), (x-10*s+i*7*s, y+18*s)], fill=(46, 26, 20), width=max(2, int(4*s)))
+    # وميض السراب
+    for i in range(7):
+        y = 320 + i*12
+        d.line([(120+i*20, y), (1080-i*20, y)], fill=(252, 224, 176), width=2)
+    return grain(text_band(im, None, None, start=470, maxdark=235))
