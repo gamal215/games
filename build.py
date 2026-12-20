@@ -150,7 +150,7 @@ def header(lang, base):
            f'<a class="hide-s" href="{base}terms.html">{t["nav"][0]}</a>'
            f'<a class="hide-s" href="{base}submit.html">{t["nav"][1]}</a>'
            f'<a class="hide-s" href="{base}about.html">{t["nav"][2]}</a>')
-    langs = "".join(f'<a class="lang" href="{up}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>'
+    langs = "".join(f'<a class="lang" href="{base}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>'
                     for k in LANGS if k != lang)
     name, tag = SITE["name_ar"], t["tag"]
     return f"""<header><div class="wrap bar">
