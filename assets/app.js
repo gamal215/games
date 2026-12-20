@@ -150,7 +150,7 @@ try{
   var slug=box.getAttribute('data-g'), ar=document.documentElement.lang==='ar';
   var line=document.getElementById('rate-line'), stars=[].slice.call(box.querySelectorAll('.stars button'));
   var text=document.getElementById('rate-text'), send=document.getElementById('rate-send'), msg=document.getElementById('rate-msg');
-  var picked=0;
+  var picked=0, show=document.getElementById('stars-show');
   function paint(n){ stars.forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-s')<=n); }); }
   stars.forEach(function(b){
     b.addEventListener('click', function(){ picked=+b.getAttribute('data-s'); paint(picked); });
@@ -164,8 +164,14 @@ try{
         if(ar){ n=String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]});
                 avg=String(avg).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}).replace('.','٫'); }
         line.textContent=(ar?'تقييم اللاعبين: ':'Players: ')+avg+(ar?' من ٥ — ':' of 5 — ')+n+(ar?' تقييم':' ratings');
+        if(show){
+          var full=Math.round(d.avg), s='';
+          for(var i=1;i<=5;i++) s+='<span class="'+(i<=full?'':'off')+'">★</span>';
+          show.innerHTML=s; show.hidden=false;
+        }
       } else {
         line.textContent=ar?'لسه محدش قيّم اللعبة.':'Nobody has rated this game yet.';
+        if(show){ show.innerHTML=''; show.hidden=true; }
       }
     }).catch(function(){});
   }

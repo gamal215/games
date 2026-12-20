@@ -235,8 +235,10 @@ html,body{overflow-x:hidden}
 .rate h2{font-size:16px;margin:0 0 6px}
 .rate-line{font-size:14px;opacity:.8;margin:0 0 10px}
 .rate .stars{display:flex;gap:4px;margin:0 0 10px}
-.rate .stars button{background:none;border:0;font-size:26px;line-height:1;color:rgba(255,255,255,.22);cursor:pointer;padding:0 2px}
-.rate .stars button.on{color:#ffd166}
+.rate .stars button{background:none;border:0;font-size:26px;line-height:1;color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.5);cursor:pointer;padding:0 2px}
+.rate .stars button.on{color:#ffd166;-webkit-text-stroke:0}
+.rate .stars-show{font-size:20px;letter-spacing:2px;color:#ffd166;margin:0 0 8px}
+.rate .stars-show .off{color:rgba(255,255,255,.22)}
 .rate textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;padding:8px 10px;font:inherit;font-size:14px;margin:0 0 10px}
 .rate-msg{font-size:13px;margin:8px 0 0;opacity:.85}
 

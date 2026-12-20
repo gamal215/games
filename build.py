@@ -355,6 +355,7 @@ def game_page(g, lang):
         ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
                    f'<h2>تقييم اللاعبين</h2>'
                    f'<p class="rate-line" id="rate-line">لسه محدش قيّم اللعبة.</p>'
+                   f'<div class="stars-show" id="stars-show" hidden></div>'
                    f'<div class="stars" role="group" aria-label="قيّم اللعبة من ٥">'
                    + "".join(f'<button type="button" data-s="{i}" aria-label="{i} من ٥">★</button>' for i in range(1, 6)) +
                    f'</div>'
@@ -365,6 +366,7 @@ def game_page(g, lang):
         ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
                    f'<h2>Player ratings</h2>'
                    f'<p class="rate-line" id="rate-line">Nobody has rated this game yet.</p>'
+                   f'<div class="stars-show" id="stars-show" hidden></div>'
                    f'<div class="stars" role="group" aria-label="Rate the game out of 5">'
                    + "".join(f'<button type="button" data-s="{i}" aria-label="{i} out of 5">★</button>' for i in range(1, 6)) +
                    f'</div>'
