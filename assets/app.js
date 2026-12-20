@@ -293,7 +293,7 @@ try{
     say(ar?'بيبعت…':'Sending…');
     fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){
-        if(d&&d.ok){ say(ar?'وصلت. هتراجعها وأرد عليك. النقاط: +':'Sent. I will review it and get back to you. Points: +'+d.note); f.reset(); }
+        if(d&&d.ok){ say(ar?'وصلت. هتراجعها وأرد عليك. النقاط: +'+d.note:'Sent. I will review it and get back to you. Points: +'+d.note); f.reset(); }
         else if(d&&d.error==='full'){ say(ar?'عندك تقديمات مفتوحة كتير — استنى المراجعة أو افتح فتحة إضافية بنقاطك.':'You have too many open submissions — wait for review or unlock an extra slot with points.'); }
         else if(d&&d.error==='auth'){ say(ar?'الحساب مش متعرف — سجّل دخول تاني.':'Session expired — sign in again.'); }
         else if(d&&d.error==='rights'){ say(ar?'لازم تأكد إن الحقوق حقّك.':'Please confirm the rights.'); }
