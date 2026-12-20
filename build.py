@@ -232,7 +232,12 @@ def game_page(g, lang):
         note = "The game opens in the browser — no download, no account."
         apk_note = f'<div class="note">An APK to install — {g.get("apk_mb", "")} MB, works offline.</div>'
         apk_small = f'{g.get("apk_mb", "")} MB'
-    meta_html = "".join(f'<span>{esc(k)}: {esc(v)}</span>' for k, v in meta)
+    meta_html = ""
+    for k, v in meta:
+        if k in ("تقييمنا", "Our rating"):
+            meta_html += f'<span>{esc(k)}: {stars(g["rating"])}</span>'
+        else:
+            meta_html += f'<span>{esc(k)}: {esc(v)}</span>'
     shot_file = os.path.join(B, "shots", g["slug"] + "-1.webp")
     shots_html = (f'<img src="{base}shots/{g["slug"]}-1.webp" alt="{esc(d["name"])}" loading="lazy" width="720" height="405">'
                   if os.path.exists(shot_file) else "")
