@@ -166,7 +166,7 @@ def footer(lang, base):
              f'<a href="{base}terms.html">{t["nav"][0]}</a><a href="{base}submit.html">{t["nav"][1]}</a>'
              f'<a href="{base}about.html">{t["nav"][2]}</a>'
              f'<a href="{base}log.html">{"السجل" if lang == "ar" else "Log"}</a>')
-    links += "".join(f'<a href="{up}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
+    links += "".join(f'<a href="{base}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
     return f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n</body></html>\n'
 
 
