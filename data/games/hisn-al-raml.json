@@ -17,7 +17,8 @@
    "أكشن",
    "دفاع",
    "موجات"
-  ]
+  ],
+  "bad": "مفيش كيبورد — لمس أو ماوس بس."
  },
  "en": {
   "name": "Fort of Sand",
@@ -28,6 +29,7 @@
    "Action",
    "Defence",
    "Waves"
-  ]
+  ],
+  "bad": "No keyboard — touch or mouse only."
  }
 }

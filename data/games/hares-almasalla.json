@@ -17,7 +17,8 @@
    "أكشن",
    "موجات",
    "مصر"
-  ]
+  ],
+  "bad": "مفيش كيبورد — لمس أو ماوس بس."
  },
  "en": {
   "name": "Guardian of the Obelisk",
@@ -28,6 +29,7 @@
    "Action",
    "Waves",
    "Egypt"
-  ]
+  ],
+  "bad": "No keyboard — touch or mouse only."
  }
 }
