@@ -266,3 +266,10 @@ html,body{overflow-x:hidden}
 
 .admrow{margin:4px 0;font-size:13px;word-break:break-all}
 .admacts{display:flex;gap:8px;margin-top:6px}
+
+.card.dev .devph{background:linear-gradient(135deg,#18202f,#2b1f3d);display:flex;align-items:flex-end;position:relative;min-height:120px}
+.card.dev .devph .cap{position:static;display:block;padding:10px 12px;font-weight:800}
+.devtag{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(155,231,255,.18);color:#9BE7FF}
+.featbox{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.featbox a{display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.07);text-decoration:none;color:inherit}
+.featbox a span{font-size:12px;opacity:.65}

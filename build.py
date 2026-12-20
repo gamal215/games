@@ -13,7 +13,8 @@ DEV_API = "https://dokkan-dev.becky-assistant.workers.dev"
 def _fetch(path):
     """بيقرا من الـWorker وقت البناء. لو الشبكة وقعت، البيلد بيكمّل من غيره."""
     try:
-        with urllib.request.urlopen(DEV_API + path, timeout=6) as r:
+        req = urllib.request.Request(DEV_API + path, headers={"User-Agent": "dokkan-build/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception:
         return {}
