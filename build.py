@@ -533,9 +533,16 @@ def wallpage(lang):
     wt = WALLTX.get(lang, WALLTX["en"])
     rows = []
     for g in GAMES:
-        if not g.get("url"):
+        if not g.get("url") and not g.get("apk"):
             continue
         d = g["ar"] if lang == "ar" else g["en"]
+        if not g.get("url"):
+            rows.append(
+                f'<tr data-g="{g["slug"]}" data-apk="1">'
+                f'<td><a href="{base}g/{g["slug"]}.html">{esc(d["name"])}</a></td>'
+                f'<td class="sc none">—</td>'
+                f'<td><a class="chal" href="{esc(g["apk"])}" rel="noopener">{"حمّل APK" if lang == "ar" else "Get the APK"}</a></td></tr>')
+            continue
         rows.append(
             f'<tr data-g="{g["slug"]}" data-url="{esc(g["url"])}">'
             f'<td><a href="{base}g/{g["slug"]}.html">{esc(d["name"])}</a></td>'
