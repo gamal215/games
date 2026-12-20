@@ -685,7 +685,7 @@ def devpage(lang):
   <h2>{esc(t["spend"])}</h2>
   <div class="spendrow">
     <button type="button" class="btn s" data-buy="slot">{esc(t["slot"])} · <span id="p-slot">40</span></button>
-    <button type="button" class="btn s" data-buy="feature">{esc(t["feat"])} · <span id="p-feat">60</span></button>
+    <button type="button" class="btn s" disabled data-buy="feature">{esc(t["feat"])} · <span id="p-feat">60</span> — {"قريبًا" if lang == "ar" else "soon"}</button>
   </div>
   <p class="rate-msg" id="d-spendmsg" hidden></p>
   <h2>{esc(t["ledger"])}</h2>

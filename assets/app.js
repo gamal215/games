@@ -261,6 +261,7 @@ try{
     tok=''; localStorage.removeItem(KEY); load();
   });
   [].forEach.call(root.querySelectorAll('[data-buy]'),function(btn){
+    if(btn.disabled) return;
     btn.addEventListener('click',function(){
       var item=btn.getAttribute('data-buy'), m=document.getElementById('d-spendmsg');
       api('/spend',{method:'POST',body:JSON.stringify({item:item})}).then(function(d){
