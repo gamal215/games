@@ -169,7 +169,8 @@ def footer(lang, base):
              f'<a href="{base}about.html">{t["nav"][2]}</a>'
              f'<a href="{base}log.html">{"السجل" if lang == "ar" else "Log"}</a>')
     links += "".join(f'<a href="{base}{"" if k=="ar" else k+"/"}index.html">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
-    return f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n</body></html>\n'
+    return (f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n'
+            f'<script src="{base}assets/app-{V}.js" defer></script>\n</body></html>\n')
 
 
 def _log():
@@ -296,7 +297,6 @@ def home(lang):
 <div class="pgrid">{projs}</div>
 </section>
 </main>
-<script src="{base}assets/app-{V}.js" defer></script>
 """ + footer(lang, base)
 
 AR_DIG = {c: i for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")}
@@ -403,7 +403,6 @@ def game_page(g, lang):
 {f'<section class="sec"><div class="sec-h"><h2>{shots_t}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
 <section class="sec"><div class="sec-h"><h2>{more}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
-<script src="{base}assets/app-{V}.js" defer></script>
 """ + footer(lang, base)
 
 TERMS_AR = [
@@ -639,7 +638,6 @@ def wallpage(lang):
 {chr(10).join(rows)}
 </tbody></table>
 <noscript><p class="kick">JS مطلوب لعرض النتايج.</p></noscript>
-<script src="{base}assets/app-{V}.js" defer></script>
 </main>'''
     return head(lang, wt[0], wt[1], base, canon) + header(lang, base) + body + footer(lang, base)
 
@@ -694,7 +692,6 @@ def devpage(lang):
   <ul class="ledger" id="d-ledger"></ul>
   <p class="note">{esc(t["points_note"])}</p>
 </div>
-<script src="{base}assets/app-{V}.js" defer></script>
 </main>'''
     return head(lang, t["title"], t["kick"], base, canon) + header(lang, base) + body + footer(lang, base)
 
