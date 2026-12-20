@@ -18,6 +18,19 @@ def add_glow(im, box, color, blur, strength):
     return Image.blend(im, layer, strength)
 
 def text_band(im, name, sub, start=430, maxdark=246, panel=False):
+    if name is None:
+        top = Image.new("L",(1,H),0)
+        for y in range(H):
+            t = max(0.0, 1 - y/150.0)
+            top.putpixel((0,y), int(120*(t**1.5)))
+        top = top.resize((W,H))
+        im = Image.composite(Image.new("RGB",(W,H),(8,6,8)), im, top)
+        band = Image.new("L",(1,H),0)
+        for y in range(H):
+            t = max(0.0, (y-start)/(H-start))
+            band.putpixel((0,y), int(maxdark*(t**1.9)))
+        band = band.resize((W,H))
+        return Image.composite(Image.new("RGB",(W,H),(6,6,8)), im, band)
     # سكام فوق عشان اللوجو يتقرا
     top = Image.new("L",(1,H),0)
     for y in range(H):
@@ -123,7 +136,7 @@ def suhail():
     d.line([(cx+92,base-282),(cx+46,base-240)], fill=(230,166,104), width=2)
     # انعكاس على الأرض
     im = add_light(im, [lx-90,600,lx+120,700], (120,64,26), 40, 0.9)
-    return text_band(im, "سُهيل", "SUHAIL", start=420, maxdark=255, panel=True)
+    return text_band(im, None, None, start=470, maxdark=235)
 
 def bez(p0,p1,p2,n=16):
     out=[]
@@ -188,7 +201,7 @@ def zill():
     for x,y,s2 in [(74,596,1.0),(150,634,0.8),(44,666,0.7)]:
         d.rectangle([x,y-56*s2,x+4*s2,y], fill=(28,15,11))
         d.polygon([(x+4*s2,y-56*s2),(x+52*s2,y-40*s2),(x+4*s2,y-26*s2)], fill=(52,24,18))
-    return text_band(im, "ظِلّ التِّنِّين", "SHADOW OF THE DRAGON", start=470, maxdark=252)
+    return text_band(im, None, None, start=470, maxdark=235)
 
 if __name__ == "__main__":
     for fn, slug in [(suhail,"suhail"),(zill,"zill")]:

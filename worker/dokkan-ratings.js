@@ -1,0 +1,85 @@
+// دُكّان — تقييمات حقيقية على Cloudflare Worker + KV
+// مفيش توكن GitHub، مفيش سر في الفرونت إند. التخزين كله في KV.
+
+const ALLOW = "https://gamal215.github.io";
+const GAMES = new Set();           // بتتعبّى من قائمة في KV (اختياري) أو بتتخطّى
+const MAX_TEXT = 600;
+const MIN_GAP = 20;                // ثانية بين تقييمين من نفس البصمة
+const MAX_PER_HOUR = 30;           // أقصى تقييمات من نفس IP في الساعة
+
+function cors(origin) {
+  const ok = origin && (origin === ALLOW || origin === ALLOW.replace("https://", "https://www."));
+  return {
+    "Access-Control-Allow-Origin": ok ? origin : ALLOW,
+    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin",
+  };
+}
+const json = (obj, status, h) =>
+  new Response(JSON.stringify(obj), { status: status || 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30", ...h } });
+
+async function sha(s) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const H = cors(req.headers.get("Origin"));
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: H });
+
+    const slug = (url.searchParams.get("game") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+
+    // قراءة التقييمات
+    if (req.method === "GET") {
+      if (!slug) return json({ error: "game required" }, 400, H);
+      const agg = (await env.RATINGS.get("agg:" + slug, "json")) || { count: 0, sum: 0 };
+      const last = (await env.RATINGS.get("last:" + slug, "json")) || [];
+      return json({
+        game: slug,
+        count: agg.count,
+        avg: agg.count ? Math.round((agg.sum / agg.count) * 10) / 10 : 0,
+        reviews: last.slice(0, 10),
+      }, 200, H);
+    }
+
+    if (req.method !== "POST") return json({ error: "method" }, 405, H);
+
+    // كتابة تقييم
+    let body;
+    try { body = await req.json(); } catch (e) { return json({ error: "bad json" }, 400, H); }
+    const stars = parseInt(body.stars, 10);
+    if (!slug || !(stars >= 1 && stars <= 5)) return json({ error: "stars 1-5" }, 400, H);
+    const text = (body.text || "").toString().slice(0, MAX_TEXT).replace(/[\u0000-\u001f]/g, " ").trim();
+
+    const ip = req.headers.get("CF-Connecting-IP") || "0.0.0.0";
+    const ua = (req.headers.get("User-Agent") || "").slice(0, 120);
+    const fp = await sha(ip + "|" + ua);
+
+    // حد أدنى بين التقييمين
+    const lastAt = parseInt((await env.RATINGS.get("fp:" + fp)) || "0", 10);
+    const now = Date.now();
+    if (lastAt && now - lastAt < MIN_GAP * 1000) return json({ error: "too fast", retry: MIN_GAP }, 429, H);
+
+    // حد أقصى في الساعة
+    const hourKey = "hr:" + ip + ":" + Math.floor(now / 3600000);
+    const n = parseInt((await env.RATINGS.get(hourKey)) || "0", 10);
+    if (n >= MAX_PER_HOUR) return json({ error: "too many" }, 429, H);
+
+    const agg = (await env.RATINGS.get("agg:" + slug, "json")) || { count: 0, sum: 0 };
+    agg.count += 1; agg.sum += stars;
+    const last = (await env.RATINGS.get("last:" + slug, "json")) || [];
+    last.unshift({ stars, text, at: new Date(now).toISOString().slice(0, 10), dev: fp.slice(0, 6) });
+    while (last.length > 30) last.pop();
+
+    await env.RATINGS.put("agg:" + slug, JSON.stringify(agg));
+    await env.RATINGS.put("last:" + slug, JSON.stringify(last));
+    await env.RATINGS.put("fp:" + fp, String(now), { expirationTtl: 86400 });
+    await env.RATINGS.put(hourKey, String(n + 1), { expirationTtl: 3600 });
+
+    return json({ ok: true, count: agg.count, avg: Math.round((agg.sum / agg.count) * 10) / 10 }, 200, H);
+  },
+};

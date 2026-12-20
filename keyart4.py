@@ -59,7 +59,7 @@ def birka():
     d.ellipse([560, 430, 640, 510], outline=(226, 240, 230), width=3)
     d.line([(600, 400), (600, 470)], fill=(226, 240, 230), width=3)
     d.line([(600, 470), (628, 452)], fill=(226, 240, 230), width=3)
-    return grain(text_band(im, "البركة", "THE POND", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def bla_leil():
     im = base((16, 18, 34), (54, 34, 46))
@@ -84,7 +84,7 @@ def bla_leil():
     d.line([(x0, y0-24), (x0+20, y0-48)], fill=(10, 9, 14), width=7)
     for i in range(5):
         d.line([(x0+30+i*26, y0-70-i*10), (x0+50+i*26, y0-70-i*10)], fill=(120, 110, 130), width=2)
-    return grain(text_band(im, "بلا ليل", "ROOFLESS NIGHT", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def dusk_slice():
     im = base((58, 30, 54), (176, 92, 58), ([300, 180, 900, 640], (120, 60, 40), 90, 0.6))
@@ -105,7 +105,7 @@ def dusk_slice():
     for a in range(0, 360, 45):
         x = 600 + int(74*math.cos(math.radians(a))); y = 210 + int(74*math.sin(math.radians(a)))
         d.line([(600, 210), (x, y)], fill=(250, 224, 176), width=2)
-    return grain(text_band(im, "ختم الغسق", "THE DUSK SEAL", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def fish():
     im = base((28, 56, 74), (120, 152, 130))
@@ -125,7 +125,7 @@ def fish():
     for x, y, s in [(560, 560, 1.0), (700, 610, 0.8), (860, 570, 1.1), (1000, 620, 0.9)]:
         d.ellipse([x, y, x+60*s, y+30*s], fill=(240, 178, 96))
         d.polygon([(x, y+15*s), (x-26*s, y-4*s), (x-26*s, y+34*s)], fill=(240, 178, 96))
-    return grain(text_band(im, "جزيرة الصياد", "THE FISHER'S ISLE", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def ghabash():
     im = base((10, 16, 22), (26, 40, 48))
@@ -142,7 +142,7 @@ def ghabash():
     d.ellipse([hx-40, hy-24, hx+40, hy+40], fill=(8, 12, 16))
     for i in range(4):
         d.line([(hx-30+i*20, hy-16), (hx-40+i*22, hy-84)], fill=(8, 12, 16), width=13)
-    return grain(text_band(im, "غَبَش", "GHABASH", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def hares():
     im = base((52, 34, 40), (128, 82, 54))
@@ -160,7 +160,7 @@ def hares():
         d.line([(x-12*s, y-44*s), (x-22*s, y-64*s)], fill=(24, 12, 12), width=max(2, int(5*s)))
         d.line([(x+12*s, y-44*s), (x+22*s, y-64*s)], fill=(24, 12, 12), width=max(2, int(5*s)))
     im = glowdot(im, 715, 300, 110, (150, 110, 60), 46, 0.6)
-    return grain(text_band(im, "حارس المسلّة", "GUARDIAN OF THE OBELISK", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def hisn():
     im = base((40, 26, 44), (146, 86, 56))
@@ -181,7 +181,7 @@ def hisn():
         d.ellipse([x-12, y-38, x+12, y-14], fill=(22, 10, 10))
         d.polygon([(x-12, y-14), (x+12, y-14), (x+9, y), (x-9, y)], fill=(22, 10, 10))
         d.line([(x, y-30), (x+22, y-52)], fill=(22, 10, 10), width=4)
-    return grain(text_band(im, "حصن الرمل", "FORT OF SAND", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def hitta():
     im = base((40, 58, 64), (110, 140, 110))
@@ -205,7 +205,7 @@ def hitta():
         d.rectangle([x+14, y+12, x+28, y+34], fill=(250, 214, 150))
     d.polygon([(760, 640), (900, 470), (1040, 640)], fill=(72, 150, 190))
     d.polygon([(880, 640), (1000, 520), (1120, 640)], fill=(88, 168, 204))
-    return grain(text_band(im, "حِتّة", "HITTA", start=470, maxdark=250, panel=True))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def ink_range():
     im = base((238, 232, 218), (222, 214, 196))
@@ -227,7 +227,7 @@ def ink_range():
     d.line([(cx, cy+40), (cx+24, cy+86)], fill=(16, 14, 18), width=10)
     d.line([(cx, cy-8), (cx-34, cy+18)], fill=(16, 14, 18), width=9)
     d.line([(cx, cy-8), (cx+34, cy-34)], fill=(16, 14, 18), width=9)
-    return grain(text_band(im, "ميدان الحبر", "INK RANGE", start=470, maxdark=250, panel=True))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def khenaqa():
     im = base((18, 10, 30), (44, 16, 52))
@@ -253,7 +253,7 @@ def khenaqa():
         d.line([(x, 366), (x, 440)], fill=(28, 22, 34), width=12)
         d.line([(x, 440), (x-22, 490)], fill=(28, 22, 34), width=9)
         d.line([(x, 440), (x+22, 490)], fill=(28, 22, 34), width=9)
-    return grain(text_band(im, "خناقة", "KHENAQA", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def mada():
     im = base((64, 40, 72), (196, 128, 132))
@@ -275,7 +275,7 @@ def mada():
     for i in range(40):
         x = random.randint(0, W); y = random.randint(60, 560)
         d.ellipse([x, y, x+9, y+6], fill=(240, 176, 196))
-    return grain(text_band(im, "مدى", "MADA", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def masarat():
     im = base((46, 38, 34), (168, 138, 96))
@@ -297,7 +297,7 @@ def masarat():
         d.rectangle([x+w//2-4, y+58, x+w//2+4, y+120], fill=(58, 40, 32))
     d.ellipse([cx-16, 470, cx+16, 502], fill=(30, 20, 18))
     d.polygon([(cx-22, 502), (cx+22, 502), (cx+16, 570), (cx-16, 570)], fill=(30, 20, 18))
-    return grain(text_band(im, "مسارات ١٩٥٦", "PATHS OF 1956", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def myth():
     im = base((18, 20, 34), (86, 54, 50))
@@ -327,7 +327,7 @@ def myth():
     d.polygon(taper(bez((sx+48, sy-140), (sx+104, sy-190), (sx+150, sy-176)), 12, 3), fill=(10, 8, 14))
     d.ellipse([sx-16, sy-206, sx-6, sy-196], fill=(240, 120, 60))
     d.ellipse([sx+6, sy-206, sx+16, sy-196], fill=(240, 120, 60))
-    return grain(text_band(im, "الميزان: معبد الرمل", "THE SCALES: TEMPLE OF SAND", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def neon_rain():
     im = base((14, 12, 26), (40, 22, 48))
@@ -361,7 +361,7 @@ def neon_rain():
     d.line([(cx, cy-50), (cx, cy+90)], fill=(16, 14, 22), width=10)
     d.ellipse([cx-18, cy-40, cx+18, cy-4], fill=(16, 14, 22))
     d.polygon([(cx-26, cy), (cx+26, cy), (cx+18, cy+120), (cx-18, cy+120)], fill=(16, 14, 22))
-    return grain(text_band(im, "شارع النِّيون", "NEON STREET", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def nizal():
     im = base((30, 18, 22), (120, 54, 44))
@@ -379,7 +379,7 @@ def nizal():
     for i in range(18):
         x = random.randint(520, 680); y = random.randint(220, 420)
         d.line([(x, y), (x+random.randint(-16, 16), y+random.randint(-16, 16))], fill=(252, 214, 150), width=2)
-    return grain(text_band(im, "نزال", "NIZAL", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def sakura():
     im = base((40, 34, 62), (200, 140, 150))
@@ -400,7 +400,7 @@ def sakura():
     for i in range(46):
         x = random.randint(0, W); y = random.randint(40, 600)
         d.ellipse([x, y, x+9, y+6], fill=(244, 186, 204))
-    return grain(text_band(im, "سماء الساكورا", "SAKURA SKY", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def souq():
     im = base((240, 226, 200), (226, 206, 176))
@@ -430,7 +430,7 @@ def souq():
         d.ellipse([x-46, 162, x+46, 200], fill=col)
     d.line([(600, 300), (600, 380)], fill=(70, 52, 40), width=6)
     d.polygon([(600, 396), (584, 368), (616, 368)], fill=(70, 52, 40))
-    return grain(text_band(im, "سوق الخضار", "THE VEGETABLE SOUQ", start=470, maxdark=250, panel=True))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def tarab():
     im = base((34, 22, 40), (110, 60, 52))
@@ -447,7 +447,7 @@ def tarab():
     d.ellipse([700, 420, 820, 520], fill=(150, 84, 52))
     for r in (120, 170, 220, 270):
         d.arc([600-r, 340-r*0.7, 600+r, 340+r*0.7], 200, 340, fill=(250, 214, 150), width=3)
-    return grain(text_band(im, "طرب", "TARAB", start=470, maxdark=250))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 def thonis():
     im = base((10, 34, 52), (20, 74, 96))
@@ -470,7 +470,7 @@ def thonis():
         x = random.randint(0, W); y = random.randint(60, 640); r = random.randint(3, 8)
         d.ellipse([x, y, x+r, y+r], outline=(140, 210, 214), width=2)
     d.polygon([(380, 250), (700, 250), (660, 290), (420, 290)], fill=(28, 22, 24))
-    return grain(text_band(im, "ثونيس الغارقة", "SUNKEN THONIS", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
 
 SCENES = [
     (birka, "birka"), (bla_leil, "bla-leil"), (dusk_slice, "dusk-slice"),
@@ -482,11 +482,6 @@ SCENES = [
 ]
 
 if __name__ == "__main__":
-    im = meen_yaaref()
-    im.save("/downloads/covers/meen-yaaref.png", "PNG")
-    im.save(os.path.join(B, "covers", "meen-yaaref.webp"), "WEBP", quality=86, method=6)
-    im.save(os.path.join(B, "og", "meen-yaaref.jpg"), "JPEG", quality=84)
-    print("meen-yaaref ok")
     os.makedirs("/downloads/covers", exist_ok=True)
     for fn, slug in SCENES:
         im = fn()
@@ -518,4 +513,10 @@ def meen_yaaref():
         d.ellipse([x, y, x+r, y+r], fill=(226, 176, 118))
     # شريط أرضي
     d.polygon([(0, 560), (300, 528), (640, 570), (980, 534), (1200, 566), (1200, 675), (0, 675)], fill=(28, 16, 16))
-    return grain(text_band(im, "مين يعرف؟", "MEEN YAAREF?", start=470, maxdark=252))
+    return grain(text_band(im, None, None, start=470, maxdark=235))
+
+    im = meen_yaaref()
+    im.save("/downloads/covers/meen-yaaref.png", "PNG")
+    im.save(os.path.join(B, "covers", "meen-yaaref.webp"), "WEBP", quality=86, method=6)
+    im.save(os.path.join(B, "og", "meen-yaaref.jpg"), "JPEG", quality=84)
+    print("meen-yaaref ok")

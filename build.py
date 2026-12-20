@@ -173,7 +173,7 @@ def game_card(g, lang, base, lazy=True):
     return (f'<a class="card" href="{base}g/{g["slug"]}.html" data-name="{esc(d["name"])} {esc(d["sub"])}" '
             f'data-tags="{esc(tags)} {esc(d["short"])}" data-cat="{g["cat"]}" data-rating="{g["rating"]}" data-date="{g["released"]}">'
             f'<div class="ph"><img src="{base}covers-{CV}/{g["slug"]}.webp" alt="{esc(d["name"])}" width="720" height="405" '
-            f'{lz}></div>'
+            f'{lz}><span class="cap">{esc(d["name"])}</span></div>'
             f'<div class="b"><h3>{esc(d["name"])}</h3><div class="sub">{esc(d["sub"])}</div>'
             f'<div class="meta"><span>{esc(cat)}</span></div>'
             f'</div></a>')
