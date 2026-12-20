@@ -399,6 +399,7 @@ def game_page(g, lang):
 {f'<section class="sec"><div class="sec-h"><h2>{shots_t}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
 <section class="sec"><div class="sec-h"><h2>{more}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
+<script src="{base}assets/app-{V}.js" defer></script>
 """ + footer(lang, base)
 
 TERMS_AR = [
