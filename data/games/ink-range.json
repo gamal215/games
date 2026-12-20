@@ -17,7 +17,8 @@
    "سريعة",
    "كانفس",
    "خفيفة"
-  ]
+  ],
+  "bad": "لعبة دقيقة واحدة — متتوقعش جلسة طويلة."
  },
  "en": {
   "name": "Ink Range",
@@ -28,6 +29,7 @@
    "Quick",
    "Canvas",
    "Light"
-  ]
+  ],
+  "bad": "A one-minute game — don't expect a long session."
  }
 }

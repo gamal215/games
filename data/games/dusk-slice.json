@@ -17,7 +17,8 @@
    "حكاية",
    "قرار",
    "من رواية"
-  ]
+  ],
+  "bad": "جولات قصيرة أوي — تخلص قبل ما تسخن."
  },
  "en": {
   "name": "Seal of Dusk: Chapter One",
@@ -28,6 +29,7 @@
    "Story",
    "Choice",
    "From a novel"
-  ]
+  ],
+  "bad": "Very short rounds — over before you warm up."
  }
 }

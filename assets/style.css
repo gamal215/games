@@ -227,3 +227,6 @@ html,body{overflow-x:hidden}
 .walltab .chal{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffd166;color:#111;font-weight:700;font-size:13px;text-decoration:none}
 
 .walltab .chal[hidden]{display:none}
+
+.honest{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.honest li{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);opacity:.85}

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني صفحات المتجر من data/ — صفحة لكل لعبة، عربي وإنجليزي، مع SEO."""
-import json, os, glob, html, subprocess, collections
+import json, os, glob, html, re, subprocess, collections
 from urllib.parse import quote
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -293,6 +293,17 @@ def home(lang):
 <script src="{base}assets/app-{V}.js" defer></script>
 """ + footer(lang, base)
 
+AR_DIG = {c: i for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")}
+
+def short_play(g):
+    """أقصر من ٣ دقايق — من وقت اللعب المسجّل، مش تخمين."""
+    s = g.get("playtime", "")
+    nums = [int("".join(str(AR_DIG[c]) if c in AR_DIG else c for c in m))
+            for m in re.findall(r"[٠-٩0-9]+", s)]
+    if not nums:
+        return False
+    return max(nums) < 3
+
 def game_page(g, lang):
     base = "../" if lang == "ar" else "../../"
     d = g["ar"] if lang == "ar" else g["en"]
@@ -322,6 +333,12 @@ def game_page(g, lang):
     shots_html = (f'<img src="{base}shots/{g["slug"]}-1.webp" alt="{esc(d["name"])}" loading="lazy" width="720" height="405">'
                   if os.path.exists(shot_file) else "")
     tags = "".join(f'<span>{esc(t)}</span>' for t in d["tags"])
+    tl = []
+    if d.get("bad"):
+        tl.append(("اللي مش حلو فيها: " if lang == "ar" else "What's not great: ") + d["bad"])
+    if short_play(g):
+        tl.append("أقصر من ٣ دقايق" if lang == "ar" else "Under 3 minutes")
+    twolines = ('<ul class="honest">' + "".join(f"<li>{esc(x)}</li>" for x in tl) + "</ul>") if tl else ""
     apk = ""
     if g.get("apk"):
         apk = f'<a class="btn s" href="{esc(g["apk"])}" rel="noopener">{dl} <small>{apk_small}</small></a>'
@@ -348,6 +365,7 @@ def game_page(g, lang):
 <div class="note">{note}</div>
 {f'<div class="note">{apk_note}</div>' if g.get('apk') else ''}
 <div class="tags">{tags}</div>
+{twolines}
 {f'<section class="sec"><div class="sec-h"><h2>{shots_t}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
 <section class="sec"><div class="sec-h"><h2>{more}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
