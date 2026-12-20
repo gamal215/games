@@ -1,0 +1,94 @@
+(function () {
+  var q = document.getElementById('q'),
+      grid = document.getElementById('grid'),
+      chips = document.getElementById('chips'),
+      sort = document.getElementById('sort'),
+      empty = document.getElementById('empty');
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.card'));
+  var cat = 'all';
+
+  function norm(s) {
+    return (s || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  }
+  cards.forEach(function (c) {
+    c._n = norm(c.getAttribute('data-name') + ' ' + c.getAttribute('data-tags'));
+  });
+
+  function apply() {
+    var term = norm(q ? q.value.trim() : '');
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = (cat === 'all' || c.getAttribute('data-cat') === cat) &&
+               (!term || c._n.indexOf(term) > -1);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  function resort() {
+    var v = sort ? sort.value : 'new';
+    var arr = cards.slice();
+    arr.sort(function (a, b) {
+      if (v === 'rating') return (+b.getAttribute('data-rating')) - (+a.getAttribute('data-rating'));
+      if (v === 'name') return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'), 'ar');
+      return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
+    });
+    arr.forEach(function (c) { grid.insertBefore(c, empty); });
+  }
+
+  if (q) q.addEventListener('input', apply);
+  if (sort) sort.addEventListener('change', function () { resort(); apply(); });
+  if (chips) chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    cat = b.getAttribute('data-cat');
+    [].forEach.call(chips.querySelectorAll('.chip'), function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    apply();
+  });
+  resort();
+  apply();
+})();
+
+/* ميل بسيط مع الماوس — ١٢ سطر، بدون مكتبات */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      c.style.setProperty('--ty',(x*6).toFixed(2)+'deg');
+      c.style.setProperty('--tx',(-y*6).toFixed(2)+'deg');
+    });
+    c.addEventListener('mouseleave',function(){c.style.removeProperty('--tx');c.style.removeProperty('--ty')});
+  });
+}
+
+/* كشف الجهاز الضعيف — حركة مقفولة */
+try{
+  var hc=navigator.hardwareConcurrency||4, dm=navigator.deviceMemory||4;
+  if(hc<=4||dm<=3||matchMedia('(prefers-reduced-motion:reduce)').matches){
+    document.documentElement.classList.add('lite');
+  }
+}catch(e){}
+
+/* «العبتها قبل كده» — على الجهاز بس */
+(function(){
+  var KEY='dokkan_played';
+  var played={};
+  try{ played=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
+  var grid=document.getElementById('grid'); if(!grid) return;
+  grid.querySelectorAll('.card').forEach(function(c){
+    var m=(c.getAttribute('href')||'').match(/g\/([a-z0-9-]+)\.html/);
+    if(!m) return;
+    c.setAttribute('data-slug',m[1]);
+    if(played[m[1]]) c.classList.add('played');
+    c.addEventListener('click',function(){
+      try{ played[m[1]]=Date.now(); localStorage.setItem(KEY,JSON.stringify(played)); }catch(e){}
+    });
+  });
+})();

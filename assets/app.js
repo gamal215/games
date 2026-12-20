@@ -67,3 +67,28 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
     c.addEventListener('mouseleave',function(){c.style.removeProperty('--tx');c.style.removeProperty('--ty')});
   });
 }
+
+/* كشف الجهاز الضعيف — حركة مقفولة */
+try{
+  var hc=navigator.hardwareConcurrency||4, dm=navigator.deviceMemory||4;
+  if(hc<=4||dm<=3||matchMedia('(prefers-reduced-motion:reduce)').matches){
+    document.documentElement.classList.add('lite');
+  }
+}catch(e){}
+
+/* «العبتها قبل كده» — على الجهاز بس */
+(function(){
+  var KEY='dokkan_played';
+  var played={};
+  try{ played=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
+  var grid=document.getElementById('grid'); if(!grid) return;
+  grid.querySelectorAll('.card').forEach(function(c){
+    var m=(c.getAttribute('href')||'').match(/g\/([a-z0-9-]+)\.html/);
+    if(!m) return;
+    c.setAttribute('data-slug',m[1]);
+    if(played[m[1]]) c.classList.add('played');
+    c.addEventListener('click',function(){
+      try{ played[m[1]]=Date.now(); localStorage.setItem(KEY,JSON.stringify(played)); }catch(e){}
+    });
+  });
+})();
