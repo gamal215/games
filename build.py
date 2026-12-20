@@ -20,9 +20,10 @@ def esc(s):
 CAT_AR = {"action": "أكشن", "adventure": "مغامرة", "calm": "هادي", "strategy": "استراتيجية", "arcade": "سريعة", "learn": "تعليمي", "story": "حكاية"}
 CAT_EN = {"action": "Action", "adventure": "Adventure", "calm": "Calm", "strategy": "Strategy", "arcade": "Quick", "learn": "Learning", "story": "Story"}
 
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'
 def stars(r):
     full = int(round(r))
-    return "★" * full + "☆" * (5 - full)
+    return ('<span class="stars">' + '<i class="on">' + STAR + '</i>' * full + '<i>' + STAR + '</i>' * (5 - full) + '</span>')
 
 LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 def playtime_txt(g, lang):
@@ -124,7 +125,7 @@ def game_card(g, lang, base, lazy=True):
             f'<div class="ph"><img src="{base}covers/{g["slug"]}.webp" alt="{esc(d["name"])}" width="720" height="405" '
             f'{lz}></div>'
             f'<div class="b"><h3>{esc(d["name"])}</h3><div class="sub">{esc(d["sub"])}</div>'
-            f'<div class="meta"><span class="stars" aria-label="{rt}">{stars(g["rating"])}</span><span>{esc(cat)}</span></div>'
+            f'<div class="meta">{stars(g["rating"])}<b>{rt}</b><span>{esc(cat)}</span></div>'
             f'</div></a>')
 
 def proj_card(p, lang):
