@@ -301,6 +301,11 @@ def short_play(g):
     nums = [int("".join(str(AR_DIG[c]) if c in AR_DIG else c for c in m))
             for m in re.findall(r"[٠-٩0-9]+", s)]
     if not nums:
+        w = {"دقيقة": 1, "دقيقتين": 2, "دقيقتان": 2, "minute": 1, "minutes": 1, "min": 1}
+        for k, v in w.items():
+            if k in s:
+                nums.append(v)
+    if not nums:
         return False
     return max(nums) < 3
 
