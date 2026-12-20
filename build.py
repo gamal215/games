@@ -485,6 +485,7 @@ def submit(lang):
 <h2>الاستقبال</h2>
 <div class="box"><b>قريبًا: استقبال ألعاب المبرمجين.</b><br>
 <span>الفورم هيفتح هنا، وكل لعبة بتعدّي على فحص قبل النشر. لحد ساعتها المتجر فيه ألعاب جمال أيمن بس.</span></div>
+<div class="soon"><button type="button" class="btn s" disabled>اعمل نسختك</button><span>قريبًا</span></div>
 <p class="note">مفيش رسوم، ومفيش حاجة بتتباع في المتجر.</p>
 </main>"""
     else:

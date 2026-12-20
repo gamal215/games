@@ -239,3 +239,7 @@ html,body{overflow-x:hidden}
 .rate .stars button.on{color:#ffd166}
 .rate textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;padding:8px 10px;font:inherit;font-size:14px;margin:0 0 10px}
 .rate-msg{font-size:13px;margin:8px 0 0;opacity:.85}
+
+.soon{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.soon .btn[disabled]{opacity:.45;cursor:not-allowed}
+.soon span{font-size:13px;opacity:.6}
