@@ -142,3 +142,43 @@ try{
     });
   }).catch(function(){});
 })();
+
+/* تقييم اللاعبين — بيقرا ويكتب على الـWorker. مفيش نجوم كدابة: بتظهر بس لو فيه تقييمات حقيقية. */
+(function(){
+  var box=document.querySelector('.rate'); if(!box) return;
+  var API='https://dokkan-ratings.becky-assistant.workers.dev';
+  var slug=box.getAttribute('data-g'), ar=document.documentElement.lang==='ar';
+  var line=document.getElementById('rate-line'), stars=[].slice.call(box.querySelectorAll('.stars button'));
+  var text=document.getElementById('rate-text'), send=document.getElementById('rate-send'), msg=document.getElementById('rate-msg');
+  var picked=0;
+  function paint(n){ stars.forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-s')<=n); }); }
+  stars.forEach(function(b){
+    b.addEventListener('click', function(){ picked=+b.getAttribute('data-s'); paint(picked); });
+    b.addEventListener('mouseenter', function(){ paint(+b.getAttribute('data-s')); });
+  });
+  box.querySelector('.stars').addEventListener('mouseleave', function(){ paint(picked); });
+  function load(){
+    fetch(API+'/?game='+slug).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.count>0){
+        var n=d.count, avg=(Math.round(d.avg*10)/10);
+        if(ar){ n=String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]});
+                avg=String(avg).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]}).replace('.','٫'); }
+        line.textContent=(ar?'تقييم اللاعبين: ':'Players: ')+avg+(ar?' من ٥ — ':' of 5 — ')+n+(ar?' تقييم':' ratings');
+      } else {
+        line.textContent=ar?'لسه محدش قيّم اللعبة.':'Nobody has rated this game yet.';
+      }
+    }).catch(function(){});
+  }
+  send.addEventListener('click', function(){
+    if(!picked){ msg.hidden=false; msg.textContent=ar?'اختار عدد النجوم الأول.':'Pick a star rating first.'; return; }
+    send.disabled=true;
+    fetch(API+'/?game='+slug,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({stars:picked,text:text.value})})
+      .then(function(r){return r.json()}).then(function(d){
+        msg.hidden=false;
+        if(d&&d.ok){ msg.textContent=ar?'شكرًا — التقييم اتسجل.':'Thanks — your rating is in.'; text.value=''; load(); }
+        else { msg.textContent=ar?'مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.':'Could not save the rating. Try again in a bit.'; send.disabled=false; }
+      }).catch(function(){ msg.hidden=false; msg.textContent=ar?'مفيش اتصال. جرّب تاني.':'No connection. Try again.'; send.disabled=false; });
+  });
+  load();
+})();

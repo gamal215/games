@@ -351,6 +351,26 @@ def game_page(g, lang):
     apk = ""
     if g.get("apk"):
         apk = f'<a class="btn s" href="{esc(g["apk"])}" rel="noopener">{dl} <small>{apk_small}</small></a>'
+    if lang == "ar":
+        ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
+                   f'<h2>تقييم اللاعبين</h2>'
+                   f'<p class="rate-line" id="rate-line">لسه محدش قيّم اللعبة.</p>'
+                   f'<div class="stars" role="group" aria-label="قيّم اللعبة من ٥">'
+                   + "".join(f'<button type="button" data-s="{i}" aria-label="{i} من ٥">★</button>' for i in range(1, 6)) +
+                   f'</div>'
+                   f'<textarea id="rate-text" maxlength="600" rows="2" placeholder="ملاحظتك (اختياري)"></textarea>'
+                   f'<button type="button" class="btn s" id="rate-send">ابعت التقييم</button>'
+                   f'<p class="rate-msg" id="rate-msg" hidden></p></section>')
+    else:
+        ratebox = (f'<section class="rate" data-g="{g["slug"]}">'
+                   f'<h2>Player ratings</h2>'
+                   f'<p class="rate-line" id="rate-line">Nobody has rated this game yet.</p>'
+                   f'<div class="stars" role="group" aria-label="Rate the game out of 5">'
+                   + "".join(f'<button type="button" data-s="{i}" aria-label="{i} out of 5">★</button>' for i in range(1, 6)) +
+                   f'</div>'
+                   f'<textarea id="rate-text" maxlength="600" rows="2" placeholder="Your note (optional)"></textarea>'
+                   f'<button type="button" class="btn s" id="rate-send">Send rating</button>'
+                   f'<p class="rate-msg" id="rate-msg" hidden></p></section>')
     rel = [x for x in GAMES if x["cat"] == g["cat"] and x["slug"] != g["slug"]][:4]
     if len(rel) < 3:
         rel += [x for x in GAMES if x["slug"] != g["slug"] and x not in rel][:3 - len(rel)]
@@ -375,6 +395,7 @@ def game_page(g, lang):
 {f'<div class="note">{apk_note}</div>' if g.get('apk') else ''}
 <div class="tags">{tags}</div>
 {twolines}
+{ratebox}
 {f'<section class="sec"><div class="sec-h"><h2>{shots_t}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
 <section class="sec"><div class="sec-h"><h2>{more}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
