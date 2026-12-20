@@ -8,6 +8,8 @@ SITE = json.load(open(os.path.join(B, "data/site.json"), encoding="utf-8"))
 GAMES = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(B, "data/games/*.json"))], key=lambda g: g["order"])
 PROJ = sorted([json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(B, "data/projects/*.json"))], key=lambda g: g["order"])
 URL = SITE["url"].rstrip("/") + "/"
+import hashlib
+V = hashlib.md5(open(os.path.join(B, "assets/style.css"), "rb").read() + open(os.path.join(B, "assets/app.js"), "rb").read()).hexdigest()[:6]
 
 AR_D = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 def ad(s):
@@ -19,9 +21,8 @@ CAT_AR = {"action": "أكشن", "adventure": "مغامرة", "calm": "هادي",
 CAT_EN = {"action": "Action", "adventure": "Adventure", "calm": "Calm", "strategy": "Strategy", "arcade": "Quick", "learn": "Learning", "story": "Story"}
 
 def stars(r):
-    full = int(r)
-    half = 1 if r - full >= 0.5 else 0
-    return "★" * full + ("⯨" if half else "") + "☆" * (5 - full - half)
+    full = int(round(r))
+    return "★" * full + "☆" * (5 - full)
 
 LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 def playtime_txt(g, lang):
@@ -70,7 +71,7 @@ def head(lang, title, desc, base, canon, og_img=None, extra=""):
 {ogtags}
 <link rel="icon" href="{base}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/Tajawal-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={V}">
 {extra}
 </head>
 <body>
@@ -193,7 +194,7 @@ def home(lang):
 <div class="pgrid">{projs}</div>
 </section>
 </main>
-<script src="{base}assets/app.js" defer></script>
+<script src="{base}assets/app.js?v={V}" defer></script>
 """ + footer(lang, base)
 
 def game_page(g, lang):
