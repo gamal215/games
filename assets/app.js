@@ -136,7 +136,7 @@ try{
         var u=tr.getAttribute('data-url');
         ch.href=u+(u.indexOf('?')>-1?'&':'?')+'wall='+v.best;
       } else {
-        sc.textContent=sc.getAttribute('data-none')||'—';
+        sc.textContent='—';
         sc.className='sc none';
       }
     });

@@ -516,7 +516,7 @@ def wallpage(lang):
         rows.append(
             f'<tr data-g="{g["slug"]}" data-url="{esc(g["url"])}">'
             f'<td><a href="{base}g/{g["slug"]}.html">{esc(d["name"])}</a></td>'
-            f'<td class="sc" data-none="{esc(wt[5])}">—</td>'
+            f'<td class="sc none">—</td>'
             f'<td><a class="chal" href="{esc(g["url"])}" hidden>{esc(wt[4])}</a></td></tr>')
     canon = URL + ("" if lang == "ar" else "en/") + "wall.html"
     body = f'''<main class="wrap" id="wall">
