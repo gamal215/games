@@ -108,9 +108,14 @@ try{
       if(d&&d.plays>0){ out.hidden=false; out.textContent=(document.documentElement.lang==='ar'?'اتفتحت ':'Opened ')+d.plays+(document.documentElement.lang==='ar'?' مرة':' times'); }
     }).catch(function(){});
   }
+  var sent=false;
+  function ping(){
+    if(sent) return; sent=true;
+    try{ navigator.sendBeacon(API+'/play', new Blob([JSON.stringify({game:slug})],{type:'text/plain;charset=UTF-8'})); }catch(e){}
+  }
   document.querySelectorAll('a.btn.p').forEach(function(a){
-    a.addEventListener('click',function(){
-      try{ navigator.sendBeacon(API+'/play', new Blob([JSON.stringify({game:slug})],{type:'text/plain;charset=UTF-8'})); }catch(e){}
-    });
+    a.addEventListener('pointerdown',ping);
+    a.addEventListener('touchstart',ping,{passive:true});
+    a.addEventListener('click',ping);
   });
 })();
