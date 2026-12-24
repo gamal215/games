@@ -273,9 +273,10 @@ def dev_card(g, lang):
             f'<div class="b"><h3>{esc(g["title"])}</h3><div class="sub">{esc(g.get("dev",""))} · {esc(cat)}</div>'
             f'<div class="meta"><span>{play} ↗</span></div></div></a>')
 
-def proj_card(p, lang):
+def proj_card(p, lang, base=""):
     d = p["ar"] if lang == "ar" else p["en"]
     return (f'<a class="pcard" style="--ac:{p["accent"]}" href="{esc(p["url"])}" target="_blank" rel="noopener">'
+            f'<div class="pc"><img src="{base}pcovers/{p["slug"]}.webp" alt="" width="640" height="360" loading="lazy"></div>'
             f'<div class="tag">{esc(d["tag"])}</div><h3>{esc(d["name"])}</h3><p>{esc(d["short"])}</p></a>')
 
 def home(lang):
@@ -317,7 +318,7 @@ def home(lang):
     cards = "\n".join(game_card(g, lang, base, lazy=(i > 3)) for i, g in enumerate(GAMES))
     if PUBLISHED:
         cards += "\n" + "\n".join(dev_card(g, lang) for g in PUBLISHED)
-    projs = "\n".join(proj_card(p, lang) for p in PROJ)
+    projs = "\n".join(proj_card(p, lang, base) for p in PROJ)
     if FEATURED and lang in ("ar", "en"):
         _ft = "مميّز من المطورين" if lang == "ar" else "Featured from developers"
         _until = "لحد" if lang == "ar" else "until"
@@ -383,35 +384,35 @@ GCAT = {
 }
 
 GT = {
- "ar": dict(rsum="تقييم اللاعبين: {avg} من ٥ — {n} تقييم", rpick="اختار عدد النجوم الأول.", rok="شكرًا — التقييم اتسجل.", rerr="مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.", roff="مفيش اتصال. جرّب تاني.", meta=("التصنيف", "وقت اللعب", "الحجم"), play="العب دلوقتي", dl="حمّل APK",
+ "ar": dict(rsum="تقييم اللاعبين: {avg} من ٥ — {n} تقييم", rpick="اختار عدد النجوم الأول.", rok="شكرًا — التقييم اتسجل.", rerr="مقدرناش نسجل التقييم دلوقتي. جرّب بعد شوية.", roff="مفيش اتصال. جرّب تاني.", meta=("التصنيف", "وقت اللعب", "الحجم", "أوفلاين"), play="العب دلوقتي", dl="حمّل APK",
    back="→ كل الألعاب", shots="من جوّه اللعبة", more="شوف كمان",
    note="اللعبة بتفتح في المتصفح — مفيش تحميل ولا حساب.",
    apkn="نسخة APK للتثبيت — {sz}، وتشتغل أوفلاين.",
    bad="اللي مش حلو فيها: ", short="أقصر من ٣ دقايق",
    rtitle="تقييم اللاعبين", rnone="لسه محدش قيّم اللعبة.", raria="قيّم اللعبة من ٥",
    rph="ملاحظتك (اختياري)", rsend="ابعت التقييم"),
- "en": dict(rsum="Players: {avg} of 5 — {n} ratings", rpick="Pick a star rating first.", rok="Thanks — your rating is in.", rerr="Could not save the rating. Try again in a bit.", roff="No connection. Try again.", meta=("Category", "Play time", "Size"), play="Play now", dl="Download APK",
+ "en": dict(rsum="Players: {avg} of 5 — {n} ratings", rpick="Pick a star rating first.", rok="Thanks — your rating is in.", rerr="Could not save the rating. Try again in a bit.", roff="No connection. Try again.", meta=("Category", "Play time", "Size", "Offline"), play="Play now", dl="Download APK",
    back="→ All games", shots="From inside the game", more="More games",
    note="The game opens in the browser — no download, no account.",
    apkn="An APK to install — {sz}, works offline.",
    bad="What's not great: ", short="Under 3 minutes",
    rtitle="Player ratings", rnone="Nobody has rated this game yet.", raria="Rate the game out of 5",
    rph="Your note (optional)", rsend="Send rating"),
- "zh": dict(rsum="玩家评分：{avg} / 5 — {n} 个评价", rpick="先选星级。", rok="谢谢，评分已经记下了。", rerr="这次没能记下评分，过一会儿再试。", roff="没有网络，再试一次。", meta=("分类", "游戏时长", "大小"), play="现在开玩", dl="下载 APK",
+ "zh": dict(rsum="玩家评分：{avg} / 5 — {n} 个评价", rpick="先选星级。", rok="谢谢，评分已经记下了。", rerr="这次没能记下评分，过一会儿再试。", roff="没有网络，再试一次。", meta=("分类", "游戏时长", "大小", "离线"), play="现在开玩", dl="下载 APK",
    back="→ 全部游戏", shots="游戏里的画面", more="还有这些",
    note="游戏直接在浏览器里打开，不用下载，也不用账号。",
    apkn="APK 安装版 — {sz}，可以离线玩。",
    bad="不足之处：", short="不到三分钟",
    rtitle="玩家评分", rnone="还没有人给这个游戏打分。", raria="给游戏打分，满分五分",
    rph="你的评语（可选）", rsend="提交评分"),
- "ru": dict(rsum="Оценки: {avg} из 5 — {n}", rpick="Сначала выбери звёзды.", rok="Спасибо — оценка записана.", rerr="Не удалось сохранить оценку. Попробуй позже.", roff="Нет связи. Попробуй ещё.", meta=("Жанр", "Время игры", "Размер"), play="Играть", dl="Скачать APK",
+ "ru": dict(rsum="Оценки: {avg} из 5 — {n}", rpick="Сначала выбери звёзды.", rok="Спасибо — оценка записана.", rerr="Не удалось сохранить оценку. Попробуй позже.", roff="Нет связи. Попробуй ещё.", meta=("Жанр", "Время игры", "Размер", "Офлайн"), play="Играть", dl="Скачать APK",
    back="→ Все игры", shots="Из самой игры", more="Ещё игры",
    note="Игра открывается в браузере — без загрузки и без аккаунта.",
    apkn="APK для установки — {sz}, работает офлайн.",
    bad="Что не очень: ", short="Меньше трёх минут",
    rtitle="Оценки игроков", rnone="Игру ещё никто не оценил.", raria="Оцени игру от 1 до 5",
    rph="Твой комментарий (необязательно)", rsend="Отправить оценку"),
- "ja": dict(rsum="評価：5点中 {avg} — {n} 件", rpick="先に星を選んでください。", rok="ありがとうございます。評価を記録しました。", rerr="評価を保存できませんでした。少し後で試してください。", roff="つながりません。もう一度。", meta=("ジャンル", "プレイ時間", "サイズ"), play="今すぐ遊ぶ", dl="APK をダウンロード",
+ "ja": dict(rsum="評価：5点中 {avg} — {n} 件", rpick="先に星を選んでください。", rok="ありがとうございます。評価を記録しました。", rerr="評価を保存できませんでした。少し後で試してください。", roff="つながりません。もう一度。", meta=("ジャンル", "プレイ時間", "サイズ", "オフライン"), play="今すぐ遊ぶ", dl="APK をダウンロード",
    back="→ すべてのゲーム", shots="ゲームの中から", more="こちらもどうぞ",
    note="ブラウザで開くだけで遊べます。ダウンロードもアカウントも要りません。",
    apkn="インストール用の APK — {sz}、オフラインで動きます。",
@@ -431,7 +432,11 @@ def game_page(g, lang):
     cat = GCAT[lang][g["cat"]]
     canon = URL + gurl(g, lang)
     size = size_txt(g, lang)
-    meta = [(t["meta"][0], cat), (t["meta"][1], playtime_txt(g, lang)), (t["meta"][2], size)]
+    OFFV = {"ar": ("أيوه بعد أول فتح", "لأ"), "en": ("Yes, after first load", "No"),
+            "zh": ("首次加载后可离线", "否"), "ru": ("Да, после первой загрузки", "Нет"),
+            "ja": ("初回読み込み後はオフライン可", "いいえ")}.get(lang, ("Yes, after first load", "No"))
+    off = OFFV[0] if g.get("offline") else OFFV[1]
+    meta = [(t["meta"][0], cat), (t["meta"][1], playtime_txt(g, lang)), (t["meta"][2], size), (t["meta"][3], off)]
     meta_html = "".join(f'<span>{esc(k)}: {esc(v)}</span>' for k, v in meta)
     shot_file = os.path.join(B, "shots", g["slug"] + "-1.webp")
     shots_html = (f'<img src="{base}shots/{g["slug"]}-1.webp" alt="{esc(d["name"])}" loading="lazy" width="720" height="405">'
@@ -482,6 +487,8 @@ def game_page(g, lang):
 <a class="back" href="{lp("index.html", lang, base)}">{t["back"]}</a>
 <div class="cover"><img src="{base}covers-{CV}/{g['slug']}.webp" alt="{esc(d['name'])}" width="720" height="405"></div>
 <div class="dhead"><h1>{esc(d['name'])}</h1><div class="sub">{esc(d['sub'])}</div></div>
+<p class="oneline">{esc(d['short'])}</p>
+{f'<div class="shots top">{shots_html}</div>' if shots_html else ''}
 <div class="meta">{meta_html}</div>
 <p class="lead">{esc(d['long'])}</p>
 <div class="actions">{f'<a class="btn p" href="{esc(g["url"])}" rel="noopener">{t["play"]} ←</a>' if g.get('url') else ''}{apk}</div>
@@ -490,7 +497,7 @@ def game_page(g, lang):
 <div class="tags">{tags}</div>
 {twolines}
 {ratebox}
-{f'<section class="sec"><div class="sec-h"><h2>{t["shots"]}</h2></div><div class="shots">{shots_html}</div></section>' if shots_html else ''}
+
 <section class="sec"><div class="sec-h"><h2>{t["more"]}</h2></div><div class="grid">{rel_html}</div></section>
 </main>
 """ + footer(lang, base)

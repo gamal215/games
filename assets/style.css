@@ -92,6 +92,8 @@ select{background:var(--panel);border:1px solid var(--line);color:var(--ink);bor
 .pcard h3{font-size:16px}
 .pcard p{margin:0;color:#b6b0a4;font-size:12.5px;line-height:1.65}
 .pcard .tag{font-size:10.5px;color:var(--sand);letter-spacing:.5px}
+.pcard .pc{margin:-14px -14px 8px;border-bottom:1px solid var(--line)}
+.pcard .pc img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 
 .back{display:inline-block;margin:18px 0 10px;color:var(--dim);font-size:13.5px}
 .back:hover{color:var(--ink)}
@@ -113,6 +115,8 @@ select{background:var(--panel);border:1px solid var(--line);color:var(--ink);bor
 .shots{display:grid;gap:10px;grid-template-columns:1fr;margin-top:8px}
 @media(min-width:640px){.shots{grid-template-columns:1fr 1fr}}
 .shots img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto}
+.oneline{color:var(--ink);font-size:15.5px;line-height:1.7;margin:10px 0 0;max-width:52ch}
+.shots.top{margin:12px 0 0;max-width:560px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .tags span{font-size:11.5px;color:#a9a396;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
 
