@@ -1,0 +1,33 @@
+{
+ "slug": "maktabati",
+ "order": 25,
+ "featured": false,
+ "cat": "calm",
+ "rating": 0,
+ "size_mb": 0.02,
+ "playtime": "مفتوح",
+ "released": "2026-12-24",
+ "url": "https://gamal215.github.io/games/maktabati.html",
+ "ar": {
+  "name": "مكتبتنا",
+  "sub": "اقرأ واسمع",
+  "short": "مكتبة كتبنا: ابحث، صفّي بالتصنيف، واقرأ أو اسمع.",
+  "long": "كل الكتب هنا بتاعتنا أو ملك عام. تبحث على كتاب أو مؤلف، تصفّي بالتصنيف، وتفتح القارئ جوه الصفحة. ولو مش حابب تقرا، تقدر تسمع الكتاب.",
+  "tags": [
+   "كتب",
+   "قراءة",
+   "سماع"
+  ]
+ },
+ "en": {
+  "name": "Maktabatna",
+  "sub": "Read and listen",
+  "short": "Our own library: search, filter by category, read or listen.",
+  "long": "Every book here is ours or public domain. Search by book or author, filter by category, and open the reader in the page. If you would rather not read, you can listen to the book.",
+  "tags": [
+   "Books",
+   "Reading",
+   "Listening"
+  ]
+ }
+}

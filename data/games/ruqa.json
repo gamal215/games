@@ -1,0 +1,33 @@
+{
+ "slug": "ruqa",
+ "order": 24,
+ "featured": false,
+ "cat": "arcade",
+ "rating": 0,
+ "size_mb": 0.02,
+ "playtime": "مفتوح",
+ "released": "2026-12-24",
+ "url": "https://gamal215.github.io/games/ruqa.html",
+ "ar": {
+  "name": "رُقَى",
+  "sub": "كتاب التعاويذ",
+  "short": "دافع عن دايرة النور: اختار تعويذة من تحت، وبعدين دوس على العدو.",
+  "long": "خمس تعاويذ، كل واحدة ليها لون ووزن مختلف. الموجات بتيجي ورا بعض والعدو بيقرّب من الدايرة، ووقت الضربة بيفرق. بين كل موجتين مراجعة سريعة، ولو جاوبت صح طاقتك بترجع.",
+  "tags": [
+   "تعاويذ",
+   "موجات",
+   "سريعة"
+  ]
+ },
+ "en": {
+  "name": "Ruqa",
+  "sub": "The Spellbook",
+  "short": "Defend the circle of light: pick a spell below, then tap the enemy.",
+  "long": "Five spells, each with its own colour and weight. Waves keep coming and the enemy closes in on the circle, so timing matters. Between waves there is a quick review; answer right and your mana comes back.",
+  "tags": [
+   "Spells",
+   "Waves",
+   "Quick"
+  ]
+ }
+}
