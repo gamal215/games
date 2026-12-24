@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1012">
+<title>مكتبتنا — اقرأ واسمع</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0f1012;color:#e9efee;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:40px}
+  header{padding:18px 14px 10px;position:sticky;top:0;background:#0f1012ee;backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1d2022}
+  h1{font-size:20px;letter-spacing:.5px}
+  .sub{font-size:11px;color:#8a9691;margin-top:2px}
+  .search{margin-top:10px;display:flex;gap:8px}
+  .search input{flex:1;background:#17191b;border:1px solid #26292b;border-radius:10px;padding:10px 12px;color:#e9efee;font-size:13px;font-family:inherit}
+  .search input:focus{outline:none;border-color:#D3FD37}
+  .filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+  .chip{border:1px solid #26292b;background:#141618;color:#a9b6b0;font-size:11px;padding:5px 11px;border-radius:999px;white-space:nowrap;font-family:inherit}
+  .chip.on{background:#D3FD37;color:#101208;border-color:#D3FD37;font-weight:700}
+  main{padding:12px;display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:520px){main{grid-template-columns:1fr 1fr}}
+  .book{display:flex;gap:11px;background:#17191b;border:1px solid #202325;border-radius:14px;padding:11px}
+  .cover{width:78px;height:112px;border-radius:8px;flex:none;display:flex;align-items:flex-end;padding:7px;font-size:10px;font-weight:800;color:#0d0f0a;overflow:hidden;position:relative}
+  .cover span{position:relative;z-index:2;line-height:1.25}
+  .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.22))}
+  .info{min-width:0;flex:1}
+  .t{font-size:13.5px;font-weight:700;margin-bottom:2px}
+  .a{font-size:11px;color:#8a9691}
+  .r{font-size:10.5px;color:#D3FD37;margin:3px 0}
+  .r b{color:#c9d6d0;font-weight:500}
+  .b{font-size:11px;color:#9daaa4;line-height:1.55;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{font-size:9.5px;color:#6f7c77;margin-bottom:7px;letter-spacing:.3px}
+  .acts{display:flex;gap:6px}
+  .btn{border:1px solid #2b3033;background:#121416;color:#cfdad5;font-size:11px;padding:6px 11px;border-radius:9px;font-family:inherit}
+  .btn.p{background:#D3FD37;color:#101208;border-color:#D3FD37;font-weight:700}
+  .btn:active{transform:scale(.96)}
+  /* reader */
+  #reader{position:fixed;inset:0;background:#0b0c0d;z-index:20;display:none;flex-direction:column}
+  #reader.on{display:flex}
+  .rtop{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #1c1f21}
+  .rtop .ttl{flex:1;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rbody{flex:1;overflow-y:auto;padding:20px 20px 12px}
+  .rbody p{font-size:17px;line-height:2;color:#dfe8e3;margin-bottom:14px;text-align:justify}
+  .rfoot{border-top:1px solid #1c1f21;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+  .prow{display:flex;align-items:center;gap:10px;font-size:10.5px;color:#8a9691}
+  .prow input{flex:1;accent-color:#D3FD37}
+  .ract{display:flex;gap:6px;margin-top:8px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#D3FD37;color:#101208;font-size:12px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:40}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;font-size:10px;color:#5d6a65;padding:18px 12px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>مكتبتنا</h1>
+  <div class="sub">اقرأ · اسمع · شارك — كل الكتب هنا بتاعتنا أو ملك عام</div>
+  <div class="search"><input id="q" placeholder="دوّر على كتاب أو مؤلف…" autocomplete="off"></div>
+  <div class="filters" id="filters"></div>
+</header>
+<main id="shelf"></main>
+<footer>© جمال أيمن · <span id="count"></span></footer>
+
+<div id="reader">
+  <div class="rtop">
+    <button class="btn" id="close">رجوع</button>
+    <div class="ttl" id="rtitle"></div>
+    <button class="btn" id="listen">اسمع</button>
+  </div>
+  <div class="rbody" id="rbody"></div>
+  <div class="rfoot">
+    <div class="prow"><span id="plab">١ / ٣</span><input type="range" id="slider" min="1" max="3" value="1"><span id="ppct">٣٣٪</span></div>
+    <div class="ract">
+      <button class="btn" id="prev">اللي فات</button>
+      <button class="btn p" id="next">اللي بعده</button>
+      <button class="btn" id="share">شارك</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var BOOKS=[
+{id:"bayt-matar",t:"بيت مطر",a:"جمال أيمن",k:"قصص",r:4.8,n:126,pages:[
+"في الشقة القديمة، النافذة بتسرب صوت المطر قبل الميّة. كل شتا بنسمع نفس الجملة: المطر بيبدأ من فوق السطوح، بينزّل على الحديد، وبعدين يوصّلنا إحنا. أول مرة سمعتها كنت لسه صغير، فصدّقت إننا آخر محطة في الدنيا.",
+"أمي كانت بتسيّب فنجان الشاي على حرف الشباك لحد ما يبرد، وتقول ده مش نسيان، ده احترام. الشاي البارد بيبقى فيه طعم المطر، وده الطعم اللي بيفضل في الفم أطول من الحكاية نفسها.",
+"النهاردة أنا اللي بسيب الفنجان. بس فيه فرق: أنا بسنده على حرف النافذة وبستنى المطر يخلص عشان أعرف إني لسه سامع نفس الجملة، وإن الشقة لسه بتسرب نفس الصوت، وإننا لسه آخر محطة."]},
+{id:"al-ayel",t:"الأيل",a:"جمال أيمن",k:"قصص",r:4.5,n:89,pages:[
+"المرج في الليل مبيبقاش أسود، بيبقاش أزرق. حشيش طويل، زهور بيضا صغيرة، وسما فيها سديم فيروزي زي بحر مقلوب. الأيل واقف بعيد، مش خايف، وبيتمشى ناحية الضو اللي في نص السما.",
+"مشيت وراه. كل ما أقرّب، الكاميرا اللي جوايا تقرّب، والأيل يمشي خطوتين ويسيب مسافة. الزهور بتضيّع في الرجلين، والحرّاق بيطفى ويرجع.",
+"في الآخر وقف. مفيش صوت غير الحشيش. حسّيت إن المرج مش مكان، ده طريقة إنك تتفرج على حاجة جميلة من غير ما تلمسها، وإن ده كفاية."]},
+{id:"anan",t:"عَنَان",a:"جمال أيمن",k:"خيال",r:4.7,n:214,pages:[
+"المدينة تحت، غرقانة في غروب بنفسجي. الطائر فوق، بيميل مع إيده، وكل ما يميل، الشارع كله يميل معاه. المراسي ثلاثة، وكل مرساة معلّقة في الهوا زي نجم اتسرق من مكانه.",
+"الشعاع الأخضر بيطلع من إيده الشمال. مش نار، ده ضو بيمشي في خط مستقيم وبيقطع. أول مرساة قطعت، المدينة سكتت ثانية، وبعدها الموجة الجديدة بانت من بعيد.",
+"قالوا إن اللي بيطير فوق المدينة لازم ينسى إنه كان بيمشي في شوارعها. أنا نسيت كل حاجة إلا الفنجان اللي على حرف الشباك، والمرساة التالتة اللي لسه بتحتاج ضو."]},
+{id:"al-rady",t:"الرادي",a:"جمال أيمن",k:"قصص",r:4.3,n:57,pages:[
+"في المقهى، الرادي بيفضل شغّال على محطة واحدة. صاحب المقهى بيقول إنه بيلقط إشارة من سنة فاتت، وأنا بصدّقه لأن الصوت فيه نفس الرمل اللي على الحيطة.",
+"قعدة واحدة بتكفي: طاولة، كرسي بيعوّض، كوباية شاي وثلاث ملاعق سكر. الرادي بيغيّر الأغنية من غير ما حد يلمسه، وكل واحد في المقهى بيقول: أنا عارف الأغنية دي.",
+"خدت ورقة وكتبت أول سطر. الرادي سكت. صاحب المقهى بصلي وقال: خد وقتك، الصوت بيرجع لما الكتابة تخلص. كتبت، ورجع."]},
+{id:"hikayat-soon",t:"حكايات نور — المجموعة",a:"فريق نور",k:"أطفال",r:5.0,n:0,pages:null},
+{id:"khizana-soon",t:"الخزانة",a:"جمال أيمن",k:"رواية",r:4.6,n:0,pages:null}
+];
+var ACC={ "قصص":["#D3FD37","#9BC22A"], "خيال":["#7DE3FF","#2AA8FF"], "أطفال":["#FFD45E","#FF9A3C"], "رواية":["#E8A0B8","#B65C7E"] };
+var state={q:"",k:"الكل",cur:null,page:0,speaking:false};
+var shelf=document.getElementById('shelf'), filters=document.getElementById('filters');
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function stars(r){var f=Math.round(r);var s="";for(var i=0;i<5;i++)s+= i<f?"★":"☆";return s;}
+function render(){
+  var q=state.q.trim();
+  var list=BOOKS.filter(function(b){
+    var okK = state.k==="الكل" || b.k===state.k;
+    var okQ = !q || b.t.indexOf(q)>=0 || b.a.indexOf(q)>=0;
+    return okK&&okQ;
+  });
+  shelf.innerHTML="";
+  list.forEach(function(b){
+    var c=ACC[b.k]||["#D3FD37","#9BC22A"];
+    var d=document.createElement('div'); d.className='book';
+    d.innerHTML='<div class="cover" style="background:linear-gradient(160deg,'+c[0]+','+c[1]+')"><span>'+b.t+'</span></div>'+
+      '<div class="info"><div class="t">'+b.t+'</div><div class="a">'+b.a+'</div>'+
+      '<div class="r">'+stars(b.r)+' <b>'+b.r.toFixed(1)+'</b> · '+ar(b.n)+' تقييم</div>'+
+      '<div class="b">'+(b.pages?'نص أصلي من عندنا — '+b.pages.length+' صفحات، تقدر تقراها أو تسمعها بصوت المتصفح.':'قريبًا على الرف.')+'</div>'+
+      '<div class="meta">'+(b.pages?'نص · عربي · '+ar(Math.max(1,Math.round(b.pages.join(" ").split(" ").length/140)))+' دقيقة قراءة':'لسه بيتجهز')+'</div>'+
+      '<div class="acts">'+(b.pages?'<button class="btn p" data-read="'+b.id+'">اقرا</button><button class="btn" data-listen="'+b.id+'">اسمع</button>':'<button class="btn" disabled>قريبًا</button>')+
+      '<button class="btn" data-share="'+b.id+'">شارك</button></div></div>';
+    shelf.appendChild(d);
+  });
+  document.getElementById('count').textContent=list.length+" عنوان";
+}
+function buildFilters(){
+  var ks=["الكل","قصص","خيال","أطفال","رواية"];
+  filters.innerHTML="";
+  ks.forEach(function(k){
+    var b=document.createElement('button'); b.className='chip'+(k===state.k?' on':''); b.textContent=k;
+    b.onclick=function(){state.k=k;buildFilters();render();};
+    filters.appendChild(b);
+  });
+}
+function openReader(id,page){
+  var b=BOOKS.filter(function(x){return x.id===id;})[0]; if(!b||!b.pages) return;
+  state.cur=b; state.page=Math.max(0,Math.min(b.pages.length-1,page||0));
+  document.getElementById('reader').classList.add('on');
+  document.getElementById('rtitle').textContent=b.t;
+  var sl=document.getElementById('slider'); sl.max=b.pages.length; sl.value=state.page+1;
+  paint();
+}
+function paint(){
+  var b=state.cur,p=state.page;
+  document.getElementById('rbody').innerHTML="<p>"+b.pages[p]+"</p>";
+  document.getElementById('rbody').scrollTop=0;
+  document.getElementById('plab').textContent=ar(p+1)+" / "+ar(b.pages.length);
+  document.getElementById('slider').value=p+1;
+  document.getElementById('ppct').textContent=ar(Math.round((p+1)/b.pages.length*100))+"٪";
+}
+function closeReader(){ stopSpeak(); document.getElementById('reader').classList.remove('on'); state.cur=null; }
+function stopSpeak(){ if(window.speechSynthesis){ speechSynthesis.cancel(); } state.speaking=false; document.getElementById('listen').textContent="اسمع"; }
+function speak(){
+  if(!window.speechSynthesis){ toast("المتصفح ده مش بيدعم القراءة الصوتية"); return; }
+  if(state.speaking){ stopSpeak(); return; }
+  var b=state.cur; if(!b) return;
+  var u=new SpeechSynthesisUtterance(b.pages[state.page]);
+  u.lang="ar-EG"; u.rate=0.95;
+  var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf("ar")===0;})[0];
+  if(v) u.voice=v;
+  u.onend=function(){ state.speaking=false; document.getElementById('listen').textContent="اسمع"; };
+  state.speaking=true; document.getElementById('listen').textContent="اسكت";
+  speechSynthesis.speak(u);
+}
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1800); }
+shelf.addEventListener('click',function(e){
+  var t=e.target; if(t.tagName!=='BUTTON') return;
+  if(t.dataset.read) openReader(t.dataset.read,0);
+  else if(t.dataset.listen){ openReader(t.dataset.listen,0); setTimeout(speak,250); }
+  else if(t.dataset.share){
+    var u=location.origin+location.pathname+"#"+t.dataset.share;
+    if(navigator.clipboard) navigator.clipboard.writeText(u);
+    history.replaceState(null,"","#"+t.dataset.share);
+    toast("اتنسخ اللينك");
+  }
+});
+document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;render();});
+document.getElementById('close').onclick=closeReader;
+document.getElementById('listen').onclick=speak;
+document.getElementById('next').onclick=function(){ if(state.page<state.cur.pages.length-1){stopSpeak();state.page++;paint();} };
+document.getElementById('prev').onclick=function(){ if(state.page>0){stopSpeak();state.page--;paint();} };
+document.getElementById('slider').oninput=function(e){ stopSpeak(); state.page=parseInt(e.target.value,10)-1; paint(); };
+document.getElementById('share').onclick=function(){ if(!state.cur)return; var u=location.origin+location.pathname+"#"+state.cur.id; if(navigator.clipboard) navigator.clipboard.writeText(u); toast("اتنسخ اللينك"); };
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=function(){};
+buildFilters(); render();
+if(location.hash){ var id=location.hash.slice(1); if(BOOKS.some(function(b){return b.id===id&&b.pages;})) openReader(id,0); }
+</script>
+</body>
+</html>
