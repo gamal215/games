@@ -116,7 +116,7 @@ function render(){
     var d=document.createElement('div'); d.className='book';
     d.innerHTML='<div class="cover" style="background:linear-gradient(160deg,'+c[0]+','+c[1]+')"><span>'+b.t+'</span></div>'+
       '<div class="info"><div class="t">'+b.t+'</div><div class="a">'+b.a+'</div>'+
-      '<div class="r">'+stars(b.r)+' <b>'+b.r.toFixed(1)+'</b> · '+ar(b.n)+' تقييم</div>'+
+      '<div class="r">لسه محدش قيّم الكتاب ده</div>'+
       '<div class="b">'+(b.pages?'نص أصلي من عندنا — '+b.pages.length+' صفحات، تقدر تقراها أو تسمعها بصوت المتصفح.':'قريبًا على الرف.')+'</div>'+
       '<div class="meta">'+(b.pages?'نص · عربي · '+ar(Math.max(1,Math.round(b.pages.join(" ").split(" ").length/140)))+' دقيقة قراءة':'لسه بيتجهز')+'</div>'+
       '<div class="acts">'+(b.pages?'<button class="btn p" data-read="'+b.id+'">اقرا</button><button class="btn" data-listen="'+b.id+'">اسمع</button>':'<button class="btn" disabled>قريبًا</button>')+
