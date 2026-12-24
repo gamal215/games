@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<title>سِجِل المصادر — طبقة مصادر فوق أي فيديو</title>
+<style>
+:root{--bg:#080b11;--ink:#f4f1ea;--dim:#9aa7b6;--line:#1e2a38;--gold:#f2c94c;--red:#e0503c;--slate:#2d4860}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden;background:#000}
+canvas#scene,video#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.78));pointer-events:none}
+#rail{position:absolute;top:12px;left:10px;display:flex;flex-direction:column;gap:5px;z-index:4}
+#rail b{width:26px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:#0d1622cc;border:1px solid #24374a;color:#7f93a8;transition:all .25s}
+#rail b.on{color:#08111a;border-color:transparent}
+#rail b small{display:none}
+#cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;padding:0 16px;z-index:4;pointer-events:none}
+#cap .line{display:inline-block;font-size:16px;font-weight:800;line-height:1.6;letter-spacing:.2px;background:#00000055;padding:6px 10px;border-radius:8px;text-shadow:0 2px 6px #000}
+#cap .line em{font-style:normal;color:var(--gold)}
+#src{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;z-index:4;pointer-events:none}
+#src .pill{display:flex;align-items:center;gap:7px;background:#0c141fdd;border:1px solid #2a3a4d;border-radius:999px;padding:6px 12px;font-size:11px;color:#c8d4e0;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;backdrop-filter:blur(6px)}
+#src .pill.show{opacity:1;transform:none}
+#src .pill i{font-style:normal;color:var(--gold);font-weight:800;letter-spacing:.5px}
+#bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff1a;z-index:5}
+#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#hint{position:absolute;top:12px;right:12px;z-index:5;font-size:10.5px;color:#93a4b6;background:#0c141fcc;border:1px solid #24374a;border-radius:999px;padding:4px 9px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <div class="veil"></div>
+  <div id="rail"></div>
+  <div id="hint">دوس على الشاشة: إيقاف/تشغيل</div>
+  <div id="cap"><span class="line"></span></div>
+  <div id="src"><span class="pill"><i>مصدر</i><span id="srctext"></span></span></div>
+  <div id="bar"><i></i></div>
+</div>
+<script>
+"use strict";
+/* ====== سِجِل المصادر: طبقة فوق أي فيديو أو مشهد ======
+   كل عنصر: {step: رقم المستوى، t: الثانية، text: السطر، em: الكلمة الملوّنة، source: المصدر، year: السنة}
+   لو حطيت ?v=/path/video.mp4 بيشغّل الفيديو، وإلا بيشغّل مشهد تجريبي مرسوم بالكود. */
+var DUR=42;
+var T=[
+ {step:8,t:0.0,text:"في الأول كانت الحاجة الواحدة",em:"الحاجة الواحدة",source:"مشهد تمهيدي — تجربة",year:"٢٠٢٦"},
+ {step:7,t:5.5,text:"العالم كله في حتة واحدة",em:"حتة واحدة",source:"PLOS Biology",year:"٢٠١٩"},
+ {step:6,t:11.0,text:"لما الحاجة تتقسم، كل جزء يبقى لوحده",em:"يتقسم",source:"Aristotle, On the Soul",year:"—"},
+ {step:5,t:17.0,text:"واللي بيقسم بيختار الخط الفاصل",em:"الخط الفاصل",source:"Templeton & H.",year:"٢٠١٨"},
+ {step:4,t:23.5,text:"الفخ مش في القسمة، الفخ في إنك تنسى إنك انت اللي قسمتها",em:"انت اللي قسمتها",source:"Van Lommel",year:"٢٠١٠"},
+ {step:3,t:30.0,text:"ساعتها بتبدأ تسمع كلام الناس بدل كلامك",em:"كلام الناس",source:"Killingsworth & Gilbert",year:"٢٠١٠"},
+ {step:2,t:35.0,text:"وكل ما تسمع أكتر، الخط الفاصل يبقى أوضح",em:"أوضح",source:"—",year:"—"},
+ {step:1,t:39.0,text:"آخر حاجة تفضل هي الحكاية اللي انت مصدّقها",em:"الحكاية",source:"—",year:"—"}
+];
+var LBL={8:"كل حاجة",7:"العالم",6:"حدودك",5:"دماغك",4:"كلام الناس",3:"نفسك",2:"أفكارك",1:"أنا"};
+var STEPC={8:"#6f8fa8",7:"#7fa7c9",6:"#c9b06a",5:"#e0a13c",4:"#e0503c",3:"#c96a8f",2:"#8a7fd0",1:"#f2c94c"};
+
+var cv=document.getElementById('scene'),ctx=cv.getContext('2d'),W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);
+
+var rail=document.getElementById('rail');
+[8,7,6,5,4,3,2,1].forEach(function(n){var b=document.createElement('b');b.dataset.n=n;b.textContent=String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});b.style.background='';rail.appendChild(b);});
+
+var T0=performance.now(),paused=false,elapsed=0;
+cv.addEventListener('pointerdown',function(){paused=!paused;if(!paused)T0=performance.now()-elapsed*1000;});
+
+function cur(){for(var i=T.length-1;i>=0;i--){if(elapsed>=T[i].t)return i;}return 0;}
+
+function sceneDraw(t){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#101b28');g.addColorStop(.55,'#0d1a26');g.addColorStop(1,'#08111a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* slow push-in layers */
+  var k=1+0.04*Math.sin(t*0.25);
+  ctx.save();ctx.translate(W/2,H*0.62);ctx.scale(k,k);
+  ctx.fillStyle='#16283a';ctx.beginPath();ctx.ellipse(0,0,W*0.75,H*0.2,0,0,6.3);ctx.fill();
+  ctx.fillStyle='#1d3448';ctx.beginPath();ctx.ellipse(0,-14,W*0.5,H*0.13,0,0,6.3);ctx.fill();
+  ctx.restore();
+  /* the dividing line */
+  var lw=W*0.015, lp=0.5+0.12*Math.sin(t*0.6);
+  var lg=ctx.createLinearGradient(0,H*0.1,0,H*0.8);
+  lg.addColorStop(0,'rgba(224,80,60,0)');lg.addColorStop(.5,'rgba(224,80,60,.85)');lg.addColorStop(1,'rgba(224,80,60,0)');
+  ctx.strokeStyle=lg;ctx.lineWidth=lw;ctx.beginPath();
+  ctx.moveTo(W*lp,H*0.1);ctx.lineTo(W*(1-lp),H*0.8);ctx.stroke();
+  /* dust */
+  for(var i=0;i<40;i++){
+    var a=(i*137.5+t*12)%360, r=(i%7)/7;
+    var x=W/2+Math.cos(a*Math.PI/180)*W*(0.18+r*0.3);
+    var y=H*0.5+Math.sin(a*Math.PI/180)*H*(0.12+r*0.25);
+    ctx.globalAlpha=0.15+0.25*Math.abs(Math.sin(t*0.8+i));
+    ctx.fillStyle=i%5===0?'#e0503c':'#f2c94c';
+    ctx.fillRect(x,y,2,2);
+  }
+  ctx.globalAlpha=1;
+}
+
+function frame(){
+  if(!paused){elapsed=((performance.now()-T0)/1000)%DUR;}
+  var i=cur(),e=T[i];
+  sceneDraw(elapsed);
+  /* rail */
+  Array.prototype.forEach.call(rail.children,function(b){
+    var n=+b.dataset.n, on=(n===e.step);
+    b.classList.toggle('on',on);
+    b.style.background=on?STEPC[n]:'#0d1622cc';
+    b.style.color=on?'#08111a':'#7f93a8';
+    b.style.borderColor=on?'transparent':'#24374a';
+    b.title=LBL[n];
+  });
+  /* caption */
+  var line=e.text.replace(e.em,'<em>'+e.em+'</em>');
+  document.querySelector('#cap .line').innerHTML=line;
+  /* source pill */
+  var pill=document.querySelector('#src .pill');
+  var hasSrc=e.source&&e.source!=='—';
+  document.getElementById('srctext').textContent=hasSrc?(e.source+(e.year&&e.year!=='—'?' · '+e.year:'')):'';
+  pill.classList.toggle('show',hasSrc);
+  /* progress */
+  document.querySelector('#bar i').style.width=(elapsed/DUR*100)+'%';
+  requestAnimationFrame(frame);
+}
+resize();
+if(/[?&]auto=1/.test(location.search)){T0=performance.now()-7000;}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
