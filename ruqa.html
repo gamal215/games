@@ -129,9 +129,9 @@ function nextWave(){
   document.getElementById('wave').textContent='الموجة '+ar(G.wave);
 }
 function spawn(delay){
-  var a=rnd(0,6.283), rad=rnd(135,205);
+  var a=rnd(0,6.283), rad=rnd(165,235);
   var x=clamp(P.x+Math.cos(a)*rad,26,W-26), y=clamp(P.y+Math.sin(a)*rad,30,H-128);
-  G.enemies.push({x:x,y:y,hp:2.2+G.wave*0.35,max:2.2+G.wave*0.35,r:15,sp:30+G.wave*3,fz:0,hit:0,delay:delay});
+  G.enemies.push({x:x,y:y,hp:2.2+G.wave*0.35,max:2.2+G.wave*0.35,r:15,sp:24+G.wave*2.6,fz:0,hit:0,delay:delay});
 }
 function cast(i,x,y){
   var s=SP[i];
@@ -217,7 +217,9 @@ function askReview(){
   G.quiz=true;
   var q=QS[Math.floor(rnd(0,QS.length))];
   var box=document.getElementById('quiz'); box.style.display='grid';
-  var opts=q.o.map(function(t,i){return '<button class="opt" data-i="'+i+'">'+t+'</button>';}).join('');
+  var ord=q.o.map(function(t,i){return i;});
+  for(var si=ord.length-1;si>0;si--){var sj=Math.floor(Math.random()*(si+1)),st=ord[si];ord[si]=ord[sj];ord[sj]=st;}
+  var opts=ord.map(function(i){return '<button class="opt" data-i="'+i+'">'+q.o[i]+'</button>';}).join('');
   box.innerHTML='<div class="card"><div class="tag">مراجعة سريعة قبل الموجة الجاية</div><div class="q">'+q.q+'</div>'+opts+'<div class="credit">© جمال أيمن</div></div>';
   Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
     b.onclick=function(){
