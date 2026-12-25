@@ -363,30 +363,66 @@ try{
   if (!a || !('serviceWorker' in navigator)) return;
   var L = (document.documentElement.lang || 'ar').slice(0, 2);
   var T = {
-    ar: ['تنزيل للاستخدام أوفلاين', 'بننزّل ', 'متاح أوفلاين ✓', 'مش متاح دلوقتي'],
-    en: ['Save for offline', 'Downloading ', 'Available offline ✓', 'Not available right now'],
-    zh: ['保存以便离线使用', '正在下载 ', '可离线使用 ✓', '暂时不可用'],
-    ru: ['Сохранить для офлайна', 'Загрузка ', 'Доступно офлайн ✓', 'Сейчас недоступно'],
-    ja: ['オフライン用に保存', 'ダウンロード中 ', 'オフラインで利用可 ✓', '今は利用できません']
-  }[L] || null;
+    ar: ['بننزّل ', 'متاح أوفلاين — تقدر تقفل النت وتلعب ✓', 'امسح الحزمة لتوفير المساحة', 'اتمسحت — المساحة اتحررت', 'مش متاح دلوقتي'],
+    en: ['Downloading ', 'Available offline — turn off the internet and play ✓', 'Delete the pack to free space', 'Deleted — space freed', 'Not available right now'],
+    zh: ['正在下载 ', '可离线使用 — 可以关掉网络直接玩 ✓', '删除离线包以释放空间', '已删除，空间已释放', '暂时不可用'],
+    ru: ['Загрузка ', 'Доступно офлайн — можно выключить интернет и играть ✓', 'Удалить пакет, чтобы освободить место', 'Удалено — место освобождено', 'Сейчас недоступно'],
+    ja: ['ダウンロード中 ', 'オフラインで遊べます — 通信を切っても大丈夫 ✓', '容量を空けるためパックを削除', '削除しました', '今は利用できません']
+  }[L];
   if (!T) return;
-  var busy = false;
-  a.addEventListener('click', function (e) {
-    e.preventDefault();
-    if (busy) return;
-    busy = true; a.textContent = T[1] + '…';
+  var base = a.textContent, wipe = null, done = false, busy = false;
+
+  function showDone() {
+    done = true; busy = false;
+    a.textContent = T[1];
+    if (!wipe) {
+      wipe = document.createElement('a');
+      wipe.href = '#'; wipe.textContent = T[2];
+      a.parentNode.insertBefore(wipe, a.nextSibling);
+      wipe.addEventListener('click', function (e) {
+        e.preventDefault();
+        navigator.serviceWorker.ready.then(function (reg) {
+          var sw = reg.active || reg.waiting;
+          if (sw) sw.postMessage({ type: 'uncache' });
+        });
+      });
+    }
+  }
+  function showIdle() {
+    done = false; busy = false;
+    a.textContent = base;
+    if (wipe) { wipe.parentNode.removeChild(wipe); wipe = null; }
+  }
+  function ask() {
     navigator.serviceWorker.ready.then(function (reg) {
       var sw = reg.active || reg.waiting || reg.installing;
-      if (!sw) { a.textContent = T[3]; busy = false; return; }
+      if (sw) sw.postMessage({ type: 'packstate' });
+    }).catch(function () {});
+  }
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (busy || done) return;
+    busy = true; a.textContent = T[0] + '…';
+    navigator.serviceWorker.ready.then(function (reg) {
+      var sw = reg.active || reg.waiting || reg.installing;
+      if (!sw) { busy = false; a.textContent = T[4]; return; }
       sw.postMessage({ type: 'precache' });
-    }).catch(function () { a.textContent = T[3]; busy = false; });
+    }).catch(function () { busy = false; a.textContent = T[4]; });
   });
   navigator.serviceWorker.addEventListener('message', function (e) {
     var d = e.data || {};
-    if (d.type === 'precache-progress' && d.total) {
-      a.textContent = T[1] + Math.round(d.done / d.total * 100) + '%';
+    if (d.type === 'precache-progress' && d.total && busy) {
+      a.textContent = T[0] + Math.round(d.done / d.total * 100) + '%';
     } else if (d.type === 'precache-done') {
-      a.textContent = T[2]; busy = false;
+      showDone();
+    } else if (d.type === 'packstate') {
+      if (d.have >= d.total - 1) showDone();
+    } else if (d.type === 'uncache-done') {
+      showIdle();
+      a.textContent = T[3];
+      setTimeout(function () { a.textContent = base; }, 4000);
     }
   });
+  if (navigator.serviceWorker.controller) ask();
+  else navigator.serviceWorker.addEventListener('controllerchange', ask);
 })();

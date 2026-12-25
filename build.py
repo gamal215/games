@@ -198,6 +198,18 @@ def header(lang, base):
 
 OFLBL = {"ar": "تنزيل للاستخدام أوفلاين", "en": "Save for offline", "zh": "保存以便离线使用",
          "ru": "Сохранить для офлайна", "ja": "オフライン用に保存"}
+OFUNIT = {"ar": "ك.ب", "en": "KB", "zh": "KB", "ru": "КБ", "ja": "KB"}
+_OFFKB = [0]
+
+
+def offtxt(lang):
+    kb = _OFFKB[0]
+    if not kb:
+        return OFLBL.get(lang, OFLBL["en"])
+    n = str(kb)
+    if lang == "ar":
+        n = n.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+    return f'{OFLBL.get(lang, OFLBL["en"])} — {n} {OFUNIT.get(lang, "KB")}'
 
 
 def footer(lang, base):
@@ -209,7 +221,7 @@ def footer(lang, base):
              f'<a href="{lp("about.html", lang, base)}">{t["nav"][2]}</a>'
              f'<a href="{lp("log.html", lang, base)}">{LOGLBL.get(lang, LOGLBL["en"])}</a>')
     links += "".join(f'<a href="{base}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
-    links += f'<a href="#" id="offline">{OFLBL.get(lang, OFLBL["en"])}</a>'
+    links += f'<a href="#" id="offline">{offtxt(lang)}</a>'
     return (f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n'
             f'<script src="{base}assets/app-{V}.js" defer></script>\n</body></html>\n')
 
@@ -759,6 +771,10 @@ try:
             _pack.append("./" + _n)
 except Exception:
     pass
+try:
+    _OFFKB[0] = max(1, round(sum(os.path.getsize(os.path.join(B, u[2:])) for u in _pack) / 1024))
+except Exception:
+    _OFFKB[0] = 0
 _sw = open(os.path.join(B, "sw.tpl.js"), encoding="utf-8").read().replace("__V__", V).replace("__PACK__", json.dumps(_pack))
 open(os.path.join(B, "sw.js"), "w", encoding="utf-8").write(_sw)
 

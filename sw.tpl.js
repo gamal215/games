@@ -51,8 +51,25 @@ self.addEventListener('fetch', function (e) {
 /* حزمة أوفلاين: المستخدم بيطلبها بنفسه، مش بتنزل لوحدها */
 self.addEventListener('message', function (e) {
   const d = e.data || {};
-  if (d.type !== 'precache') return;
   const client = e.source;
+  if (d.type === 'packstate') {
+    e.waitUntil(caches.open(V).then(function (c) {
+      return Promise.all(PACK.map(function (u) { return c.match(u); }));
+    }).then(function (a) {
+      var have = a.filter(Boolean).length;
+      if (client) client.postMessage({ type: 'packstate', have: have, total: PACK.length });
+    }));
+    return;
+  }
+  if (d.type === 'uncache') {
+    e.waitUntil(caches.open(V).then(function (c) {
+      return Promise.all(PACK.map(function (u) { return c.delete(u); }));
+    }).then(function () {
+      if (client) client.postMessage({ type: 'uncache-done' });
+    }));
+    return;
+  }
+  if (d.type !== 'precache') return;
   const list = (d.urls && d.urls.length) ? d.urls : PACK;
   let done = 0, ok = 0;
   const tell = function () { if (client) client.postMessage({ type: 'precache-progress', done: done, total: list.length }); };
