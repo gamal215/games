@@ -1,6 +1,7 @@
 /* دُكّان — أوفلاين خفيف. HTML دايماً من الشبكة الأول، والأصول المتفرّقة من الكاش. */
 const V = 'dokkan-__V__';
 const CORE = ['./', './index.html', './assets/style-__V__.css', './assets/app-__V__.js'];
+const PACK = __PACK__;
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -45,4 +46,28 @@ self.addEventListener('fetch', function (e) {
       });
     })
   );
+});
+
+/* حزمة أوفلاين: المستخدم بيطلبها بنفسه، مش بتنزل لوحدها */
+self.addEventListener('message', function (e) {
+  const d = e.data || {};
+  if (d.type !== 'precache') return;
+  const client = e.source;
+  const list = (d.urls && d.urls.length) ? d.urls : PACK;
+  let done = 0, ok = 0;
+  const tell = function () { if (client) client.postMessage({ type: 'precache-progress', done: done, total: list.length }); };
+  e.waitUntil(caches.open(V).then(function (c) {
+    return list.reduce(function (chain, u) {
+      return chain.then(function () {
+        return c.match(u).then(function (m) {
+          if (m) { done++; ok++; tell(); return; }
+          return fetch(u).then(function (res) {
+            if (res && res.status === 200) return c.put(u, res.clone());
+          }).then(function () { ok++; }).catch(function () { }).then(function () { done++; tell(); });
+        });
+      });
+    }, Promise.resolve());
+  }).then(function () {
+    if (client) client.postMessage({ type: 'precache-done', ok: ok, total: list.length });
+  }));
 });

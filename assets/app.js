@@ -192,7 +192,7 @@ try{
 
 /* أوفلاين خفيف — بس على https، وبنسخة الأصول الحالية */
 (function(){
-  if(!('serviceWorker' in navigator) || location.protocol!=='https:') return;
+  if(!('serviceWorker' in navigator) || location.protocol!=='https:'&&location.hostname!=='127.0.0.1'&&location.hostname!=='localhost') return;
   var me=document.currentScript && document.currentScript.src;
   if(!me) return;
   var sw=me.replace(/assets\/app-[a-f0-9]+\.js/, 'sw.js');
@@ -355,4 +355,38 @@ try{
     load();
   });
   if(key){ load(); }
+})();
+
+/* أوفلاين: تنزيل الحزمة بطلب من المستخدم */
+(function () {
+  var a = document.getElementById('offline');
+  if (!a || !('serviceWorker' in navigator)) return;
+  var L = (document.documentElement.lang || 'ar').slice(0, 2);
+  var T = {
+    ar: ['تنزيل للاستخدام أوفلاين', 'بننزّل ', 'متاح أوفلاين ✓', 'مش متاح دلوقتي'],
+    en: ['Save for offline', 'Downloading ', 'Available offline ✓', 'Not available right now'],
+    zh: ['保存以便离线使用', '正在下载 ', '可离线使用 ✓', '暂时不可用'],
+    ru: ['Сохранить для офлайна', 'Загрузка ', 'Доступно офлайн ✓', 'Сейчас недоступно'],
+    ja: ['オフライン用に保存', 'ダウンロード中 ', 'オフラインで利用可 ✓', '今は利用できません']
+  }[L] || null;
+  if (!T) return;
+  var busy = false;
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true; a.textContent = T[1] + '…';
+    navigator.serviceWorker.ready.then(function (reg) {
+      var sw = reg.active || reg.waiting || reg.installing;
+      if (!sw) { a.textContent = T[3]; busy = false; return; }
+      sw.postMessage({ type: 'precache' });
+    }).catch(function () { a.textContent = T[3]; busy = false; });
+  });
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'precache-progress' && d.total) {
+      a.textContent = T[1] + Math.round(d.done / d.total * 100) + '%';
+    } else if (d.type === 'precache-done') {
+      a.textContent = T[2]; busy = false;
+    }
+  });
 })();

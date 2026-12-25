@@ -196,6 +196,10 @@ def header(lang, base):
 </div></header>
 """
 
+OFLBL = {"ar": "تنزيل للاستخدام أوفلاين", "en": "Save for offline", "zh": "保存以便离线使用",
+         "ru": "Сохранить для офлайна", "ja": "オフライン用に保存"}
+
+
 def footer(lang, base):
     t = I18N[lang]
     up = "../" if lang != "ar" else ""
@@ -205,6 +209,7 @@ def footer(lang, base):
              f'<a href="{lp("about.html", lang, base)}">{t["nav"][2]}</a>'
              f'<a href="{lp("log.html", lang, base)}">{LOGLBL.get(lang, LOGLBL["en"])}</a>')
     links += "".join(f'<a href="{base}{"" if k=="ar" else k+"/"}index.html" hreflang="{k}">{LANGNAME[k]}</a>' for k in LANGS if k != lang)
+    links += f'<a href="#" id="offline">{OFLBL.get(lang, OFLBL["en"])}</a>'
     return (f'<footer><div class="wrap row">{links}<span class="cc">{t["foot"]}</span></div></footer>\n'
             f'<script src="{base}assets/app-{V}.js" defer></script>\n</body></html>\n')
 
@@ -432,10 +437,10 @@ def game_page(g, lang):
     cat = GCAT[lang][g["cat"]]
     canon = URL + gurl(g, lang)
     size = size_txt(g, lang)
-    OFFV = {"ar": ("أيوه بعد أول فتح", "لأ"), "en": ("Yes, after first load", "No"),
-            "zh": ("首次加载后可离线", "否"), "ru": ("Да, после первой загрузки", "Нет"),
-            "ja": ("初回読み込み後はオフライン可", "いいえ")}.get(lang, ("Yes, after first load", "No"))
-    off = OFFV[0] if g.get("offline") else OFFV[1]
+    OFFV = {"ar": "أيوه بعد التنزيل", "en": "Yes, after download",
+            "zh": "可，下载后离线玩", "ru": "Да, после загрузки",
+            "ja": "はい（ダウンロード後）"}.get(lang, "Yes, after download")
+    off = OFFV
     meta = [(t["meta"][0], cat), (t["meta"][1], playtime_txt(g, lang)), (t["meta"][2], size), (t["meta"][3], off)]
     meta_html = "".join(f'<span>{esc(k)}: {esc(v)}</span>' for k, v in meta)
     shot_file = os.path.join(B, "shots", g["slug"] + "-1.webp")
@@ -738,7 +743,23 @@ def _wallpage2(lang):
 </main>'''
     return head(lang, wt[0], wt[1], base, canon) + header(lang, base) + body + footer(lang, base)
 
-_sw = open(os.path.join(B, "sw.tpl.js"), encoding="utf-8").read().replace("__V__", V)
+_pack = ["./index.html"]
+try:
+    for _n in sorted(os.listdir(os.path.join(B, "g"))):
+        if _n.endswith(".html"):
+            _pack.append("./g/" + _n)
+    for _d in ("covers-" + CV, "shots"):
+        _p = os.path.join(B, _d)
+        if os.path.isdir(_p):
+            for _n in sorted(os.listdir(_p)):
+                if _n.endswith(".webp"):
+                    _pack.append("./" + _d + "/" + _n)
+    for _n in ("ruqa.html", "maktabati.html"):
+        if os.path.exists(os.path.join(B, _n)):
+            _pack.append("./" + _n)
+except Exception:
+    pass
+_sw = open(os.path.join(B, "sw.tpl.js"), encoding="utf-8").read().replace("__V__", V).replace("__PACK__", json.dumps(_pack))
 open(os.path.join(B, "sw.js"), "w", encoding="utf-8").write(_sw)
 
 

@@ -1,6 +1,7 @@
 /* دُكّان — أوفلاين خفيف. HTML دايماً من الشبكة الأول، والأصول المتفرّقة من الكاش. */
-const V = 'dokkan-f6fba4';
-const CORE = ['./', './index.html', './assets/style-f6fba4.css', './assets/app-f6fba4.js'];
+const V = 'dokkan-e9e2be';
+const CORE = ['./', './index.html', './assets/style-e9e2be.css', './assets/app-e9e2be.js'];
+const PACK = ["./index.html", "./g/birka.html", "./g/bla-leil.html", "./g/blad-alsirab.html", "./g/dusk-slice.html", "./g/fish.html", "./g/ghabash.html", "./g/hares-almasalla.html", "./g/hisn-al-raml.html", "./g/hitta.html", "./g/ink-range.html", "./g/khenaqa.html", "./g/mada.html", "./g/maktabati.html", "./g/masarat.html", "./g/meen-yaaref.html", "./g/myth.html", "./g/neon-rain.html", "./g/nizal.html", "./g/ruqa.html", "./g/sakura-sky.html", "./g/souq.html", "./g/suhail.html", "./g/tarab.html", "./g/thonis.html", "./g/zill.html", "./covers-97be53/birka.webp", "./covers-97be53/bla-leil.webp", "./covers-97be53/blad-alsirab.webp", "./covers-97be53/dusk-slice.webp", "./covers-97be53/fish.webp", "./covers-97be53/ghabash.webp", "./covers-97be53/hares-almasalla.webp", "./covers-97be53/hisn-al-raml.webp", "./covers-97be53/hitta.webp", "./covers-97be53/ink-range.webp", "./covers-97be53/khenaqa.webp", "./covers-97be53/mada.webp", "./covers-97be53/maktabati.webp", "./covers-97be53/masarat.webp", "./covers-97be53/meen-yaaref.webp", "./covers-97be53/myth.webp", "./covers-97be53/neon-rain.webp", "./covers-97be53/nizal.webp", "./covers-97be53/ruqa.webp", "./covers-97be53/sakura-sky.webp", "./covers-97be53/souq.webp", "./covers-97be53/suhail.webp", "./covers-97be53/tarab.webp", "./covers-97be53/thonis.webp", "./covers-97be53/zill.webp", "./shots/birka-1.webp", "./shots/bla-leil-1.webp", "./shots/dusk-slice-1.webp", "./shots/fish-1.webp", "./shots/ghabash-1.webp", "./shots/hares-almasalla-1.webp", "./shots/hisn-al-raml-1.webp", "./shots/hitta-1.webp", "./shots/ink-range-1.webp", "./shots/khenaqa-1.webp", "./shots/mada-1.webp", "./shots/maktabati-1.webp", "./shots/masarat-1.webp", "./shots/myth-1.webp", "./shots/neon-rain-1.webp", "./shots/nizal-1.webp", "./shots/ruqa-1.webp", "./shots/sakura-sky-1.webp", "./shots/souq-1.webp", "./shots/suhail-1.webp", "./shots/tarab-1.webp", "./shots/thonis-1.webp", "./shots/zill-1.webp", "./ruqa.html", "./maktabati.html"];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -45,4 +46,28 @@ self.addEventListener('fetch', function (e) {
       });
     })
   );
+});
+
+/* حزمة أوفلاين: المستخدم بيطلبها بنفسه، مش بتنزل لوحدها */
+self.addEventListener('message', function (e) {
+  const d = e.data || {};
+  if (d.type !== 'precache') return;
+  const client = e.source;
+  const list = (d.urls && d.urls.length) ? d.urls : PACK;
+  let done = 0, ok = 0;
+  const tell = function () { if (client) client.postMessage({ type: 'precache-progress', done: done, total: list.length }); };
+  e.waitUntil(caches.open(V).then(function (c) {
+    return list.reduce(function (chain, u) {
+      return chain.then(function () {
+        return c.match(u).then(function (m) {
+          if (m) { done++; ok++; tell(); return; }
+          return fetch(u).then(function (res) {
+            if (res && res.status === 200) return c.put(u, res.clone());
+          }).then(function () { ok++; }).catch(function () { }).then(function () { done++; tell(); });
+        });
+      });
+    }, Promise.resolve());
+  }).then(function () {
+    if (client) client.postMessage({ type: 'precache-done', ok: ok, total: list.length });
+  }));
 });
