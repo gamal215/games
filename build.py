@@ -31,6 +31,11 @@ open(os.path.join(B, f"assets/style-{V}.css"), "wb").write(_css)
 open(os.path.join(B, f"assets/app-{V}.js"), "wb").write(_js)
 import shutil as _sh
 _cov = sorted(os.listdir(os.path.join(B, "covers")))
+try:
+    _pc = sorted(os.listdir(os.path.join(B, "pcovers")))
+    PV = hashlib.md5("".join(f"{f}:{os.path.getsize(os.path.join(B,'pcovers',f))}" for f in _pc).encode()).hexdigest()[:6]
+except Exception:
+    PV = "1"
 CV = hashlib.md5("".join(f"{f}:{os.path.getsize(os.path.join(B,'covers',f))}" for f in _cov).encode()).hexdigest()[:6]
 for _d in ("covers", "og"):
     _t = os.path.join(B, f"{_d}-{CV}")
@@ -293,7 +298,7 @@ def dev_card(g, lang):
 def proj_card(p, lang, base=""):
     d = p["ar"] if lang == "ar" else p["en"]
     return (f'<a class="pcard" style="--ac:{p["accent"]}" href="{esc(p["url"])}" target="_blank" rel="noopener">'
-            f'<div class="pc"><img src="{base}pcovers/{p["slug"]}.webp" alt="" width="640" height="360" loading="lazy"></div>'
+            f'<div class="pc"><img src="{base}pcovers/{p["slug"]}.webp?v={PV}" alt="" width="640" height="360" loading="lazy"></div>'
             f'<div class="tag">{esc(d["tag"])}</div><h3>{esc(d["name"])}</h3><p>{esc(d["short"])}</p></a>')
 
 def home(lang):
